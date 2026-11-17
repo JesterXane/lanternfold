@@ -30,4 +30,7 @@ engine-cutout = { path = "../AgenticEngine/engine/cutout" }
 engine-agent = { path = "../AgenticEngine/engine/agent" }
 # Solids, actors and slopes, for the movement (src/movement.rs; docs/plan.md, step 3).
 engine-physics = { path = "../AgenticEngine/engine/physics" }
+# The world, schedule and queries the game runs on (port step P1; `DECISIONS.md`, Nov 17, "The game
+# moves onto the engine's ECS").
+engine-ecs = { path = "../AgenticEngine/engine/ecs" }
 

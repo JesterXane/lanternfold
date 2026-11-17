@@ -12,6 +12,7 @@
 use engine_core::state_hash::StateHasher;
 use engine_platform::input::{ActionMap, InputEvent, Key};
 use lanternfold::vignette::{self, Action, HERO_SIZE, VIEW, Vignette};
+use lanternfold::world::Play;
 
 /// Where the hashes are taken: every 100 steps and at the end.
 const EVERY: u32 = 100;
@@ -38,19 +39,21 @@ fn press(map: &mut ActionMap<Action>, key: Key, down: bool) {
 
 /// `steps` steps of `game`, `script` pressing keys before each; the hash at each checkpoint.
 fn run(
-    mut game: Vignette,
+    game: Vignette,
     steps: u32,
     mut script: impl FnMut(u32, &Vignette, &mut ActionMap<Action>),
 ) -> Vec<(u32, u64)> {
     let mut map: ActionMap<Action> = ActionMap::new();
     vignette::bind(&mut map);
+    // Stepped through the ECS world (port step P1), as the game is.
+    let mut play = Play::from_vignette(game);
     let mut hashes = Vec::new();
     for step in 0..steps {
-        script(step, &game, &mut map);
-        game.step(&map.take_step());
+        script(step, play.vignette(), &mut map);
+        play.step(&map.take_step());
         let done = step + 1;
         if done % EVERY == 0 || done == steps {
-            hashes.push((done, hash(&game)));
+            hashes.push((done, hash(play.vignette())));
         }
     }
     hashes

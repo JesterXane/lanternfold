@@ -16,3 +16,4 @@ pub mod sound;
 pub mod thorn_beetle;
 pub mod vignette;
 pub mod wanderer;
+pub mod world;

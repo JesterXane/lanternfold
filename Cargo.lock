@@ -895,6 +895,7 @@ dependencies = [
  "engine-audio-decode",
  "engine-core",
  "engine-cutout",
+ "engine-ecs",
  "engine-host",
  "engine-physics",
  "engine-platform",

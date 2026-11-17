@@ -2985,7 +2985,7 @@ const FRAME_BUDGET_MS: f64 = 15.0;
 /// The vignette run by the engine's host.
 #[derive(Default)]
 pub struct VignetteGame {
-    pub vignette: Vignette,
+    pub play: crate::world::Play,
     /// The sound, once the mixer is running (`crate::sound`).
     audio: Option<Audio>,
     /// Steps run, the seed of each step's sounds.
@@ -3029,10 +3029,10 @@ impl Game for VignetteGame {
     }
 
     fn step(&mut self, input: &InputFrame<Action>) {
-        self.vignette.step(input);
+        self.play.step(input);
         self.steps += 1;
         if let Some(audio) = &mut self.audio {
-            let v = &self.vignette;
+            let v = self.play.vignette();
             audio.step(&v.heard, self.steps, v.camera.position().0, v.danger());
         }
     }
@@ -3100,7 +3100,7 @@ impl Game for VignetteGame {
     }
 
     fn scene(&self) -> Option<&Scene> {
-        Some(&self.vignette.scene)
+        Some(&self.play.vignette().scene)
     }
 
     fn clear_color(&self) -> Color {
