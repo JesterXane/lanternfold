@@ -29,6 +29,13 @@ The pop-up storybook metroidvania that shows off AgenticEngine: a tech demo, one
 - **The area's shape:** two chapters. **Chapter 1, the Dusk Wood** (the bar test's forest: meadow, mound, the giant's glade, the canopy), then a page turn into **chapter 2, the Roots Below** (caverns of roots, glowing fungi, paper falls), ending at the boss's hollow. About 14 rooms: five abilities need about two rooms each to teach (a safe room to learn it, a room that tests it) plus rooms that combine them.
 - **The order abilities come in,** each found in its own room, then taught, then needed: the flare (from the start), the lantern's paper power, double jump, wall jump, dash, glide.
 
+## Rooms, teaching, secrets, platforms (Decided Nov 16)
+
+- **The rooms**, in order: (1) Meadow Gate, (2) Beetle Mound, (3) Mushroom Hollow, (4) Paper Bridge, (5) Giant's Glade, (6) Canopy Climb, (7) Hollow Trunk, (8) Crown and Shrine; a page turn; (9) Root Cavern, (10) Fungus Gallery, (11) Updraft Well, (12) Paper Falls, (13) Moth's Hollow, (14) Giant's Reach. What each holds: `DECISIONS.md`, Nov 16, "The rooms, teaching, secrets and platforms".
+- **Teaching:** pictured pages: a small pop-up illustration unfolds when a power is found, showing the move and its button, with no words; the room then teaches by its shape.
+- **Secrets:** lost pages behind later abilities; all of them unfold a final illustration at the end.
+- **Platforms:** native Windows first, keyboard and gamepad; the web later.
+
 ## Proposed (each needs the owner's answer)
 
 - **The teaching rule, checked:** each room's data lists the moves it needs; a test walks the map in the order the player can and fails if any obstacle needs a move not yet taught.
@@ -37,8 +44,8 @@ The pop-up storybook metroidvania that shows off AgenticEngine: a tech demo, one
 
 ## Open
 
-- Platforms (native only, or the web too) and controls (keyboard, gamepad).
-- The save point's form and what it saves; a map screen.
+- The save shrine's form and what it saves; a map screen.
+- How many lost pages, and where.
 - New creatures beyond the thorn-beetle; the boss's design.
 - Story beats and any words on screen.
 - Music and sound per chapter.
