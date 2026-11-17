@@ -1,7 +1,8 @@
 //! The vignette (`docs/design/bar-test.md`, step 6; `DECISIONS.md`, 2026-11-15, "The scene's
 //! layout, the beetle's hit, the ending and the backdrop picks"): three screens of dusk forest, left
 //! to right, the camera following the wanderer. It starts on the forest floor; mid-way the
-//! thorn-beetle patrols a raised ledge; the forest giant lies at the far right.
+//! thorn-beetle patrols a raised ledge; standing still at the end wall starts the ending (the
+//! forest giant that lay there was removed at the ECS port's step P4, `DECISIONS.md`, Nov 17).
 //!
 //! The movement and jump are the sample game's (box against solid, flush stops, a jump only from
 //! the ground), scaled to a 1920 by 1080 view; the game is a plain struct stepped at 60 Hz, its
@@ -10,9 +11,8 @@
 use crate::cutout::{self, PaperRig, Rig};
 use crate::figure::{self, Clothes, Motion};
 use crate::sound::{self, Audio};
-use crate::{forest_giant, thorn_beetle};
+use crate::thorn_beetle;
 use engine_audio::{Clock, Report, Sender};
-use engine_core::animation::ClipId;
 use engine_core::bone_clip::BoneClip;
 use engine_core::camera::{AxisRig, Bounds, Camera, CameraRig, OneSided, Smoothing, Target};
 use engine_core::scaled_clock::ScaledClock;
@@ -62,7 +62,7 @@ const MOUND_SINK: f64 = 20.0;
 const MOUND_BASE: f64 = 507.0;
 /// The most the wanderer is drawn below its box to stand on a slope (world units).
 const SETTLE_MOST: f64 = 18.0;
-/// Where the wanderer may go no further right: before the giant.
+/// Where the wanderer may go no further right: the end wall.
 pub const END: f64 = 4870.0;
 
 /// The wanderer's box (width, height), its rig's scale, and its movement: it runs at `RUN`, and a
@@ -161,7 +161,7 @@ pub fn bind(map: &mut ActionMap<Action>) {
 }
 
 /// The level's solids for the engine's physics (`docs/plan.md`, step 3): walls at the start and
-/// before the giant, and the ground (the floor, with the mound's outline read from its picture) as
+/// at the end wall, and the ground (the floor, with the mound's outline read from its picture) as
 /// one ground line, a point every 8 units, so the mound's slopes are walked as slopes (lanternfold's
 /// `DECISIONS.md`, Nov 16: slopes in the engine).
 pub fn level_solids(ground: &Ground) -> engine_physics::Solids {
@@ -388,26 +388,15 @@ const TOUCH_INSET: f64 = 8.0;
 const ICON_SCALE: f64 = 0.28;
 const ICON_AT: (f64, f64) = (48.0, 40.0);
 
-/// The forest giant: its rig scale (about 665 long and 457 tall on screen), where its root lies
-/// (facing left, its snout about 85 past the end wall), how far it sinks into the floor, and its
-/// layer behind the wanderer and the beetle.
-pub const GIANT_SCALE: f64 = 0.5;
-pub const GIANT_X: f64 = 5280.0;
-const GIANT_SINK: f64 = 10.0;
-const GIANT_LAYER: i32 = 20;
-/// The giant wakes once the wanderer's feet pass this.
-pub const WAKE_X: f64 = 4100.0;
-/// The ending (`DECISIONS.md`, 2026-11-15): standing still within `NEAR_END` of the end wall
-/// for `STILL_FOR` before the awake giant, it bows (its neck and head lowered a further
-/// `NECK_BOW` and `HEAD_BOW` over `BOW_TIME`); from `NIGHT_START` night falls over `NIGHT_TIME`
-/// (the playfield's ambient sinks to `NIGHT_AMBIENT` and a wash darkens the cards behind it, while
-/// the lantern, the embers, the motes and the giant's flowers go on glowing), and from `FADE_START`
-/// the screen fades to the night sky over `FADE_TIME`.
+/// The ending (`DECISIONS.md`, 2026-11-15; without the giant since Nov 17's port step P4): standing
+/// still within `NEAR_END` of the end wall for `STILL_FOR`, the lantern brightens over `BOW_TIME`
+/// (the time the giant's bow took, kept for the lantern); from `NIGHT_START` night falls over
+/// `NIGHT_TIME` (the playfield's ambient sinks to `NIGHT_AMBIENT` and a wash darkens the cards
+/// behind it, while the lantern, the embers and the motes go on glowing), and from `FADE_START` the
+/// screen fades to the night sky over `FADE_TIME`.
 const NEAR_END: f64 = 160.0;
 const STILL_FOR: f64 = 1.0;
 const BOW_TIME: f64 = 1.5;
-const NECK_BOW: f64 = 0.32;
-const HEAD_BOW: f64 = 0.25;
 const NIGHT_START: f64 = 0.6;
 const NIGHT_TIME: f64 = 3.0;
 const NIGHT_AMBIENT: (f32, f32, f32) = (0.05, 0.06, 0.13);
@@ -425,7 +414,7 @@ const FADE_LAYER: i32 = 100;
 
 /// The light (`docs/design/bar-test.md`, step 6): a dusky blue ambient over the playfield (the
 /// backdrop's layers are left as painted), the lantern's warm light (brighter by `LANTERN_RISE`
-/// as the giant bows), the giant's flowers' soft blue, a faint amber at the beetle's thorns.
+/// as the ending begins), a faint amber at the beetle's thorns.
 /// Radii and cores are world units (a light under a rig's bone is scaled by the rig, so [`light`]
 /// divides it back out).
 const AMBIENT: (f32, f32, f32) = (0.4, 0.42, 0.6);
@@ -453,27 +442,10 @@ const FAR_LEG: [&str; 3] = ["far-thigh", "far-shin", "far-foot"];
 const EMBER_LAYER: i32 = MOTE_LAYER;
 /// The lantern's glass in its part's bone (master pixels from the lantern's pivot).
 const LANTERN_GLASS: (f64, f64) = (4.0, 73.0);
-/// The giant's flower light, from its body's pivot (master pixels, before the mirror).
-const FLOWERS: (f64, f64) = (-120.0, -170.0);
 /// The beetle's thorn light, from its body's pivot.
 const THORNS: (f64, f64) = (0.0, -230.0);
 /// Drifting motes: their layer, just in front of the playfield's characters.
 const MOTE_LAYER: i32 = 50;
-
-/// Where the giant is in its waking.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Waking {
-    Asleep,
-    Waking,
-    Awake,
-}
-
-/// The forest giant: its waking, seconds into it, and its pose this step.
-pub struct Giant {
-    pub waking: Waking,
-    t: f64,
-    pose: Pose,
-}
 
 /// What the vignette makes a sound of, for `crate::sound` to voice (`docs/design/bar-test.md`,
 /// step 7).
@@ -487,15 +459,11 @@ pub enum Sound {
     Click,
     /// The beetle turning.
     Scrape,
-    /// The giant's breath, each of its sleeping or waking clip's cycles.
-    Breath,
-    /// The giant waking.
-    Groan,
     Hurt,
     /// The last life lost.
     Lose,
-    /// The giant bows.
-    Bow,
+    /// The ending began: night falls, silently (the score and the bed fade into it).
+    Nightfall,
     /// The vignette began again.
     Restart,
 }
@@ -509,13 +477,9 @@ pub struct Heard {
 }
 
 /// How near harm is for the score (`Vignette::danger`): full within `DANGER_NEAR` of the beetle's
-/// body, none past `DANGER_FAR`; `WAKING_DANGER` while the giant wakes, easing to none over
-/// `WAKING_EASE` seconds once it is awake (its waking is shorter than a bar, so the score's turn
-/// to tense, which waits for the next bar, would otherwise be called off before it came).
+/// body, none past `DANGER_FAR`.
 const DANGER_NEAR: f64 = 220.0;
 const DANGER_FAR: f64 = 700.0;
-const WAKING_DANGER: f64 = 0.8;
-const WAKING_EASE: f64 = 4.0;
 /// The beetle's patrol clip time between its feet's clicks (half its clip: one a tripod).
 const CLICK_EVERY: f64 = 0.45;
 /// The fall speed (pixels a second) that lands at full strength.
@@ -576,19 +540,15 @@ pub struct Vignette {
     /// The floor and the mound.
     pub ground: Ground,
     /// The characters' rims and shadows: copies of each rig behind it (the wanderer's, the
-    /// beetle's, the giant's).
-    rims: [RigNodes; 3],
+    /// beetle's).
+    rims: [RigNodes; 2],
     /// The rims' sprites: unlit at dusk, taking the light as night falls (so they sink into the
     /// dark but for what the lantern lights).
     rim_sprites: Vec<NodeId>,
-    shadows: [RigNodes; 3],
+    shadows: [RigNodes; 2],
     /// The lantern icons, one a life.
     icons: Vec<NodeId>,
-    g_skeleton: Skeleton,
-    g_clips: [BoneClip; 3],
-    g_rig: RigNodes,
-    pub giant: Giant,
-    /// Seconds the wanderer has stood still before the awake giant.
+    /// Seconds the wanderer has stood still near the end wall.
     near: f64,
     /// Seconds since the ending began.
     pub ending: Option<f64>,
@@ -759,21 +719,6 @@ impl Vignette {
             &[&thorn_beetle::RIG.skin()],
         );
         let icons = (0..LIVES).map(|i| add_icon(&mut scene, i)).collect();
-        let g_skeleton = forest_giant::RIG.skeleton();
-        let g_rig = add_rig(
-            &mut scene,
-            Pass::World,
-            None,
-            GIANT_LAYER,
-            Transform::IDENTITY,
-            &g_skeleton,
-        );
-        add_slots(
-            &mut scene,
-            &g_rig,
-            &forest_giant::RIG.slots(),
-            &[&forest_giant::RIG.skin()],
-        );
         // A copy of a rig behind it in `skin`: its rim (unlit, a muted cream) or its shadow.
         let copy = |scene: &mut Scene,
                     skeleton: &Skeleton,
@@ -798,10 +743,9 @@ impl Vignette {
             }
             (nodes, drawn)
         };
-        let rigs: [(&Rig, &Skeleton, i32); 3] = [
+        let rigs: [(&Rig, &Skeleton, i32); 2] = [
             (&figure::RIG, &w_skeleton, HERO_LAYER),
             (&thorn_beetle::RIG, &b_skeleton, BEETLE_LAYER),
-            (&forest_giant::RIG, &g_skeleton, GIANT_LAYER),
         ];
         let rim_copies = rigs.map(|(rig, skeleton, layer)| {
             let skin = rig.rim_skin(rim_tint());
@@ -829,11 +773,6 @@ impl Vignette {
         );
         scene.set_lit(night_wash, 0.0);
         scene.set_visible(night_wash, false);
-        let giant = Giant {
-            waking: Waking::Asleep,
-            t: 0.0,
-            pose: g_skeleton.setup_pose(),
-        };
         let lantern_bone = w_rig.bones[figure::RIG.index("lantern")];
         let lantern = light(
             &mut scene,
@@ -862,13 +801,6 @@ impl Vignette {
             EMBER_LAYER,
             Visual::Particles(lantern_embers()),
             Transform::IDENTITY,
-        );
-        light(
-            &mut scene,
-            g_rig.bones[forest_giant::RIG.index("body")],
-            (GIANT_LAYER, GIANT_SCALE),
-            FLOWERS,
-            PointLight::new(Color::linear(0.25, 0.7, 1.0, 1.0), 420.0, 130.0),
         );
         light(
             &mut scene,
@@ -964,10 +896,6 @@ impl Vignette {
             rim_sprites,
             shadows,
             icons,
-            g_clips: forest_giant::bone_clips(),
-            g_skeleton,
-            g_rig,
-            giant,
             near: 0.0,
             ending: None,
             since: 0.0,
@@ -1009,11 +937,6 @@ impl Vignette {
         self.clock = ScaledClock::new();
         self.safe = None;
         self.over = None;
-        self.giant = Giant {
-            waking: Waking::Asleep,
-            t: 0.0,
-            pose: self.g_skeleton.setup_pose(),
-        };
         self.near = 0.0;
         self.ending = None;
         self.since = 0.0;
@@ -1200,7 +1123,7 @@ impl Vignette {
     }
 
     /// The rest of a fixed step after the beetle's (port step P3, the `finish_after_beetle`
-    /// system): a touch of it, the giant, the clips, the camera, the scene.
+    /// system): a touch of it, the ending, the clips, the camera, the scene.
     pub fn finish_after_beetle(
         &mut self,
         w: &mut Wanderer,
@@ -1278,22 +1201,21 @@ impl Vignette {
             }
         }
 
-        // The ending: standing still near the end wall before the awake giant.
+        // The ending: standing still near the end wall.
         let near = w.hero.pos.0 + HERO_SIZE.0 >= END - NEAR_END;
-        if playing && self.giant.waking == Waking::Awake && w.hero.on_ground && run == 0.0 && near {
+        if playing && w.hero.on_ground && run == 0.0 && near {
             self.near += STEP;
             if self.near >= STILL_FOR {
                 self.ending = Some(0.0);
                 self.heard.push(Heard {
-                    sound: Sound::Bow,
-                    x: GIANT_X,
+                    sound: Sound::Nightfall,
+                    x: END,
                     strength: 1.0,
                 });
             }
         } else {
             self.near = 0.0;
         }
-        self.step_giant(w, dt);
 
         // The wanderer's figure: its stride driven by the distance it covers, easing in and out;
         // its time in the air; a landing's squash; then its clothes swung over the pose.
@@ -1567,77 +1489,8 @@ impl Vignette {
         }
     }
 
-    /// The giant's step: asleep until the wanderer passes `WAKE_X`, then waking, then awake; its
-    /// head following the wanderer's from part way through its waking (through
-    /// `forest_giant::follow`, worked as if it faced right: the root unmirrored and the target
-    /// mirrored about it), and bowing in the ending.
-    fn step_giant(&mut self, w: &mut Wanderer, dt: f64) {
-        let wake_len = forest_giant::CLIPS[forest_giant::WAKE.0 as usize].1;
-        let giant = &mut self.giant;
-        let was = giant.t;
-        giant.t += dt;
-        // A breath each cycle of its sleeping or awake clip.
-        let cycle = match giant.waking {
-            Waking::Asleep => forest_giant::CLIPS[forest_giant::SLEEP.0 as usize].1,
-            Waking::Awake => forest_giant::CLIPS[forest_giant::AWAKE.0 as usize].1,
-            Waking::Waking => 0.0,
-        };
-        if cycle > 0.0 && (was / cycle).floor() != (giant.t / cycle).floor() {
-            self.heard.push(Heard {
-                sound: Sound::Breath,
-                x: GIANT_X,
-                strength: 1.0,
-            });
-        }
-        match giant.waking {
-            Waking::Asleep if w.hero.feet().0 > WAKE_X => {
-                giant.waking = Waking::Waking;
-                giant.t = 0.0;
-                self.heard.push(Heard {
-                    sound: Sound::Groan,
-                    x: GIANT_X,
-                    strength: 1.0,
-                });
-            }
-            Waking::Waking if giant.t >= wake_len => {
-                giant.waking = Waking::Awake;
-                giant.t = 0.0;
-            }
-            _ => {}
-        }
-        let length = |clip: ClipId| forest_giant::CLIPS[clip.0 as usize].1;
-        let (clip, time, look) = match giant.waking {
-            Waking::Asleep => (
-                forest_giant::SLEEP,
-                giant.t % length(forest_giant::SLEEP),
-                0.0,
-            ),
-            Waking::Waking => (forest_giant::WAKE, giant.t, ramp((giant.t - 0.8) / 1.0)),
-            Waking::Awake => (
-                forest_giant::AWAKE,
-                giant.t % length(forest_giant::AWAKE),
-                1.0,
-            ),
-        };
-        let mut pose = forest_giant::pose_at(&self.g_skeleton, &self.g_clips, clip, time);
-        if look > 0.0 {
-            let mut root = Transform::at(GIANT_X, FLOOR + GIANT_SINK);
-            root.scale = (GIANT_SCALE, GIANT_SCALE);
-            let head = (w.hero.center().0, w.hero.pos.1 + 20.0);
-            let target = (2.0 * GIANT_X - head.0, head.1);
-            forest_giant::follow(&self.g_skeleton, &mut pose, root.matrix(), target, look);
-        }
-        if let Some(ending) = self.ending {
-            let bow = ramp(ending / BOW_TIME);
-            pose.local[forest_giant::RIG.index("neck")].rotation += NECK_BOW * bow;
-            pose.local[forest_giant::RIG.index("head")].rotation += HEAD_BOW * bow;
-        }
-        giant.pose = pose;
-    }
-
     /// How near the wanderer is to harm, 0 to 1, for the score: by its distance from the beetle's
-    /// body, at least `WAKING_DANGER` while the giant wakes and easing off after, none in the
-    /// ending or once lost.
+    /// body, none in the ending or once lost.
     pub fn danger(&self, w: &Wanderer, tb: &ThornBeetle) -> f32 {
         if self.ending.is_some() || self.over.is_some() {
             return 0.0;
@@ -1647,12 +1500,7 @@ impl Vignette {
         let (dx, dy) = (c.0 - (body.0 + size.0 * 0.5), c.1 - (body.1 + size.1 * 0.5));
         let d = (dx * dx + dy * dy).sqrt();
         let near = (1.0 - (d - DANGER_NEAR) / (DANGER_FAR - DANGER_NEAR)).clamp(0.0, 1.0);
-        let waking = match self.giant.waking {
-            Waking::Asleep => 0.0,
-            Waking::Waking => WAKING_DANGER,
-            Waking::Awake => WAKING_DANGER * (1.0 - self.giant.t / WAKING_EASE).max(0.0),
-        };
-        near.max(waking) as f32
+        near as f32
     }
 
     /// How dark the fade is: in from the night sky at a start, out to it as the last life goes
@@ -1717,7 +1565,7 @@ impl Vignette {
         scene.set_visible(self.rims[0].root, shown);
         scene.set_visible(self.shadows[0].root, shown);
 
-        // The beetle and the giant fold up into view like the scenery, hinged at their feet.
+        // The beetle folds up into view like the scenery, hinged at its feet.
         let cx = self.camera.view_center().0;
         let beetle = &tb.beetle;
         let mut root = Transform::at(beetle.x, self.ground.at(beetle.x));
@@ -1749,13 +1597,6 @@ impl Vignette {
         for (i, icon) in self.icons.iter().enumerate() {
             scene.set_visible(*icon, (i as u32) < self.lives);
         }
-        let mut root = Transform::at(GIANT_X, FLOOR + GIANT_SINK);
-        root.scale = (
-            -GIANT_SCALE,
-            GIANT_SCALE * standing(GIANT_X, GIANT_HALF, cx),
-        );
-        let rigs = [&self.g_rig, &self.rims[2], &self.shadows[2]];
-        pose_rig(scene, rigs, root, &self.giant.pose);
         scene.set_visual(self.fade, fade_visual(fade));
         scene.set_visible(self.fade, fade > 0.0);
         scene.set_visual(self.night_wash, night_visual(night));
@@ -2368,7 +2209,7 @@ fn card_span(s: f64, margin: f64) -> (f64, f64) {
 /// How far left of the level the camera may see: the book's edge, past the page.
 const MARGIN: f64 = 260.0;
 /// Where the book folds: the right edge the view reaches with the wanderer at the end wall (the
-/// giant's tail sinks into the gutter's shadow).
+/// gutter's shadow at the right).
 const FOLD_X: f64 = 5575.0;
 /// The page edge's width (its stack of pages), and the gutter's.
 const PAGE_EDGE: f64 = 28.0;
@@ -2608,9 +2449,8 @@ fn standing(x: f64, half: f64, cx: f64) -> f64 {
     standing_at(VIEW.0 * 0.5 + (x - cx), half)
 }
 
-/// The beetle's and the giant's half widths on screen, for their folding.
+/// The beetle's half width on screen, for its folding.
 const BEETLE_HALF: f64 = 80.0;
-const GIANT_HALF: f64 = 330.0;
 
 /// How far in from a screen edge a piece of scenery takes to fold up (screen pixels), and how
 /// flat it lies before (a sliver, so it never vanishes outright).
@@ -2704,7 +2544,7 @@ const PAPER_SHADOW: u32 = 100;
 /// The backdrop's paper rim, in its pictures' pixels (they show at about their own size).
 const BACKDROP_RIM: u32 = 3;
 /// Each rig's paper rim, in its master's pixels: about 2 on screen at its scale.
-const RIMS: [u32; 3] = [14, 12, 5];
+const RIMS: [u32; 2] = [14, 12];
 /// A shadow's tint, and how far down and right it falls on screen: the scenery's and the
 /// characters'.
 const SHADOW: (f32, f32) = (0.02, 0.65);
@@ -2962,7 +2802,7 @@ fn backdrop(scene: &mut Scene) -> Vec<Card> {
 /// Loads every picture the vignette draws, and its layer groups: the wanderer's parts and the
 /// backdrop.
 pub fn load(gpu: &Gpu, renderer: &mut Renderer) -> Result<(), String> {
-    let rigs: [&Rig; 3] = [&figure::RIG, &thorn_beetle::RIG, &forest_giant::RIG];
+    let rigs: [&Rig; 2] = [&figure::RIG, &thorn_beetle::RIG];
     let mut atlas = AtlasBuilder::default();
     for (rig, rim) in rigs.into_iter().zip(RIMS) {
         rig.add_paper_to(&mut atlas, rim)?;

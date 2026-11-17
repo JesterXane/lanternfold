@@ -115,25 +115,26 @@ fn walk_run() -> Vec<(u32, u64)> {
     })
 }
 
-/// Recorded from the `Vignette` struct before the port (P0). Each `(step, hash)`.
+/// Recorded from the `Vignette` struct before the port (P0), and again at P4 when the forest
+/// giant was removed (`DECISIONS.md`, Nov 17, "The ECS port, P4"). Each `(step, hash)`.
 const TRYOUT: [(u32, u64); 9] = [
-    (100, 0x160c6d75b306a3b6),
-    (200, 0xbc95d15fb14ba82d),
-    (300, 0x36b20909e1c30b62),
-    (400, 0xcf58f94eb7ac8690),
-    (500, 0x3813eacdbc76f9d5),
-    (600, 0xe64cb91b877f3d7a),
-    (700, 0x649b073e3cdee8be),
-    (800, 0xc1ebb6373b0dd87f),
-    (820, 0x60f5fa9d88f1fb4c),
+    (100, 0x08e2a16fc2a5baf2),
+    (200, 0x31c10ff8b833fabe),
+    (300, 0x67a7b0bf31dee55e),
+    (400, 0xb8042c8ea6741f7a),
+    (500, 0x557510662fb43cc2),
+    (600, 0xa7ef90d4dc770b54),
+    (700, 0x2219f79b5fd0e577),
+    (800, 0x0ad66fa2f2a31366),
+    (820, 0x9b5b9f4fa34d0bfb),
 ];
 const WALK: [(u32, u64); 6] = [
-    (100, 0x2544300a98610794),
-    (200, 0xa0670a5d6390af0a),
-    (300, 0x37210526049f0a45),
-    (400, 0x1c0432a13157ddee),
-    (500, 0xf861c5c8eed5ac2c),
-    (600, 0x1ccb7ae1b6e10255),
+    (100, 0xccce16386551db36),
+    (200, 0xeae9127af89e9206),
+    (300, 0x9821727fd4563048),
+    (400, 0xf710f2c4b906225b),
+    (500, 0x198dd60400a8733a),
+    (600, 0x10f114a2df0b8c53),
 ];
 
 #[test]
