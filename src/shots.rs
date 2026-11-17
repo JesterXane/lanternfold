@@ -110,6 +110,7 @@ mod native {
             Some("time") => return time(&gpu),
             Some("measure") => return measure(&gpu),
             Some("stills") => return stills(&gpu, &folder),
+            Some("lantern") => return lantern_run(&gpu, &folder),
             Some("figure") => return figure(&gpu, &folder),
             _ => {}
         }
@@ -669,6 +670,98 @@ mod native {
                 }
             }
         }
+        Ok(())
+    }
+
+    /// The lantern's try-out run (`docs/plan.md`, step 4): every power on and the first room's
+    /// try-out pieces, scripted: run right, jump when stopped against a step, flare when stopped
+    /// at the door and when the beetle is just ahead. Prints what happens and saves every
+    /// `EVERY`th step from step 20 as `<folder>/lantern-<step>.png`.
+    fn lantern_run(gpu: &Gpu, folder: &str) -> Result<(), String> {
+        use engine_platform::input::{ActionMap, InputEvent, Key};
+        use lanternfold::vignette::{self, Action, HERO_SIZE, VIEW, Vignette};
+        const EVERY: u32 = 6;
+        const STEPS: u32 = 820;
+        let mut renderer = Renderer::with_samples(gpu, 1)?;
+        renderer.set_hdr(gpu, true)?;
+        vignette::load(gpu, &mut renderer)?;
+        let mut map: ActionMap<Action> = ActionMap::new();
+        vignette::bind(&mut map);
+        let mut game = Vignette::with_tryout(true);
+        let size = (VIEW.0 as u32, VIEW.1 as u32);
+        let target = Target::new(gpu, size);
+        let (mut jump_held, mut flare_held, mut flared_beetle) = (0u32, 0u32, false);
+        let press = |map: &mut ActionMap<Action>, key: Key, down: bool| {
+            map.handle(if down {
+                InputEvent::KeyDown { key, repeat: false }
+            } else {
+                InputEvent::KeyUp { key }
+            });
+        };
+        let mut was = (Vec::new(), Vec::new(), false);
+        for step in 0..STEPS {
+            if step == 10 {
+                press(&mut map, Key::ArrowRight, true);
+            }
+            let hero = &game.hero;
+            let stopped = hero.vel.0.abs() < 1.0 && hero.vel.1.abs() < 1.0;
+            let blocked = step > 40 && ((stopped && hero.on_ground) || hero.body.wall != 0.0);
+            let stuck = step > 40 && stopped;
+            let door_ahead = game.doors.iter().any(|d| {
+                d.solid() && (0.0..20.0).contains(&(d.rect.x - (hero.pos.0 + HERO_SIZE.0)))
+            });
+            let beetle_ahead = {
+                let (body, _) = game.beetle.body(&game.ground);
+                (0.0..60.0).contains(&(body.0 - (hero.pos.0 + HERO_SIZE.0)))
+            };
+            let wants_flare = (blocked && door_ahead) || (!flared_beetle && beetle_ahead);
+            if flare_held == 0 && wants_flare && game.lamp.ready() {
+                flared_beetle |= beetle_ahead;
+                flare_held = 2;
+                press(&mut map, Key::KeyF, true);
+            } else if flare_held > 0 {
+                flare_held -= 1;
+                if flare_held == 0 {
+                    press(&mut map, Key::KeyF, false);
+                }
+            }
+            if jump_held == 0 && (blocked || stuck) && !door_ahead {
+                jump_held = 14;
+                press(&mut map, Key::Space, true);
+            } else if jump_held > 0 {
+                jump_held -= 1;
+                if jump_held == 0 {
+                    press(&mut map, Key::Space, false);
+                }
+            }
+            game.step(&map.take_step());
+            let now = (
+                game.folds.iter().map(|f| f.solid()).collect::<Vec<_>>(),
+                game.doors.iter().map(|d| d.opening).collect::<Vec<_>>(),
+                game.beetle.stun.stunned(),
+            );
+            if now != was {
+                println!(
+                    "step {step}: hero at ({:.0}, {:.0}); folds up {:?}, doors opening {:?}, beetle stunned {}, lives {}",
+                    game.hero.pos.0, game.hero.pos.1, now.0, now.1, now.2, game.lives
+                );
+                was = now;
+            }
+            if step >= 20 && step % EVERY == 0 {
+                let frame = game.scene.frame(1.0, VIEW);
+                renderer.render(gpu, &frame, VIEW, &target, vignette::sky());
+                let rgba = block_on(read_rgba(gpu, &target))?;
+                save(&format!("{folder}/lantern-{step}.png"), size, rgba)?;
+            } else {
+                // Drawn anyway, so what the GPU simulates runs as in play.
+                let frame = game.scene.frame(1.0, VIEW);
+                renderer.render(gpu, &frame, VIEW, &target, vignette::sky());
+            }
+        }
+        println!(
+            "at the end: lives {}, hero at ({:.0}, {:.0}), wall {}, charge {:.2}",
+            game.lives, game.hero.pos.0, game.hero.pos.1, game.hero.body.wall, game.lamp.charge
+        );
         Ok(())
     }
 

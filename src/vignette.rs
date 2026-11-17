@@ -39,7 +39,9 @@ use engine_render::simulation::Simulation;
 use engine_render::spectacle::{Impact, Place, impact};
 use engine_render::transform::Transform;
 
+use crate::lantern::{self, Door, Fold, Folding, Kind, Lantern, Stun};
 use crate::movement::{self, Body, Controls, Event, Powers, Tuning};
+use crate::paper;
 use engine_core::vec::IVec2;
 use engine_physics::{Aabb, GroundLine, SolidBox};
 
@@ -102,6 +104,11 @@ const GRAIN: TextureId = TextureId(TEXTURES + 9);
 const PAGES: TextureId = TextureId(TEXTURES + 10);
 const GUTTER: TextureId = TextureId(TEXTURES + 11);
 const FACING: TextureId = TextureId(TEXTURES + 12);
+/// The flare's ring, and the try-out pieces' cards (a fold's at its index past `FOLD_CARDS`, a
+/// door's past `DOOR_CARDS`).
+const RING: TextureId = TextureId(TEXTURES + 60);
+const FOLD_CARDS: u32 = TEXTURES + 61;
+const DOOR_CARDS: u32 = TEXTURES + 81;
 
 macro_rules! art {
     ($path:literal) => {
@@ -116,11 +123,13 @@ pub enum Action {
     Jump,
     /// The dash (`SPEC.md`, "Movement": Shift or X, RB).
     Dash,
+    /// The lantern's flare (`SPEC.md`, "Movement": F or C, the west button).
+    Flare,
 }
 
 /// Binds arrows or A/D and the d-pad to move, Space, Up, W or the bottom face button to jump.
 pub fn bind(map: &mut ActionMap<Action>) {
-    let bindings: [(Action, &[Key], PadButton); 4] = [
+    let bindings: [(Action, &[Key], PadButton); 5] = [
         (
             Action::Left,
             &[Key::ArrowLeft, Key::KeyA],
@@ -141,6 +150,7 @@ pub fn bind(map: &mut ActionMap<Action>) {
             &[Key::ShiftLeft, Key::ShiftRight, Key::KeyX],
             PadButton::RightShoulder,
         ),
+        (Action::Flare, &[Key::KeyF, Key::KeyC], PadButton::West),
     ];
     for (action, keys, button) in bindings {
         for &key in keys {
@@ -155,6 +165,11 @@ pub fn bind(map: &mut ActionMap<Action>) {
 /// one ground line, a point every 8 units, so the mound's slopes are walked as slopes (lanternfold's
 /// `DECISIONS.md`, Nov 16: slopes in the engine).
 pub fn level_solids(ground: &Ground) -> engine_physics::Solids {
+    with_pieces(ground, &[])
+}
+
+/// The level's solids with `pieces` (boxes: unfolded paper, shut doors) among them.
+pub fn with_pieces(ground: &Ground, pieces: &[lantern::Rect]) -> engine_physics::Solids {
     let wall = |x: f64, w: f64| SolidBox {
         aabb: Aabb::new(IVec2::new(x as i32, -1000), IVec2::new(w as i32, 2000)),
         layer: 1,
@@ -165,18 +180,22 @@ pub fn level_solids(ground: &Ground) -> engine_physics::Solids {
         points.push(IVec2::new(x, ground.at(f64::from(x)).round() as i32));
     }
     points.push(IVec2::new(WIDTH as i32 + 400, FLOOR as i32));
-    engine_physics::Solids::new(vec![wall(-200.0, 200.0), wall(END, 400.0)], None, 64)
-        .with_lines(vec![GroundLine::new(points, 1)])
+    let mut boxes = vec![wall(-200.0, 200.0), wall(END, 400.0)];
+    boxes.extend(pieces.iter().map(|r| SolidBox {
+        aabb: Aabb::new(
+            IVec2::new(r.x.round() as i32, r.y.round() as i32),
+            IVec2::new(r.w.round() as i32, r.h.round() as i32),
+        ),
+        layer: 1,
+        height: None,
+    }));
+    engine_physics::Solids::new(boxes, None, 64).with_lines(vec![GroundLine::new(points, 1)])
 }
 
-/// The movement powers to play with: every one when `LANTERNFOLD_MOVES` is `all` (to try them
-/// before the rooms that teach them are built), else none.
-pub fn powers_from_env() -> Powers {
-    if std::env::var("LANTERNFOLD_MOVES").is_ok_and(|v| v == "all") {
-        Powers::ALL
-    } else {
-        Powers::default()
-    }
+/// Whether every power is on to try (`LANTERNFOLD_MOVES=all`): the movement, the paper power, and
+/// the first room's try-out pieces (`paper::tryout`).
+pub fn trying() -> bool {
+    std::env::var("LANTERNFOLD_MOVES").is_ok_and(|v| v == "all")
 }
 
 /// The ground: the floor, and the mound's top read from its picture, a height a world pixel.
@@ -307,6 +326,8 @@ pub struct Beetle {
     patrol: f64,
     /// Seconds into a turn, while it turns.
     turning: Option<f64>,
+    /// Its stun from a flare, while it lasts.
+    pub stun: Stun,
 }
 
 impl Beetle {
@@ -316,6 +337,7 @@ impl Beetle {
             facing: -1.0,
             patrol: 0.0,
             turning: None,
+            stun: Stun::default(),
         }
     }
 
@@ -543,6 +565,20 @@ pub struct Vignette {
     lit_night: f64,
     /// The lantern's light.
     lantern: NodeId,
+    /// The flare, its tuning, and where the lantern's glass was last placed (the flare and the
+    /// glow reach from there).
+    pub lamp: Lantern,
+    lamp_tuning: lantern::Tuning,
+    glass: (f64, f64),
+    /// Whether the paper power is learned.
+    pub paper: bool,
+    /// The folded paper and the light-sealed doors, their cards and shadows (and a door's seal
+    /// light and glow), and which of them blocked the way when the solids were last built.
+    pub folds: Vec<Fold>,
+    pub doors: Vec<Door>,
+    fold_nodes: Vec<(NodeId, NodeId)>,
+    door_nodes: Vec<DoorNodes>,
+    blocking: Vec<bool>,
     /// The lantern's embers, an emitter at its glass in the world.
     embers: NodeId,
     /// The scenery standing on the cards, folding up into view.
@@ -554,6 +590,28 @@ pub struct Vignette {
     /// What was heard this step.
     pub heard: Vec<Heard>,
 }
+
+/// A light-sealed door's nodes: its card and shadow, its seal's light, and the seal's glow
+/// while it is sealed.
+struct DoorNodes {
+    card: NodeId,
+    shadow: NodeId,
+    light: NodeId,
+    glow: Option<NodeId>,
+}
+
+/// The paper's layer on the playfield (behind the wanderer, in front of the beetle), and the
+/// doors'.
+const FOLD_LAYER: i32 = 34;
+const DOOR_LAYER: i32 = 36;
+/// The seal's light: a cool gold, pulsing.
+const SEAL_LIGHT: (f32, f32, f32) = (1.1, 0.95, 0.55);
+/// How bright the lantern burns just spent (of its full light), and how much brighter and
+/// wider the flare's moment flashes it, over `FLARE_FLASH` seconds.
+const SPENT_LIGHT: f64 = 0.35;
+const FLARE_BRIGHT: f64 = 2.2;
+const FLARE_WIDE: f64 = 0.6;
+const FLARE_FLASH: f64 = 0.3;
 
 /// Where the wanderer starts: a little in from the left, on the floor.
 const START: (f64, f64) = (240.0, FLOOR - HERO_SIZE.1);
@@ -611,6 +669,11 @@ fn hero_at_start(skeleton: &Skeleton) -> Hero {
 
 impl Vignette {
     pub fn new() -> Vignette {
+        Vignette::with_tryout(trying())
+    }
+
+    /// The vignette, with every power on and the first room's try-out pieces when `tryout`.
+    pub fn with_tryout(tryout: bool) -> Vignette {
         let mut scene = Scene::new();
         let cards = backdrop(&mut scene);
         book(&mut scene);
@@ -773,6 +836,58 @@ impl Vignette {
         );
         motes(&mut scene);
         set_atmosphere(&mut scene);
+        let (folds, doors) = if tryout {
+            paper::tryout(FLOOR)
+        } else {
+            (Vec::new(), Vec::new())
+        };
+        let fold_nodes = folds
+            .iter()
+            .enumerate()
+            .map(|(i, f)| {
+                add_piece(
+                    &mut scene,
+                    FOLD_LAYER,
+                    TextureId(FOLD_CARDS + i as u32),
+                    f.rect,
+                )
+            })
+            .collect();
+        let door_nodes = doors
+            .iter()
+            .enumerate()
+            .map(|(i, d)| {
+                let (card, shadow) = add_piece(
+                    &mut scene,
+                    DOOR_LAYER,
+                    TextureId(DOOR_CARDS + i as u32),
+                    d.rect,
+                );
+                let light = scene.add(
+                    Pass::World,
+                    None,
+                    DOOR_LAYER,
+                    Visual::Light(Light::Point(seal_light(0.0, 1.0))),
+                    Transform::at(d.seal.0, d.seal.1),
+                );
+                let glow = engine_render::spectacle::magic(
+                    &mut scene,
+                    Place::world(d.seal, DOOR_LAYER + 1),
+                    &engine_render::spectacle::Magic {
+                        color: Color::linear(1.6, 1.2, 0.5, 1.0),
+                        radius: 9.0,
+                        trail: 0.0,
+                        ..engine_render::spectacle::Magic::default()
+                    },
+                );
+                DoorNodes {
+                    card,
+                    shadow,
+                    light,
+                    glow: Some(glow.nodes[0]),
+                }
+            })
+            .collect();
         let hero = hero_at_start(&w_skeleton);
         let camera = new_camera(hero.center());
         let mut vignette = Vignette {
@@ -786,7 +901,11 @@ impl Vignette {
             over: None,
             phys: level_solids(&Ground::new().expect("the mound's picture decodes")),
             tuning: movement::tuning(),
-            powers: powers_from_env(),
+            powers: if tryout {
+                Powers::ALL
+            } else {
+                Powers::default()
+            },
             ground: Ground::new().expect("the mound's picture decodes"),
             clothes: Clothes::new(&w_skeleton, HERO_SCALE),
             w_skeleton,
@@ -809,6 +928,15 @@ impl Vignette {
             night_wash,
             lit_night: 0.0,
             lantern,
+            lamp: Lantern::default(),
+            lamp_tuning: lantern::tuning(),
+            glass: START,
+            paper: tryout,
+            blocking: vec![false; folds.len() + doors.len()],
+            folds,
+            doors,
+            fold_nodes,
+            door_nodes,
             embers,
             cards,
             sparks: Vec::new(),
@@ -837,6 +965,27 @@ impl Vignette {
         self.near = 0.0;
         self.ending = None;
         self.since = 0.0;
+        self.lamp = Lantern::default();
+        for fold in &mut self.folds {
+            *fold = Fold::new(fold.rect, fold.kind);
+        }
+        for (door, nodes) in self.doors.iter_mut().zip(&mut self.door_nodes) {
+            *door = Door::new(door.rect, door.seal);
+            if nodes.glow.is_none() {
+                let glow = engine_render::spectacle::magic(
+                    &mut self.scene,
+                    Place::world(door.seal, DOOR_LAYER + 1),
+                    &engine_render::spectacle::Magic {
+                        color: Color::linear(1.6, 1.2, 0.5, 1.0),
+                        radius: 9.0,
+                        trail: 0.0,
+                        ..engine_render::spectacle::Magic::default()
+                    },
+                );
+                nodes.glow = Some(glow.nodes[0]);
+            }
+        }
+        self.rebuild_solids();
         self.heard.push(Heard {
             sound: Sound::Restart,
             x: START.0,
@@ -956,9 +1105,11 @@ impl Vignette {
             };
             hero.settle += (want - hero.settle) * (dt * 18.0).min(1.0);
         }
+        self.step_lantern(playing && input.presses(Action::Flare) > 0, dt);
         self.step_beetle(dt);
 
-        // A touch of the beetle costs a life, outside the safe time.
+        // A touch of the beetle costs a life, outside the safe time; a stunned beetle is
+        // harmless.
         if let Some(safe) = &mut self.safe {
             safe.advance(dt);
             if safe.total() >= SAFE_TIME {
@@ -971,7 +1122,11 @@ impl Vignette {
             HERO_SIZE.0 - 2.0 * TOUCH_INSET,
             HERO_SIZE.1 - 2.0 * TOUCH_INSET,
         );
-        if playing && self.safe.is_none() && overlaps(inset, inset_size, body, size) {
+        if playing
+            && self.safe.is_none()
+            && !self.beetle.stun.stunned()
+            && overlaps(inset, inset_size, body, size)
+        {
             self.lives -= 1;
             self.clock.hit_stop(HIT_STOP.0, HIT_STOP.1);
             let x = self.hero.center().0;
@@ -1139,17 +1294,149 @@ impl Vignette {
             !spent
         });
         let bow = self.ending.map_or(0.0, |e| ramp(e / BOW_TIME));
-        self.scene.set_visual(
-            self.lantern,
-            Visual::Light(Light::Point(lantern_light(bow))),
-        );
+        let flash = self
+            .lamp
+            .since
+            .map_or(0.0, |s| (1.0 - s / FLARE_FLASH).max(0.0));
+        let burn = SPENT_LIGHT + (1.0 - SPENT_LIGHT) * ramp(self.lamp.charge);
+        let mut point = lantern_light(bow);
+        let k = (burn + FLARE_BRIGHT * flash) as f32;
+        point.color = Color::linear(point.color.r * k, point.color.g * k, point.color.b * k, 1.0);
+        point.radius *= (0.75 + 0.25 * burn) * (1.0 + FLARE_WIDE * flash);
+        // The light sits under the lantern's bone, so it is scaled by the rig: its reach is given
+        // in world units here, as `light` gives it when it is added.
+        let scale = HERO_SCALE * LANTERN_SIZE;
+        point.radius /= scale;
+        point.core /= scale;
+        self.scene
+            .set_visual(self.lantern, Visual::Light(Light::Point(point)));
         self.place(false);
+    }
+
+    /// The lantern's step: a flare if pressed and full (stunning the beetle and opening a seal it
+    /// reaches), its refill, the paper unfolding where the glow reaches (once the paper power is
+    /// learned), the doors swinging open; and the solids built again when what blocks the way
+    /// has changed.
+    fn step_lantern(&mut self, pressed: bool, dt: f64) {
+        let t = self.lamp_tuning;
+        let at = self.glass;
+        if pressed && self.lamp.flare() {
+            let (node, ends) = paper::flare(
+                &mut self.scene,
+                at,
+                HERO_LAYER + 2,
+                self.time,
+                t.flare_radius,
+                RING,
+            );
+            self.sparks.push((node, ends));
+            self.heard.push(Heard {
+                sound: Sound::Jump,
+                x: at.0,
+                strength: 0.7,
+            });
+            let (body, size) = self.beetle.body(&self.ground);
+            let body = lantern::Rect::new(body.0, body.1, size.0, size.1);
+            if Lantern::reaches(&t, at, &body) {
+                self.beetle.stun.strike(&t, at.0, self.beetle.x);
+                self.beetle.turning = None;
+            }
+            for (door, nodes) in self.doors.iter_mut().zip(&mut self.door_nodes) {
+                if door.flared(&t, at) {
+                    if let Some(glow) = nodes.glow.take() {
+                        self.scene.remove(glow);
+                    }
+                    let (node, ends) =
+                        paper::flecks(&mut self.scene, door.seal, DOOR_LAYER + 1, self.time, 16);
+                    self.sparks.push((node, ends));
+                    self.heard.push(Heard {
+                        sound: Sound::Land,
+                        x: door.seal.0,
+                        strength: 0.6,
+                    });
+                }
+            }
+        }
+        if self.lamp.step(&t, dt) {
+            let (node, ends) = paper::glint(&mut self.scene, at, HERO_LAYER + 2, self.time);
+            self.sparks.push((node, ends));
+        }
+        let hero = lantern::Rect::new(self.hero.pos.0, self.hero.pos.1, HERO_SIZE.0, HERO_SIZE.1);
+        for fold in &mut self.folds {
+            let lit = self.paper && fold.lit(&t, at);
+            match fold.step(&t, lit, dt) {
+                Folding::Opened => {
+                    let top = (fold.rect.x + fold.rect.w * 0.5, fold.rect.y);
+                    let (node, ends) =
+                        paper::flecks(&mut self.scene, top, FOLD_LAYER + 1, self.time, 8);
+                    self.sparks.push((node, ends));
+                    self.heard.push(Heard {
+                        sound: Sound::Land,
+                        x: top.0,
+                        strength: 0.35,
+                    });
+                }
+                Folding::Closing => self.heard.push(Heard {
+                    sound: Sound::Land,
+                    x: fold.rect.x + fold.rect.w * 0.5,
+                    strength: 0.2,
+                }),
+                Folding::Unfolding | Folding::Still => {}
+            }
+        }
+        for door in &mut self.doors {
+            door.step(&t, dt);
+        }
+        // What blocks the way: unfolded paper and shut doors; a piece doesn't take hold while the
+        // wanderer is inside its box (it waits until the wanderer is clear).
+        let wants: Vec<bool> = self
+            .folds
+            .iter()
+            .map(|f| f.solid())
+            .chain(self.doors.iter().map(|d| d.solid()))
+            .zip(self.pieces())
+            .zip(&self.blocking)
+            .map(|((solid, rect), &was)| solid && (was || !rect.overlaps(&hero)))
+            .collect();
+        if wants != self.blocking {
+            self.blocking = wants;
+            self.rebuild_solids();
+        }
+    }
+
+    /// Every piece's box: the folds', then the doors'.
+    fn pieces(&self) -> Vec<lantern::Rect> {
+        self.folds
+            .iter()
+            .map(|f| f.rect)
+            .chain(self.doors.iter().map(|d| d.rect))
+            .collect()
+    }
+
+    /// The solids again, with the pieces that block the way now.
+    fn rebuild_solids(&mut self) {
+        let blocking: Vec<lantern::Rect> = self
+            .pieces()
+            .into_iter()
+            .zip(&self.blocking)
+            .filter(|(_, b)| **b)
+            .map(|(r, _)| r)
+            .collect();
+        self.phys = with_pieces(&self.ground, &blocking);
     }
 
     /// The beetle's step: along the ledge at its patrol speed, turning (in place, by its turn
     /// clip) at either end, then on the other way.
     fn step_beetle(&mut self, dt: f64) {
         let beetle = &mut self.beetle;
+        if beetle.stun.stunned() {
+            let (low, high) = (
+                self.ground.top.0 + BEETLE_MARGIN,
+                self.ground.top.1 - BEETLE_MARGIN,
+            );
+            beetle.x = (beetle.x + beetle.stun.step(&self.lamp_tuning, dt)).clamp(low, high);
+            return;
+        }
         let turn = thorn_beetle::CLIPS[thorn_beetle::TURN.0 as usize].1;
         if let Some(t) = &mut beetle.turning {
             *t += dt * BEETLE_RATE * 0.5;
@@ -1324,6 +1611,7 @@ impl Vignette {
         let bones = self.w_skeleton.world(&self.hero.pose, root.matrix());
         let glass = bones[figure::RIG.index("lantern")].apply(LANTERN_GLASS);
         set(scene, self.embers, Transform::at(glass.0, glass.1));
+        self.glass = glass;
         // Blinks five times a second of scaled time while safe.
         let shown = self
             .safe
@@ -1341,6 +1629,12 @@ impl Vignette {
             BEETLE_SCALE * beetle.facing,
             BEETLE_SCALE * standing(beetle.x, BEETLE_HALF, cx),
         );
+        if beetle.stun.stunned() {
+            // Reeling: tipped up on the side the light came from, trembling, settling as the stun wears off.
+            let k = (beetle.stun.left / self.lamp_tuning.stun).clamp(0.0, 1.0);
+            let tremble = engine_core::math::sin(self.time * 47.0) * 0.04 * k;
+            root.rotation = beetle.stun.push.signum() * 0.3 * k + tremble;
+        }
         let pose = match beetle.turning {
             Some(t) => {
                 thorn_beetle::pose_at(&self.b_skeleton, &self.b_clips, thorn_beetle::TURN, t)
@@ -1398,7 +1692,95 @@ impl Vignette {
                 set(scene, shadow, at);
             }
         }
+
+        // The paper: a step stands up from its foot, a bridge swings down from upright at its
+        // hinge, each springing past and settling (`paper::pop`), trembling before it folds back.
+        let t = &self.lamp_tuning;
+        for (fold, &(node, shadow)) in self.folds.iter().zip(&self.fold_nodes) {
+            let r = fold.rect;
+            let shown = paper::pop(fold.up);
+            let tremble = if fold.trembling(t) {
+                engine_core::math::sin(self.time * 52.0) * 0.025
+            } else {
+                0.0
+            };
+            let at = match fold.kind {
+                Kind::Step => {
+                    let mut at = Transform::at(r.x + r.w * 0.5, r.y + r.h);
+                    at.scale = (1.0, shown.max(FOLD_FLAT));
+                    at.rotation = tremble;
+                    at
+                }
+                Kind::Bridge(side) => {
+                    let side = f64::from(side);
+                    let hinge = if side > 0.0 { r.x } else { r.x + r.w };
+                    let mut at = Transform::at(hinge, r.y + r.h);
+                    at.rotation = -side * std::f64::consts::FRAC_PI_2 * (1.0 - shown) + tremble;
+                    at
+                }
+            };
+            set(scene, node, at);
+            let mut fallen = at;
+            fallen.translation.0 += FIGURE_SHADOW.0;
+            fallen.translation.1 += FIGURE_SHADOW.1;
+            set(scene, shadow, fallen);
+        }
+        // A door swings open like a page, hinged at its left edge; its seal's light pulses while
+        // sealed and fades as it opens.
+        for (door, nodes) in self.doors.iter().zip(&self.door_nodes) {
+            let r = door.rect;
+            let mut at = Transform::at(r.x, r.y + r.h);
+            at.scale = (1.0 - 0.9 * ramp(door.open), 1.0);
+            set(scene, nodes.card, at);
+            let mut fallen = at;
+            fallen.translation.0 += FIGURE_SHADOW.0;
+            fallen.translation.1 += FIGURE_SHADOW.1;
+            set(scene, nodes.shadow, fallen);
+            let pulse = 0.8 + 0.2 * engine_core::math::sin(self.time * 2.6);
+            scene.set_visual(
+                nodes.light,
+                Visual::Light(Light::Point(seal_light(door.open, pulse))),
+            );
+        }
     }
+}
+
+/// A seal's light, `open` (0 to 1) of the way open, at `pulse` of its brightness.
+fn seal_light(open: f64, pulse: f64) -> PointLight {
+    let k = ((1.0 - open) * pulse) as f32;
+    PointLight::new(
+        Color::linear(SEAL_LIGHT.0 * k, SEAL_LIGHT.1 * k, SEAL_LIGHT.2 * k, 1.0),
+        170.0,
+        30.0,
+    )
+}
+
+/// A piece of paper's card and its shadow, on `layer`: `texture` is the card's, at a pixel a
+/// world unit, `rect`'s size, drawn from its bottom-left (its hinge; `place` sets where and how
+/// far up it stands).
+fn add_piece(
+    scene: &mut Scene,
+    layer: i32,
+    texture: TextureId,
+    rect: lantern::Rect,
+) -> (NodeId, NodeId) {
+    let source = (0.0, 0.0, rect.w.round(), rect.h.round());
+    let at = Transform::at(rect.x, rect.y + rect.h);
+    let shadow = scene.add(
+        Pass::World,
+        None,
+        layer - 1,
+        sprite_tinted(texture, source, (0.0, 1.0), shadow_tint()),
+        at,
+    );
+    let card = scene.add(
+        Pass::World,
+        None,
+        layer,
+        sprite(texture, source, (0.0, 1.0)),
+        at,
+    );
+    (card, shadow)
 }
 
 /// The evening breeze on the wanderer's clothes, the most it blows (world units a second squared;
@@ -2526,6 +2908,28 @@ pub fn load(gpu: &Gpu, renderer: &mut Renderer) -> Result<(), String> {
     atlas.add(PAGES, pages()?);
     atlas.add(GUTTER, gutter()?);
     atlas.add(FACING, facing()?);
+    atlas.add(RING, paper::ring()?);
+    let (folds, doors) = paper::tryout(FLOOR);
+    for (i, f) in folds.iter().enumerate() {
+        let card = paper::card(
+            f.rect.w.round() as u32,
+            f.rect.h.round() as u32,
+            f.kind.into(),
+            (0.0, 0.0),
+            0x9a9e_0000 + i as u32,
+        )?;
+        atlas.add(TextureId(FOLD_CARDS + i as u32), card);
+    }
+    for (i, d) in doors.iter().enumerate() {
+        let card = paper::card(
+            d.rect.w.round() as u32,
+            d.rect.h.round() as u32,
+            paper::Card::Door,
+            (d.seal.0 - d.rect.x, d.seal.1 - d.rect.y),
+            0xd002_0000 + i as u32,
+        )?;
+        atlas.add(TextureId(DOOR_CARDS + i as u32), card);
+    }
     renderer.load_atlas(gpu, &atlas)?;
     renderer.set_groups(groups())?;
     Ok(())
