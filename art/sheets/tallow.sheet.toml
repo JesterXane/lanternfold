@@ -1,0 +1,8 @@
+# Tallow's new look (DECISIONS.md, 2026-11-17, "The design session, round 25" and "The art session,
+# round 4"): three outfits, whole, side-on, at rest, holding the staff with the lantern on its
+# chain. The owner keeps the one that is cut into his rig.
+format = 1
+id = "tallow"
+title = "lanternfold: Tallow's new look (cloak, coat and hat, cape and scarf)"
+per_recipe = 7
+recipes = ["lf-tallow-cloak", "lf-tallow-coat", "lf-tallow-cape"]

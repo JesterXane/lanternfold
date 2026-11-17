@@ -1,0 +1,8 @@
+# The tech demo's style-lock batch (docs/art-prompt.md, section 8 step 4; DECISIONS.md, 2026-11-17,
+# "The art session, round 4"): a paper moth, the save shrine unlit and a Roots Below root wall. The
+# owner keeps the look of each; the keeps are then shown beside the bar test's art in the renderer.
+format = 1
+id = "style-lock"
+title = "lanternfold: the style-lock batch (moth, shrine, root wall)"
+per_recipe = 9
+recipes = ["lf-paper-moth", "lf-shrine", "lf-root-wall"]
