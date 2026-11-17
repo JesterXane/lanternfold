@@ -116,6 +116,8 @@ macro_rules! art {
     };
 }
 
+mod preview;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Action {
     Left,
@@ -2289,6 +2291,7 @@ fn papered(id: TextureId) -> bool {
     id == MOUND
         || TREES.iter().chain(&BUSHES).any(|p| p.texture == id)
         || STRIPS.iter().any(|(p, _)| p.texture == id)
+        || preview::papered(id)
 }
 
 /// Every piece's texture and picture.
@@ -2300,6 +2303,7 @@ fn pieces() -> Vec<(TextureId, &'static [u8])> {
         .chain(STRIPS.iter().map(|(p, _)| p))
         .map(|p| (p.texture, p.png))
         .chain([(MOUND, MOUND_PNG)])
+        .chain(preview::pieces())
         .collect()
 }
 
@@ -2920,6 +2924,7 @@ fn backdrop(scene: &mut Scene) -> Vec<Card> {
             folds: true,
         });
     }
+    preview::place(scene, &mut cards);
     cards
 }
 
