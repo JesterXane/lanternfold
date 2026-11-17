@@ -39,6 +39,10 @@ use engine_render::simulation::Simulation;
 use engine_render::spectacle::{Impact, Place, impact};
 use engine_render::transform::Transform;
 
+use crate::movement::{self, Body, Controls, Event, Powers, Tuning};
+use engine_core::vec::IVec2;
+use engine_physics::{Aabb, GroundLine, SolidBox};
+
 /// The fixed step.
 pub const STEP: f64 = 1.0 / 60.0;
 /// The view, in world units (pixels at 1080p).
@@ -54,12 +58,8 @@ pub const MOUND_X: f64 = 2150.0;
 const MOUND_SINK: f64 = 20.0;
 /// Its picture's base row (its earth's flat bottom).
 const MOUND_BASE: f64 = 507.0;
-/// The steepest rise a walk climbs (per unit run); steeper is a step to jump.
-const WALKABLE: f64 = 0.8;
 /// The most the wanderer is drawn below its box to stand on a slope (world units).
 const SETTLE_MOST: f64 = 18.0;
-/// Seconds a jump is still allowed after walking off an edge (coyote time).
-const COYOTE: f64 = 0.1;
 /// Where the wanderer may go no further right: before the giant.
 pub const END: f64 = 4870.0;
 
@@ -73,10 +73,10 @@ pub const GRAVITY: f64 = 3300.0;
 /// How fast the figure eases into and out of its stride (its walking share a second), and how long
 /// a landing's squash lasts.
 const STRIDE_EASE: f64 = 6.0;
-/// How fast the wanderer gathers speed and sheds it (world units a second squared), and the speed
-/// below which it walks rather than runs.
+/// The change of speed (world units a second squared) that leans the figure fully into setting off
+/// or stopping, and the speed below which it walks rather than runs. Its speed itself is
+/// `movement`'s.
 const ACCELERATION: f64 = 650.0;
-const DECELERATION: f64 = 1800.0;
 const WALK_SPEED: f64 = 130.0;
 const LANDING: f64 = 0.35;
 
@@ -114,11 +114,13 @@ pub enum Action {
     Left,
     Right,
     Jump,
+    /// The dash (`SPEC.md`, "Movement": Shift or X, RB).
+    Dash,
 }
 
 /// Binds arrows or A/D and the d-pad to move, Space, Up, W or the bottom face button to jump.
 pub fn bind(map: &mut ActionMap<Action>) {
-    let bindings: [(Action, &[Key], PadButton); 3] = [
+    let bindings: [(Action, &[Key], PadButton); 4] = [
         (
             Action::Left,
             &[Key::ArrowLeft, Key::KeyA],
@@ -134,6 +136,11 @@ pub fn bind(map: &mut ActionMap<Action>) {
             &[Key::Space, Key::ArrowUp, Key::KeyW],
             PadButton::South,
         ),
+        (
+            Action::Dash,
+            &[Key::ShiftLeft, Key::ShiftRight, Key::KeyX],
+            PadButton::RightShoulder,
+        ),
     ];
     for (action, keys, button) in bindings {
         for &key in keys {
@@ -143,25 +150,33 @@ pub fn bind(map: &mut ActionMap<Action>) {
     }
 }
 
-/// A solid box: top-left and size.
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub struct Solid {
-    pub at: (f64, f64),
-    pub size: (f64, f64),
+/// The level's solids for the engine's physics (`docs/plan.md`, step 3): walls at the start and
+/// before the giant, and the ground (the floor, with the mound's outline read from its picture) as
+/// one ground line, a point every 8 units, so the mound's slopes are walked as slopes (lanternfold's
+/// `DECISIONS.md`, Nov 16: slopes in the engine).
+pub fn level_solids(ground: &Ground) -> engine_physics::Solids {
+    let wall = |x: f64, w: f64| SolidBox {
+        aabb: Aabb::new(IVec2::new(x as i32, -1000), IVec2::new(w as i32, 2000)),
+        layer: 1,
+        height: None,
+    };
+    let mut points = vec![IVec2::new(-400, FLOOR as i32)];
+    for x in (0..=WIDTH as i32).step_by(8) {
+        points.push(IVec2::new(x, ground.at(f64::from(x)).round() as i32));
+    }
+    points.push(IVec2::new(WIDTH as i32 + 400, FLOOR as i32));
+    engine_physics::Solids::new(vec![wall(-200.0, 200.0), wall(END, 400.0)], None, 64)
+        .with_lines(vec![GroundLine::new(points, 1)])
 }
 
-/// The level's walls: at the start and before the giant. The ground is a height map ([`Ground`]).
-pub fn solids() -> Vec<Solid> {
-    vec![
-        Solid {
-            at: (-200.0, -1000.0),
-            size: (200.0, 2000.0),
-        },
-        Solid {
-            at: (END, -1000.0),
-            size: (400.0, 2000.0),
-        },
-    ]
+/// The movement powers to play with: every one when `LANTERNFOLD_MOVES` is `all` (to try them
+/// before the rooms that teach them are built), else none.
+pub fn powers_from_env() -> Powers {
+    if std::env::var("LANTERNFOLD_MOVES").is_ok_and(|v| v == "all") {
+        Powers::ALL
+    } else {
+        Powers::default()
+    }
 }
 
 /// The ground: the floor, and the mound's top read from its picture, a height a world pixel.
@@ -235,72 +250,13 @@ fn overlaps(a: (f64, f64), a_size: (f64, f64), b: (f64, f64), b_size: (f64, f64)
     a.0 < b.0 + b_size.0 && b.0 < a.0 + a_size.0 && a.1 < b.1 + b_size.1 && b.1 < a.1 + a_size.1
 }
 
-/// Moves a box along one axis, stopping it flush against the first solid in its way (the sample
-/// game's `move_axis`, against boxes instead of tiles). Whether it hit one.
-fn move_axis(
-    solids: &[Solid],
-    pos: &mut (f64, f64),
-    vel: &mut (f64, f64),
-    size: (f64, f64),
-    axis: usize,
-    delta: f64,
-) -> bool {
-    if delta == 0.0 {
-        return false;
-    }
-    let mut to = *pos;
-    if axis == 0 {
-        to.0 += delta;
-    } else {
-        to.1 += delta;
-    }
-    let hit: Vec<&Solid> = solids
-        .iter()
-        .filter(|s| overlaps(to, size, s.at, s.size))
-        .collect();
-    if hit.is_empty() {
-        *pos = to;
-        return false;
-    }
-    // Flush against the nearest edge in the direction of travel.
-    let edge = if delta > 0.0 {
-        hit.iter()
-            .map(|s| {
-                if axis == 0 {
-                    s.at.0 - size.0
-                } else {
-                    s.at.1 - size.1
-                }
-            })
-            .fold(f64::INFINITY, f64::min)
-    } else {
-        hit.iter()
-            .map(|s| {
-                if axis == 0 {
-                    s.at.0 + s.size.0
-                } else {
-                    s.at.1 + s.size.1
-                }
-            })
-            .fold(f64::NEG_INFINITY, f64::max)
-    };
-    if axis == 0 {
-        pos.0 = edge;
-        vel.0 = 0.0;
-    } else {
-        pos.1 = edge;
-        vel.1 = 0.0;
-    }
-    true
-}
-
 /// The wanderer: its box, velocity, footing, facing, and its rig's clip player.
 pub struct Hero {
     pub pos: (f64, f64),
     pub vel: (f64, f64),
     pub on_ground: bool,
-    /// Seconds left in which a jump is still allowed after leaving the ground.
-    coyote: f64,
+    /// Its box among the engine's solids, and its moves (`movement`).
+    pub body: Body,
     /// 1 facing right, −1 left.
     pub facing: f64,
     /// Where it is in its stride (`figure::advance`, from the distance it covers).
@@ -547,7 +503,10 @@ pub struct Vignette {
     safe: Option<Playhead>,
     /// Seconds since the last life was lost, until the restart.
     over: Option<f64>,
-    solids: Vec<Solid>,
+    /// The level's solids for the engine's physics, the movement's tuning and the powers.
+    phys: engine_physics::Solids,
+    tuning: Tuning,
+    pub powers: Powers,
     /// The floor and the mound.
     pub ground: Ground,
     w_skeleton: Skeleton,
@@ -596,9 +555,6 @@ pub struct Vignette {
     pub heard: Vec<Heard>,
 }
 
-/// How far in from its box's sides the wanderer stands on the ground (its boots, not its cloak).
-const FOOTING: f64 = 10.0;
-
 /// Where the wanderer starts: a little in from the left, on the floor.
 const START: (f64, f64) = (240.0, FLOOR - HERO_SIZE.1);
 
@@ -640,7 +596,7 @@ fn hero_at_start(skeleton: &Skeleton) -> Hero {
         pos: START,
         vel: (0.0, 0.0),
         on_ground: true,
-        coyote: COYOTE,
+        body: Body::new(START, HERO_SIZE),
         facing: 1.0,
         phase: 0.0,
         urge: 0.0,
@@ -828,7 +784,9 @@ impl Vignette {
             clock: ScaledClock::new(),
             safe: None,
             over: None,
-            solids: solids(),
+            phys: level_solids(&Ground::new().expect("the mound's picture decodes")),
+            tuning: movement::tuning(),
+            powers: powers_from_env(),
             ground: Ground::new().expect("the mound's picture decodes"),
             clothes: Clothes::new(&w_skeleton, HERO_SCALE),
             w_skeleton,
@@ -918,70 +876,72 @@ impl Vignette {
         let was_on_ground = self.hero.on_ground;
         // How fast it was falling when it came down.
         let mut fell = 0.0;
-        {
+        let controls = Controls {
+            run,
+            jump_pressed: jump,
+            jump_held: held(Action::Jump),
+            dash_pressed: playing && input.presses(Action::Dash) > 0,
+        };
+        let events = {
             let hero = &mut self.hero;
-            // Speed builds over about half a second (so a walk breaks into a run) and falls
-            // faster; turning about is quick.
-            let wanted = run * RUN;
-            let rate = if wanted.abs() > hero.vel.0.abs() && wanted * hero.vel.0 >= 0.0 {
-                ACCELERATION
-            } else {
-                DECELERATION
-            };
             let before = hero.vel.0;
-            hero.vel.0 += (wanted - hero.vel.0).clamp(-rate * dt, rate * dt);
+            let events = hero
+                .body
+                .step(&controls, self.powers, &self.tuning, &self.phys, dt);
+            hero.pos = hero.body.pos();
+            hero.vel = hero.body.vel;
+            hero.on_ground = hero.body.on_ground;
+            hero.facing = hero.body.facing;
             hero.urge = ((hero.vel.0.abs() - before.abs()) / (ACCELERATION * dt)).clamp(-1.0, 1.0);
-            if run != 0.0 {
-                hero.facing = run.signum();
-            }
-            if jump && (hero.on_ground || hero.coyote > 0.0) {
-                hero.vel.1 = -JUMP;
-                hero.on_ground = false;
-                hero.coyote = 0.0;
-                self.heard.push(Heard {
-                    sound: Sound::Jump,
-                    x: hero.pos.0 + HERO_SIZE.0 * 0.5,
-                    strength: 1.0,
-                });
-            }
-            hero.vel.1 += GRAVITY * dt;
-            // Along: the walls stop it; the ground ahead it walks up where the rise is walkable,
-            // else that is a step it must jump.
-            let dx = hero.vel.0 * dt;
-            let from = hero.pos.0;
-            move_axis(&self.solids, &mut hero.pos, &mut hero.vel, HERO_SIZE, 0, dx);
-            let feet = hero.pos.1 + HERO_SIZE.1;
-            let ahead = self
-                .ground
-                .under(hero.pos.0 + FOOTING, hero.pos.0 + HERO_SIZE.0 - FOOTING);
-            if ahead < feet - 0.5 {
-                let rise = feet - ahead;
-                if hero.on_ground && rise <= dx.abs() * WALKABLE + 1.0 {
-                    hero.pos.1 = ahead - HERO_SIZE.1;
-                } else {
-                    hero.pos.0 = from;
-                    hero.vel.0 = 0.0;
+            events
+        };
+        let feet = self.hero.feet();
+        for event in events {
+            let (sound, strength) = match event {
+                Event::Jumped | Event::WallJumped(_) => (Sound::Jump, 1.0),
+                Event::DoubleJumped => (Sound::Jump, 0.8),
+                Event::Dashed => (Sound::Jump, 0.6),
+                Event::Clung(_) => (Sound::Land, 0.3),
+                Event::Landed(speed) => {
+                    fell = speed;
+                    continue;
                 }
-            }
-            // Up and down: it lands on the ground, and stays on it down a walkable slope.
-            let feet = hero.pos.1 + HERO_SIZE.1;
-            let below = self
-                .ground
-                .under(hero.pos.0 + FOOTING, hero.pos.0 + HERO_SIZE.0 - FOOTING);
-            let dy = hero.vel.1 * dt;
-            let descent = (hero.vel.0 * dt).abs() * WALKABLE + 2.0;
-            if hero.vel.1 >= 0.0
-                && (feet + dy >= below || (hero.on_ground && below - feet <= descent))
-            {
-                hero.pos.1 = below - HERO_SIZE.1;
-                fell = hero.vel.1;
-                hero.vel.1 = 0.0;
-                hero.on_ground = true;
-                hero.coyote = COYOTE;
-            } else {
-                hero.pos.1 += dy;
-                hero.on_ground = false;
-                hero.coyote = (hero.coyote - dt).max(0.0);
+            };
+            self.heard.push(Heard {
+                sound,
+                x: feet.0,
+                strength,
+            });
+            // Paper wings at the feet for a double jump; a scatter behind a dash.
+            let burst = match event {
+                Event::DoubleJumped => Some((feet, 14, 240.0)),
+                Event::Dashed => Some((
+                    (
+                        feet.0 - self.hero.facing * HERO_SIZE.0 * 0.5,
+                        feet.1 - HERO_SIZE.1 * 0.5,
+                    ),
+                    10,
+                    180.0,
+                )),
+                _ => None,
+            };
+            if let Some((at, sparks, speed)) = burst {
+                let spent = impact(
+                    &mut self.scene,
+                    Place::world(at, HERO_LAYER - 1),
+                    self.time,
+                    &Impact {
+                        seed: (self.time * 1000.0) as u32,
+                        sparks,
+                        color: Color::linear(0.9, 0.86, 0.74, 1.0),
+                        speed,
+                        splat: false,
+                        ..Impact::default()
+                    },
+                );
+                if let Some(ends) = spent.ends {
+                    self.sparks.push((spent.nodes[0], ends));
+                }
             }
         }
         {
@@ -1050,6 +1010,7 @@ impl Vignette {
             }
             self.safe = Some(Playhead::once());
             self.hero.vel.1 = -HURT_HOP;
+            self.hero.body.vel.1 = -HURT_HOP;
             self.hero.on_ground = false;
             if self.lives == 0 {
                 self.over = Some(0.0);
@@ -1082,7 +1043,8 @@ impl Vignette {
         // its time in the air; a landing's squash; then its clothes swung over the pose.
         {
             let hero = &mut self.hero;
-            let pace = ((hero.vel.0.abs() - WALK_SPEED) / (RUN - WALK_SPEED)).clamp(0.0, 1.0);
+            let pace =
+                ((hero.vel.0.abs() - WALK_SPEED) / (self.tuning.run - WALK_SPEED)).clamp(0.0, 1.0);
             let before = hero.phase;
             hero.phase = figure::advance(hero.phase, (hero.vel.0 * dt).abs() / HERO_SCALE, pace);
             // A footfall as either foot's stance begins (the near foot's at phase 0, the far
@@ -1130,7 +1092,10 @@ impl Vignette {
                 pace,
                 urge: hero.eased_urge,
                 airborne: hero.airborne,
-                rise: (hero.vel.1 / JUMP).clamp(-1.0, 1.0),
+                rise: (hero.vel.1 / self.tuning.jump_speed()).clamp(-1.0, 1.0),
+                cling: if hero.body.wall != 0.0 { 1.0 } else { 0.0 },
+                dash: if hero.body.dashing > 0.0 { 1.0 } else { 0.0 },
+                glide: if hero.body.gliding { 1.0 } else { 0.0 },
                 landing: squash,
                 time: self.time,
             };

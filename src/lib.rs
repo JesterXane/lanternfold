@@ -9,6 +9,7 @@ pub mod cutout;
 pub mod figure;
 pub mod forest_giant;
 pub mod map;
+pub mod movement;
 pub mod sound;
 pub mod thorn_beetle;
 pub mod vignette;

@@ -88,6 +88,8 @@ mod native {
                 println!("PROBLEM: {problem}");
             }
             println!("the teaching check: {} problem(s)", problems.len());
+            let reach = lanternfold::movement::reach(&lanternfold::movement::tuning());
+            println!("the moves' reach (data/movement.toml): {reach:.0?}");
             return if problems.is_empty() {
                 Ok(())
             } else {
@@ -868,6 +870,9 @@ mod native {
                 urge,
                 airborne,
                 rise: airborne.map_or(0.0, |a| 2.0 * a / 0.6 - 1.0),
+                cling: 0.0,
+                dash: 0.0,
+                glide: 0.0,
                 landing,
                 time: t,
             };

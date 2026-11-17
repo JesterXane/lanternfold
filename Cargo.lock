@@ -475,6 +475,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "engine-physics"
+version = "0.1.0"
+dependencies = [
+ "engine-core",
+]
+
+[[package]]
 name = "engine-platform"
 version = "0.1.0"
 dependencies = [
@@ -889,6 +896,7 @@ dependencies = [
  "engine-core",
  "engine-cutout",
  "engine-host",
+ "engine-physics",
  "engine-platform",
  "engine-render",
 ]

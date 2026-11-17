@@ -28,4 +28,6 @@ engine-render = { path = "../AgenticEngine/engine/render", default-features = fa
 engine-cutout = { path = "../AgenticEngine/engine/cutout" }
 # Its TOML-subset reader, for the map and the rooms (src/map.rs), as harvest-1621 reads its data.
 engine-agent = { path = "../AgenticEngine/engine/agent" }
+# Solids, actors and slopes, for the movement (src/movement.rs; docs/plan.md, step 3).
+engine-physics = { path = "../AgenticEngine/engine/physics" }
 

@@ -268,6 +268,11 @@ pub struct Motion {
     pub rise: f64,
     /// How hard it is landing: 0 none, 1 the deepest squash.
     pub landing: f64,
+    /// Clinging to a wall it faces, dashing, gliding: each 0 to 1 (lanternfold's moves,
+    /// `src/movement.rs`).
+    pub cling: f64,
+    pub dash: f64,
+    pub glide: f64,
     /// Seconds since it started, for its breathing and the variation in its rhythm.
     pub time: f64,
 }
@@ -446,9 +451,14 @@ pub fn pose(skeleton: &Skeleton, motion: &Motion) -> Pose {
     // The lean: more running, more setting off, back when stopping; a rock with each push-off.
     let rock = 0.02 * w * sin(TAU * half + 0.6);
     // In the air it leans into the rise and straightens to fall.
+    // Dashing it leans hard into the burst; gliding, a little forward under the spread cloak;
+    // clinging, back from the wall it faces.
     pose.local[torso].rotation =
         g.lean * w + 0.07 * motion.urge + rock + sway + 0.04 * motion.landing + 0.08 * rising
-            - 0.04 * falling;
+            - 0.04 * falling
+            + 0.38 * motion.dash
+            + 0.12 * motion.glide
+            - 0.1 * motion.cling;
     // The head stays level, nodding a beat behind the hips, and looks about now and then standing.
     let nod = 0.035 * w * sin(TAU * half - 1.1) * vary;
     let look = idle * 0.05 * sin(TAU * t / 7.7) * sin(TAU * t / 3.1);
@@ -588,6 +598,32 @@ pub fn pose(skeleton: &Skeleton, motion: &Motion) -> Pose {
             + u.1 * rising
             + o.1 * top
             + f.1 * falling;
+    }
+    // The moves' arms, over the rest: dashing, swept back; gliding, opened wide fore and aft to
+    // spread the cloak; clinging, both reaching up onto the wall.
+    for (upper, fore, dash, glide, cling) in [
+        (
+            "near-upper-arm",
+            "near-forearm",
+            (1.0, -0.25),
+            (-1.35, -0.1),
+            (-1.7, -0.5),
+        ),
+        (
+            "far-upper-arm",
+            "far-forearm",
+            (0.8, -0.3),
+            (1.25, -0.15),
+            (-1.3, -0.4),
+        ),
+    ] {
+        for (bone, k) in [(upper, 0), (fore, 1)] {
+            let pick = |p: (f64, f64)| if k == 0 { p.0 } else { p.1 };
+            let r = &mut pose.local[index(bone)].rotation;
+            *r += (pick(dash) - *r) * motion.dash;
+            *r += (pick(glide) - *r) * motion.glide;
+            *r += (pick(cling) - *r) * motion.cling;
+        }
     }
     pose
 }
