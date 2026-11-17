@@ -422,6 +422,14 @@ name = "engine-audio-decode"
 version = "0.1.0"
 
 [[package]]
+name = "engine-behavior"
+version = "0.1.0"
+dependencies = [
+ "engine-core",
+ "engine-physics",
+]
+
+[[package]]
 name = "engine-core"
 version = "0.1.0"
 dependencies = [
@@ -456,6 +464,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "engine-extract"
+version = "0.1.0"
+dependencies = [
+ "engine-ecs",
+ "engine-render",
+]
+
+[[package]]
+name = "engine-glue"
+version = "0.1.0"
+dependencies = [
+ "engine-behavior",
+ "engine-core",
+ "engine-ecs",
+ "engine-extract",
+ "engine-map",
+ "engine-physics",
+ "engine-render",
+]
+
+[[package]]
 name = "engine-host"
 version = "0.1.0"
 dependencies = [
@@ -472,6 +501,13 @@ dependencies = [
  "wasm-bindgen-futures",
  "web-sys",
  "winit",
+]
+
+[[package]]
+name = "engine-map"
+version = "0.1.0"
+dependencies = [
+ "engine-core",
 ]
 
 [[package]]
@@ -896,6 +932,7 @@ dependencies = [
  "engine-core",
  "engine-cutout",
  "engine-ecs",
+ "engine-glue",
  "engine-host",
  "engine-physics",
  "engine-platform",

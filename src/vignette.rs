@@ -535,8 +535,6 @@ pub struct Vignette {
     safe: Option<Playhead>,
     /// Seconds since the last life was lost, until the restart.
     over: Option<f64>,
-    /// The level's solids for the engine's physics.
-    phys: engine_physics::Solids,
     /// The floor and the mound.
     pub ground: Ground,
     /// The characters' rims and shadows: copies of each rig behind it (the wanderer's, the
@@ -560,24 +558,6 @@ pub struct Vignette {
     /// playfield's ambient was last set.
     night_wash: NodeId,
     lit_night: f64,
-    /// The lantern's light.
-    lantern: NodeId,
-    /// The flare, its tuning, and where the lantern's glass was last placed (the flare and the
-    /// glow reach from there).
-    pub lamp: Lantern,
-    lamp_tuning: lantern::Tuning,
-    glass: (f64, f64),
-    /// Whether the paper power is learned.
-    pub paper: bool,
-    /// The folded paper and the light-sealed doors, their cards and shadows (and a door's seal
-    /// light and glow), and which of them blocked the way when the solids were last built.
-    pub folds: Vec<Fold>,
-    pub doors: Vec<Door>,
-    fold_nodes: Vec<(NodeId, NodeId)>,
-    door_nodes: Vec<DoorNodes>,
-    blocking: Vec<bool>,
-    /// The lantern's embers, an emitter at its glass in the world.
-    embers: NodeId,
     /// The scenery standing on the cards, folding up into view.
     cards: Vec<Card>,
     /// Sparks from a hit, and the scene time they are gone.
@@ -590,11 +570,64 @@ pub struct Vignette {
 
 /// A light-sealed door's nodes: its card and shadow, its seal's light, and the seal's glow
 /// while it is sealed.
-struct DoorNodes {
+#[derive(Clone, Copy, Debug)]
+pub struct DoorNodes {
     card: NodeId,
     shadow: NodeId,
     light: NodeId,
     glow: Option<NodeId>,
+}
+
+/// The lantern (port step P5: a component on its own entity in the ECS world): the flare, its
+/// tuning, where its glass was last placed (the flare and the glow reach from there), whether the
+/// paper power is learned, its light and its embers (an emitter at its glass in the world).
+#[derive(Clone, Debug)]
+pub struct Lamp {
+    pub lamp: Lantern,
+    pub tuning: lantern::Tuning,
+    pub glass: (f64, f64),
+    pub paper: bool,
+    pub light: NodeId,
+    pub embers: NodeId,
+}
+
+/// A piece of folding paper (port step P5: a component on its own entity, beside its solid
+/// box, `engine_glue::SolidBody`): its place among the folds, its state, its card and shadow, and
+/// whether it blocks the way.
+#[derive(Clone, Debug)]
+pub struct PaperFold {
+    pub index: usize,
+    pub fold: Fold,
+    pub card: NodeId,
+    pub shadow: NodeId,
+    pub blocking: bool,
+}
+
+/// A light-sealed door (port step P5: a component on its own entity, beside its solid box): its
+/// place among the doors, its state, its nodes, and whether it blocks the way.
+#[derive(Clone, Debug)]
+pub struct SealedDoor {
+    pub index: usize,
+    pub door: Door,
+    pub nodes: DoorNodes,
+    pub blocking: bool,
+}
+
+/// The lantern, the folds and the doors, in their order, as one step's systems take them from
+/// their entities and give them back (port step P5).
+#[derive(Clone, Debug)]
+pub struct Pieces {
+    pub lamp: Lamp,
+    pub folds: Vec<PaperFold>,
+    pub doors: Vec<SealedDoor>,
+}
+
+/// A piece's solid box: its rectangle rounded to whole units, as the level's solids took it.
+pub fn piece_box(r: lantern::Rect) -> Aabb {
+    Aabb::new(
+        IVec2::new(r.x.round() as i32, r.y.round() as i32),
+        IVec2::new(r.w.round() as i32, r.h.round() as i32),
+    )
 }
 
 /// The paper's layer on the playfield (behind the wanderer, in front of the beetle), and the
@@ -670,13 +703,13 @@ fn hero_at_start(skeleton: &Skeleton) -> Hero {
 
 impl Vignette {
     /// The vignette and its wanderer, with every power on when `LANTERNFOLD_MOVES=all`.
-    pub fn new() -> (Vignette, Wanderer, ThornBeetle) {
+    pub fn new() -> (Vignette, Wanderer, ThornBeetle, Pieces) {
         Vignette::with_tryout(trying())
     }
 
     /// The vignette and its wanderer (an entity of the ECS world, port step P2), with every
     /// power on and the first room's try-out pieces when `tryout`.
-    pub fn with_tryout(tryout: bool) -> (Vignette, Wanderer, ThornBeetle) {
+    pub fn with_tryout(tryout: bool) -> (Vignette, Wanderer, ThornBeetle, Pieces) {
         let mut scene = Scene::new();
         let cards = backdrop(&mut scene);
         book(&mut scene);
@@ -816,7 +849,7 @@ impl Vignette {
         } else {
             (Vec::new(), Vec::new())
         };
-        let fold_nodes = folds
+        let fold_nodes: Vec<(NodeId, NodeId)> = folds
             .iter()
             .enumerate()
             .map(|(i, f)| {
@@ -828,7 +861,7 @@ impl Vignette {
                 )
             })
             .collect();
-        let door_nodes = doors
+        let door_nodes: Vec<DoorNodes> = doors
             .iter()
             .enumerate()
             .map(|(i, d)| {
@@ -890,7 +923,6 @@ impl Vignette {
             clock: ScaledClock::new(),
             safe: None,
             over: None,
-            phys: level_solids(&Ground::new().expect("the mound's picture decodes")),
             ground: Ground::new().expect("the mound's picture decodes"),
             rims,
             rim_sprites,
@@ -902,34 +934,51 @@ impl Vignette {
             fade,
             night_wash,
             lit_night: 0.0,
-            lantern,
-            lamp: Lantern::default(),
-            lamp_tuning: lantern::tuning(),
-            glass: START,
-            paper: tryout,
-            blocking: vec![false; folds.len() + doors.len()],
-            folds,
-            doors,
-            fold_nodes,
-            door_nodes,
-            embers,
             cards,
             sparks: Vec::new(),
             time: 0.0,
             heard: Vec::new(),
         };
-        vignette.restart(&mut wanderer, &mut beetle);
-        (vignette, wanderer, beetle)
-    }
-
-    /// The level's solids, for the wanderer's movement.
-    pub fn solids(&self) -> &engine_physics::Solids {
-        &self.phys
+        let mut pieces = Pieces {
+            lamp: Lamp {
+                lamp: Lantern::default(),
+                tuning: lantern::tuning(),
+                glass: START,
+                paper: tryout,
+                light: lantern,
+                embers,
+            },
+            folds: folds
+                .into_iter()
+                .zip(fold_nodes)
+                .enumerate()
+                .map(|(index, (fold, (card, shadow)))| PaperFold {
+                    index,
+                    fold,
+                    card,
+                    shadow,
+                    blocking: false,
+                })
+                .collect(),
+            doors: doors
+                .into_iter()
+                .zip(door_nodes)
+                .enumerate()
+                .map(|(index, (door, nodes))| SealedDoor {
+                    index,
+                    door,
+                    nodes,
+                    blocking: false,
+                })
+                .collect(),
+        };
+        vignette.restart(&mut wanderer, &mut beetle, &mut pieces);
+        (vignette, wanderer, beetle, pieces)
     }
 
     /// Back to the start: the wanderer on the floor at the left with every life, the beetle on its
     /// ledge, the camera on the wanderer; everything placed without blending (a cut).
-    pub fn restart(&mut self, w: &mut Wanderer, tb: &mut ThornBeetle) {
+    pub fn restart(&mut self, w: &mut Wanderer, tb: &mut ThornBeetle, pc: &mut Pieces) {
         w.hero = hero_at_start(&w.skeleton);
         w.clothes.reset();
         tb.beetle = Beetle::new(&self.ground);
@@ -940,11 +989,12 @@ impl Vignette {
         self.near = 0.0;
         self.ending = None;
         self.since = 0.0;
-        self.lamp = Lantern::default();
-        for fold in &mut self.folds {
-            *fold = Fold::new(fold.rect, fold.kind);
+        pc.lamp.lamp = Lantern::default();
+        for piece in &mut pc.folds {
+            piece.fold = Fold::new(piece.fold.rect, piece.fold.kind);
         }
-        for (door, nodes) in self.doors.iter_mut().zip(&mut self.door_nodes) {
+        for piece in &mut pc.doors {
+            let (door, nodes) = (&mut piece.door, &mut piece.nodes);
             *door = Door::new(door.rect, door.seal);
             if nodes.glow.is_none() {
                 let glow = engine_render::spectacle::magic(
@@ -960,7 +1010,8 @@ impl Vignette {
                 nodes.glow = Some(glow.nodes[0]);
             }
         }
-        self.rebuild_solids();
+        // What blocks the way is left as it was (the pieces' solid boxes, as the rebuild kept
+        // them before port step P5): the lantern's next step finds it again.
         self.heard.push(Heard {
             sound: Sound::Restart,
             x: START.0,
@@ -971,13 +1022,18 @@ impl Vignette {
         }
         self.camera = new_camera(w.hero.center());
         self.scene.teleport_view(View::from_camera(&self.camera));
-        self.place(w, tb, true);
+        self.place(w, tb, pc, true);
     }
 
     /// A fixed step's start (port step P2, the `begin` system): the clocks, and the restart once
     /// the last life has been lost long enough. The step's scaled seconds and whether the game
     /// is being played; none when it restarted, which ends the step.
-    pub fn begin_step(&mut self, w: &mut Wanderer, tb: &mut ThornBeetle) -> Option<(f64, bool)> {
+    pub fn begin_step(
+        &mut self,
+        w: &mut Wanderer,
+        tb: &mut ThornBeetle,
+        pc: &mut Pieces,
+    ) -> Option<(f64, bool)> {
         self.heard.clear();
         self.time += STEP;
         self.since += STEP;
@@ -989,7 +1045,7 @@ impl Vignette {
         if let Some(over) = &mut self.over {
             *over += STEP;
             if *over >= OVER_TIME {
-                self.restart(w, tb);
+                self.restart(w, tb, pc);
                 return None;
             }
         }
@@ -1034,10 +1090,13 @@ impl Vignette {
     /// The step after the wanderer moved, up to the beetle's step (port steps P2 and P3, the
     /// `finish_before_beetle` system): its sounds and bursts, its settling on a slope, the
     /// lantern.
+    // The step's parts are passed in one by one while the port moves them out (P7 folds them).
+    #[allow(clippy::too_many_arguments)]
     pub fn finish_before_beetle(
         &mut self,
         w: &mut Wanderer,
         tb: &mut ThornBeetle,
+        pc: &mut Pieces,
         input: &InputFrame<Action>,
         dt: f64,
         playing: bool,
@@ -1114,7 +1173,7 @@ impl Vignette {
             };
             hero.settle += (want - hero.settle) * (dt * 18.0).min(1.0);
         }
-        self.step_lantern(w, tb, playing && input.presses(Action::Flare) > 0, dt);
+        self.step_lantern(w, tb, pc, playing && input.presses(Action::Flare) > 0, dt);
         Halfway {
             run,
             was_on_ground,
@@ -1128,6 +1187,7 @@ impl Vignette {
         &mut self,
         w: &mut Wanderer,
         tb: &mut ThornBeetle,
+        pc: &mut Pieces,
         dt: f64,
         playing: bool,
         halfway: Halfway,
@@ -1312,11 +1372,12 @@ impl Vignette {
             !spent
         });
         let bow = self.ending.map_or(0.0, |e| ramp(e / BOW_TIME));
-        let flash = self
+        let flash = pc
+            .lamp
             .lamp
             .since
             .map_or(0.0, |s| (1.0 - s / FLARE_FLASH).max(0.0));
-        let burn = SPENT_LIGHT + (1.0 - SPENT_LIGHT) * ramp(self.lamp.charge);
+        let burn = SPENT_LIGHT + (1.0 - SPENT_LIGHT) * ramp(pc.lamp.lamp.charge);
         let mut point = lantern_light(bow);
         let k = (burn + FLARE_BRIGHT * flash) as f32;
         point.color = Color::linear(point.color.r * k, point.color.g * k, point.color.b * k, 1.0);
@@ -1327,18 +1388,25 @@ impl Vignette {
         point.radius /= scale;
         point.core /= scale;
         self.scene
-            .set_visual(self.lantern, Visual::Light(Light::Point(point)));
-        self.place(w, tb, false);
+            .set_visual(pc.lamp.light, Visual::Light(Light::Point(point)));
+        self.place(w, tb, pc, false);
     }
 
     /// The lantern's step: a flare if pressed and full (stunning the beetle and opening a seal it
     /// reaches), its refill, the paper unfolding where the glow reaches (once the paper power is
     /// learned), the doors swinging open; and the solids built again when what blocks the way
     /// has changed.
-    fn step_lantern(&mut self, w: &mut Wanderer, tb: &mut ThornBeetle, pressed: bool, dt: f64) {
-        let t = self.lamp_tuning;
-        let at = self.glass;
-        if pressed && self.lamp.flare() {
+    fn step_lantern(
+        &mut self,
+        w: &mut Wanderer,
+        tb: &mut ThornBeetle,
+        pc: &mut Pieces,
+        pressed: bool,
+        dt: f64,
+    ) {
+        let t = pc.lamp.tuning;
+        let at = pc.lamp.glass;
+        if pressed && pc.lamp.lamp.flare() {
             let (node, ends) = paper::flare(
                 &mut self.scene,
                 at,
@@ -1359,7 +1427,8 @@ impl Vignette {
                 tb.beetle.stun.strike(&t, at.0, tb.beetle.x);
                 tb.beetle.turning = None;
             }
-            for (door, nodes) in self.doors.iter_mut().zip(&mut self.door_nodes) {
+            for piece in &mut pc.doors {
+                let (door, nodes) = (&mut piece.door, &mut piece.nodes);
                 if door.flared(&t, at) {
                     if let Some(glow) = nodes.glow.take() {
                         self.scene.remove(glow);
@@ -1375,13 +1444,15 @@ impl Vignette {
                 }
             }
         }
-        if self.lamp.step(&t, dt) {
+        if pc.lamp.lamp.step(&t, dt) {
             let (node, ends) = paper::glint(&mut self.scene, at, HERO_LAYER + 2, self.time);
             self.sparks.push((node, ends));
         }
         let hero = lantern::Rect::new(w.hero.pos.0, w.hero.pos.1, HERO_SIZE.0, HERO_SIZE.1);
-        for fold in &mut self.folds {
-            let lit = self.paper && fold.lit(&t, at);
+        let paper_power = pc.lamp.paper;
+        for piece in &mut pc.folds {
+            let fold = &mut piece.fold;
+            let lit = paper_power && fold.lit(&t, at);
             match fold.step(&t, lit, dt) {
                 Folding::Opened => {
                     let top = (fold.rect.x + fold.rect.w * 0.5, fold.rect.y);
@@ -1402,57 +1473,33 @@ impl Vignette {
                 Folding::Unfolding | Folding::Still => {}
             }
         }
-        for door in &mut self.doors {
-            door.step(&t, dt);
+        for piece in &mut pc.doors {
+            piece.door.step(&t, dt);
         }
         // What blocks the way: unfolded paper and shut doors; a piece doesn't take hold while the
-        // wanderer is inside its box (it waits until the wanderer is clear).
-        let wants: Vec<bool> = self
-            .folds
-            .iter()
-            .map(|f| f.solid())
-            .chain(self.doors.iter().map(|d| d.solid()))
-            .zip(self.pieces())
-            .zip(&self.blocking)
-            .map(|((solid, rect), &was)| solid && (was || !rect.overlaps(&hero)))
-            .collect();
-        if wants != self.blocking {
-            self.blocking = wants;
-            self.rebuild_solids();
+        // wanderer is inside its box (it waits until the wanderer is clear). Each piece's solid
+        // box follows its `blocking` (port step P5: `engine_glue::sync_solids` at the next step's
+        // start, where the solids were rebuilt before).
+        for piece in &mut pc.folds {
+            let solid = piece.fold.solid();
+            piece.blocking = solid && (piece.blocking || !piece.fold.rect.overlaps(&hero));
         }
-    }
-
-    /// Every piece's box: the folds', then the doors'.
-    fn pieces(&self) -> Vec<lantern::Rect> {
-        self.folds
-            .iter()
-            .map(|f| f.rect)
-            .chain(self.doors.iter().map(|d| d.rect))
-            .collect()
-    }
-
-    /// The solids again, with the pieces that block the way now.
-    fn rebuild_solids(&mut self) {
-        let blocking: Vec<lantern::Rect> = self
-            .pieces()
-            .into_iter()
-            .zip(&self.blocking)
-            .filter(|(_, b)| **b)
-            .map(|(r, _)| r)
-            .collect();
-        self.phys = with_pieces(&self.ground, &blocking);
+        for piece in &mut pc.doors {
+            let solid = piece.door.solid();
+            piece.blocking = solid && (piece.blocking || !piece.door.rect.overlaps(&hero));
+        }
     }
 
     /// The beetle's step: along the ledge at its patrol speed, turning (in place, by its turn
     /// clip) at either end, then on the other way.
-    pub fn step_beetle(&mut self, tb: &mut ThornBeetle, dt: f64) {
+    pub fn step_beetle(&mut self, tb: &mut ThornBeetle, pc: &Pieces, dt: f64) {
         let beetle = &mut tb.beetle;
         if beetle.stun.stunned() {
             let (low, high) = (
                 self.ground.top.0 + BEETLE_MARGIN,
                 self.ground.top.1 - BEETLE_MARGIN,
             );
-            beetle.x = (beetle.x + beetle.stun.step(&self.lamp_tuning, dt)).clamp(low, high);
+            beetle.x = (beetle.x + beetle.stun.step(&pc.lamp.tuning, dt)).clamp(low, high);
             return;
         }
         let turn = thorn_beetle::CLIPS[thorn_beetle::TURN.0 as usize].1;
@@ -1523,7 +1570,7 @@ impl Vignette {
 
     /// Moves every moving thing's nodes to where the state has it: blended from the last step, or
     /// placed outright on a `cut`.
-    fn place(&mut self, w: &mut Wanderer, tb: &mut ThornBeetle, cut: bool) {
+    fn place(&mut self, w: &mut Wanderer, tb: &mut ThornBeetle, pc: &mut Pieces, cut: bool) {
         let fade = self.fade();
         let night = self.night();
         let scene = &mut self.scene;
@@ -1554,8 +1601,8 @@ impl Vignette {
         // The embers rise from the lantern's glass, wherever the walk has swung it.
         let bones = w.skeleton.world(&w.hero.pose, root.matrix());
         let glass = bones[figure::RIG.index("lantern")].apply(LANTERN_GLASS);
-        set(scene, self.embers, Transform::at(glass.0, glass.1));
-        self.glass = glass;
+        set(scene, pc.lamp.embers, Transform::at(glass.0, glass.1));
+        pc.lamp.glass = glass;
         // Blinks five times a second of scaled time while safe.
         let shown = self
             .safe
@@ -1575,7 +1622,7 @@ impl Vignette {
         );
         if beetle.stun.stunned() {
             // Reeling: tipped up on the side the light came from, trembling, settling as the stun wears off.
-            let k = (beetle.stun.left / self.lamp_tuning.stun).clamp(0.0, 1.0);
+            let k = (beetle.stun.left / pc.lamp.tuning.stun).clamp(0.0, 1.0);
             let tremble = engine_core::math::sin(self.time * 47.0) * 0.04 * k;
             root.rotation = beetle.stun.push.signum() * 0.3 * k + tremble;
         }
@@ -1630,8 +1677,9 @@ impl Vignette {
 
         // The paper: a step stands up from its foot, a bridge swings down from upright at its
         // hinge, each springing past and settling (`paper::pop`), trembling before it folds back.
-        let t = &self.lamp_tuning;
-        for (fold, &(node, shadow)) in self.folds.iter().zip(&self.fold_nodes) {
+        let t = &pc.lamp.tuning;
+        for piece in &pc.folds {
+            let (fold, node, shadow) = (&piece.fold, piece.card, piece.shadow);
             let r = fold.rect;
             let shown = paper::pop(fold.up);
             let tremble = if fold.trembling(t) {
@@ -1665,7 +1713,8 @@ impl Vignette {
         }
         // A door swings open like a page, hinged at its left edge; its seal's light pulses while
         // sealed and fades as it opens.
-        for (door, nodes) in self.doors.iter().zip(&self.door_nodes) {
+        for piece in &pc.doors {
+            let (door, nodes) = (&piece.door, &piece.nodes);
             let r = door.rect;
             let mut at = Transform::at(r.x, r.y + r.h);
             at.scale = (1.0 - 0.9 * ramp(door.open), 1.0);

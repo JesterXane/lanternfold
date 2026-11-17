@@ -700,7 +700,7 @@ mod native {
             (8, 4, 3),
         ] {
             let mut game = lanternfold::world::Play::new(true);
-            let door = game.doors[0].rect;
+            let door = game.doors()[0].rect;
             let mut furthest = 0.0f64;
             let mut highest = f64::MAX;
             for step in 0..900u32 {
@@ -723,7 +723,7 @@ mod native {
                 "every {every:>2}, hold {hold:>2}, back {back}: furthest x {furthest:.0} (door {:.0} to {:.0}), highest top {highest:.0}, door open {}{}",
                 door.x,
                 door.x + door.w,
-                game.doors[0].open,
+                game.doors()[0].open,
                 if past { "  BREACHED" } else { "" }
             );
         }
@@ -755,7 +755,7 @@ mod native {
                 for step in 0..240u32 {
                     let hero = game.hero();
                     let right = hero.pos.0 + HERO_SIZE.0;
-                    let first = game.folds[0].rect;
+                    let first = game.folds()[0].rect;
                     if !pressed && step > 20 && first.x - right <= gap && hero.on_ground {
                         pressed = true;
                         held = hold;
@@ -780,7 +780,7 @@ mod native {
                             game.hero().vel.1,
                             game.hero().on_ground as u8,
                             game.hero().body.wall,
-                            game.folds[0].up
+                            game.folds()[0].up
                         ));
                     }
                 }
@@ -844,7 +844,7 @@ mod native {
             let stopped = hero.vel.0.abs() < 1.0 && hero.vel.1.abs() < 1.0;
             let blocked = step > 40 && ((stopped && hero.on_ground) || hero.body.wall != 0.0);
             let stuck = step > 40 && stopped;
-            let door_ahead = game.doors.iter().any(|d| {
+            let door_ahead = game.doors().iter().any(|d| {
                 d.solid() && (0.0..20.0).contains(&(d.rect.x - (hero.pos.0 + HERO_SIZE.0)))
             });
             let beetle_ahead = {
@@ -852,7 +852,7 @@ mod native {
                 (0.0..60.0).contains(&(body.0 - (hero.pos.0 + HERO_SIZE.0)))
             };
             let wants_flare = (blocked && door_ahead) || (!flared_beetle && beetle_ahead);
-            if flare_held == 0 && wants_flare && game.lamp.ready() {
+            if flare_held == 0 && wants_flare && game.lamp().ready() {
                 flared_beetle |= beetle_ahead;
                 flare_held = 2;
                 press(&mut map, Key::KeyF, true);
@@ -873,8 +873,8 @@ mod native {
             }
             game.step(&map.take_step());
             let now = (
-                game.folds.iter().map(|f| f.solid()).collect::<Vec<_>>(),
-                game.doors.iter().map(|d| d.opening).collect::<Vec<_>>(),
+                game.folds().iter().map(|f| f.solid()).collect::<Vec<_>>(),
+                game.doors().iter().map(|d| d.opening).collect::<Vec<_>>(),
                 game.beetle().stun.stunned(),
             );
             if now != was {
@@ -906,7 +906,7 @@ mod native {
             game.hero().pos.0,
             game.hero().pos.1,
             game.hero().body.wall,
-            game.lamp.charge
+            game.lamp().charge
         );
         Ok(())
     }

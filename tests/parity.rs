@@ -11,18 +11,21 @@
 
 use engine_core::state_hash::StateHasher;
 use engine_platform::input::{ActionMap, InputEvent, Key};
-use lanternfold::vignette::{self, Action, HERO_SIZE, VIEW, Vignette};
+use lanternfold::vignette::{self, Action, HERO_SIZE, VIEW};
 use lanternfold::world::Play;
 
 /// Where the hashes are taken: every 100 steps and at the end.
 const EVERY: u32 = 100;
 
 /// The game's state as one hash: the frame drawn now and what the frame doesn't show.
-fn hash(game: &Vignette) -> u64 {
+fn hash(game: &Play) -> u64 {
     let frame = game.scene.frame(1.0, VIEW);
     let state = format!(
         "{frame:?}\nlives {}\nlamp {:?}\nfolds {:?}\ndoors {:?}",
-        game.lives, game.lamp, game.folds, game.doors
+        game.lives,
+        game.lamp(),
+        game.folds(),
+        game.doors()
     );
     let mut hasher = StateHasher::new();
     hasher.write_bytes(state.as_bytes());
@@ -52,7 +55,7 @@ fn run(
         play.step(&map.take_step());
         let done = step + 1;
         if done % EVERY == 0 || done == steps {
-            hashes.push((done, hash(play.vignette())));
+            hashes.push((done, hash(&play)));
         }
     }
     hashes
@@ -70,7 +73,7 @@ fn tryout_run() -> Vec<(u32, u64)> {
         let blocked = step > 40 && ((stopped && hero.on_ground) || hero.body.wall != 0.0);
         let stuck = step > 40 && stopped;
         let door_ahead = game
-            .doors
+            .doors()
             .iter()
             .any(|d| d.solid() && (0.0..20.0).contains(&(d.rect.x - (hero.pos.0 + HERO_SIZE.0))));
         let beetle_ahead = {
@@ -78,7 +81,7 @@ fn tryout_run() -> Vec<(u32, u64)> {
             (0.0..60.0).contains(&(body.0 - (hero.pos.0 + HERO_SIZE.0)))
         };
         let wants_flare = (blocked && door_ahead) || (!flared_beetle && beetle_ahead);
-        if flare_held == 0 && wants_flare && game.lamp.ready() {
+        if flare_held == 0 && wants_flare && game.lamp().ready() {
             flared_beetle |= beetle_ahead;
             flare_held = 2;
             press(map, Key::KeyF, true);
