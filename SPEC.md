@@ -15,6 +15,12 @@ The pop-up storybook metroidvania that shows off AgenticEngine: a tech demo, one
 - **Taught gradually:** every movement is taught to the player gradually, and only movement already taught can overcome an obstacle (the owner's words). No obstacle may need a move the player hasn't been taught.
 - **Combat: a lantern flare,** a short burst of light that stuns or drives creatures back; enemies are hazards to time and outwit.
 
+## The lantern (Decided Nov 17)
+
+- **The flare:** a tap burst, an instant ring of light about 260 across; creatures it reaches are stunned about 1.5 s and driven back. The lantern dims and refills over about 1.2 s: the cooldown shows on the lantern.
+- **The paper power:** folded paper within the lantern's glow, about 300 around the wanderer, unfolds by itself into its platform or bridge and folds back about 1 s after the light leaves it.
+- **Light-sealed doors:** a glowing paper seal; a flare that reaches it unfolds the door open for good.
+
 ## Rooms and climax (Decided Nov 16)
 
 - **Both:** a continuous camera within a chapter of rooms, and a page turn between chapters.
