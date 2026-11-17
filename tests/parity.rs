@@ -67,9 +67,10 @@ fn tryout_run() -> Vec<(u32, u64)> {
         let stopped = hero.vel.0.abs() < 1.0 && hero.vel.1.abs() < 1.0;
         let blocked = step > 40 && ((stopped && hero.on_ground) || hero.body.wall != 0.0);
         let stuck = step > 40 && stopped;
-        let door_ahead = game.doors.iter().any(|d| {
-            d.solid() && (0.0..20.0).contains(&(d.rect.x - (hero.pos.0 + HERO_SIZE.0)))
-        });
+        let door_ahead = game
+            .doors
+            .iter()
+            .any(|d| d.solid() && (0.0..20.0).contains(&(d.rect.x - (hero.pos.0 + HERO_SIZE.0))));
         let beetle_ahead = {
             let (body, _) = game.beetle.body(&game.ground);
             (0.0..60.0).contains(&(body.0 - (hero.pos.0 + HERO_SIZE.0)))
