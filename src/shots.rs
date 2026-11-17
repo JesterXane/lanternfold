@@ -392,7 +392,7 @@ mod native {
             let hero = game.hero();
             let blocked = holding && hero.on_ground && hero.vel.0.abs() < 1.0 && step > 40;
             let beetle_ahead = {
-                let (body, _) = game.beetle.body(&game.ground);
+                let (body, _) = game.beetle().body(&game.ground);
                 let gap = body.0 - (hero.pos.0 + HERO_SIZE.0);
                 (0.0..90.0).contains(&gap)
             };
@@ -601,7 +601,7 @@ mod native {
             let hero = game.hero();
             let blocked = self.holding && hero.on_ground && hero.vel.0.abs() < 1.0 && step > 40;
             let beetle_ahead = {
-                let (body, _) = game.beetle.body(&game.ground);
+                let (body, _) = game.beetle().body(&game.ground);
                 (0.0..90.0).contains(&(body.0 - (hero.pos.0 + HERO_SIZE.0)))
             };
             let wants_hold = step >= 10 && hero.pos.0 + HERO_SIZE.0 < END - 60.0;
@@ -849,7 +849,7 @@ mod native {
                 d.solid() && (0.0..20.0).contains(&(d.rect.x - (hero.pos.0 + HERO_SIZE.0)))
             });
             let beetle_ahead = {
-                let (body, _) = game.beetle.body(&game.ground);
+                let (body, _) = game.beetle().body(&game.ground);
                 (0.0..60.0).contains(&(body.0 - (hero.pos.0 + HERO_SIZE.0)))
             };
             let wants_flare = (blocked && door_ahead) || (!flared_beetle && beetle_ahead);
@@ -876,7 +876,7 @@ mod native {
             let now = (
                 game.folds.iter().map(|f| f.solid()).collect::<Vec<_>>(),
                 game.doors.iter().map(|d| d.opening).collect::<Vec<_>>(),
-                game.beetle.stun.stunned(),
+                game.beetle().stun.stunned(),
             );
             if now != was {
                 println!(
