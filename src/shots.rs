@@ -299,7 +299,7 @@ mod native {
         }
 
         fn step(&mut self, game: &lanternfold::world::Play, step: u64) {
-            for heard in &game.heard {
+            for heard in game.heard() {
                 println!("step {step}: {:?}", heard.sound);
             }
             self.step_quiet(game, step);
@@ -308,8 +308,8 @@ mod native {
         /// The sound's step and the graph's render, printing only changes of section and
         /// underruns.
         fn step_quiet(&mut self, game: &lanternfold::world::Play, step: u64) {
-            let x = game.camera.position().0;
-            self.audio.step(&game.heard, step, x, game.danger());
+            let x = game.camera().position().0;
+            self.audio.step(game.heard(), step, x, game.danger());
             self.graph.drain(&mut self.consumer);
             let mut block = vec![0.0f32; (LISTEN_RATE / 60) as usize * 2];
             self.graph.render(&mut block);
@@ -391,7 +391,7 @@ mod native {
             let hero = game.hero();
             let blocked = holding && hero.on_ground && hero.vel.0.abs() < 1.0 && step > 40;
             let beetle_ahead = {
-                let (body, _) = game.beetle().body(&game.ground);
+                let (body, _) = game.beetle().body(game.ground());
                 let gap = body.0 - (hero.pos.0 + HERO_SIZE.0);
                 (0.0..90.0).contains(&gap)
             };
@@ -435,7 +435,7 @@ mod native {
             }
             if step % 3 == 2 {
                 let target = Target::new(gpu, size);
-                let frame = game.scene.frame(1.0, VIEW);
+                let frame = game.scene().frame(1.0, VIEW);
                 renderer.render(gpu, &frame, VIEW, &target, vignette::sky());
                 let rgba = block_on(read_rgba(gpu, &target))?;
                 save(&format!("{frames}/{name}-{:03}.png", step / 3), size, rgba)?;
@@ -524,7 +524,7 @@ mod native {
             times[1].push(t.elapsed().as_secs_f64() * 1000.0);
             if step % 10 == 0 {
                 let t = Instant::now();
-                let frame = game.scene.frame(1.0, VIEW);
+                let frame = game.scene().frame(1.0, VIEW);
                 renderer.render(gpu, &frame, VIEW, &target, vignette::sky());
                 let rgba = block_on(read_rgba(gpu, &target))?;
                 times[2].push(t.elapsed().as_secs_f64() * 1000.0);
@@ -600,7 +600,7 @@ mod native {
             let hero = game.hero();
             let blocked = self.holding && hero.on_ground && hero.vel.0.abs() < 1.0 && step > 40;
             let beetle_ahead = {
-                let (body, _) = game.beetle().body(&game.ground);
+                let (body, _) = game.beetle().body(game.ground());
                 (0.0..90.0).contains(&(body.0 - (hero.pos.0 + HERO_SIZE.0)))
             };
             let wants_hold = step >= 10 && hero.pos.0 + HERO_SIZE.0 < END - 60.0;
@@ -661,7 +661,7 @@ mod native {
                 .iter()
                 .any(|&at| (at.saturating_sub(LEAD)..=at).contains(&step))
             {
-                let frame = game.scene.frame(1.0, VIEW);
+                let frame = game.scene().frame(1.0, VIEW);
                 renderer.render(gpu, &frame, VIEW, &target, vignette::sky());
                 if AT.contains(&step) {
                     let rgba = block_on(read_rgba(gpu, &target))?;
@@ -848,7 +848,7 @@ mod native {
                 d.solid() && (0.0..20.0).contains(&(d.rect.x - (hero.pos.0 + HERO_SIZE.0)))
             });
             let beetle_ahead = {
-                let (body, _) = game.beetle().body(&game.ground);
+                let (body, _) = game.beetle().body(game.ground());
                 (0.0..60.0).contains(&(body.0 - (hero.pos.0 + HERO_SIZE.0)))
             };
             let wants_flare = (blocked && door_ahead) || (!flared_beetle && beetle_ahead);
@@ -885,24 +885,24 @@ mod native {
                     now.0,
                     now.1,
                     now.2,
-                    game.lives
+                    game.lives()
                 );
                 was = now;
             }
             if step >= 20 && step % EVERY == 0 {
-                let frame = game.scene.frame(1.0, VIEW);
+                let frame = game.scene().frame(1.0, VIEW);
                 renderer.render(gpu, &frame, VIEW, &target, vignette::sky());
                 let rgba = block_on(read_rgba(gpu, &target))?;
                 save(&format!("{folder}/lantern-{step}.png"), size, rgba)?;
             } else {
                 // Drawn anyway, so what the GPU simulates runs as in play.
-                let frame = game.scene.frame(1.0, VIEW);
+                let frame = game.scene().frame(1.0, VIEW);
                 renderer.render(gpu, &frame, VIEW, &target, vignette::sky());
             }
         }
         println!(
             "at the end: lives {}, hero at ({:.0}, {:.0}), wall {}, charge {:.2}",
-            game.lives,
+            game.lives(),
             game.hero().pos.0,
             game.hero().pos.1,
             game.hero().body.wall,
@@ -964,7 +964,7 @@ mod native {
                 let t = Instant::now();
                 game.step(&map.take_step());
                 listener.step_quiet(&game, u64::from(step) + 1);
-                let frame = game.scene.frame(1.0, VIEW);
+                let frame = game.scene().frame(1.0, VIEW);
                 renderer.render(gpu, &frame, VIEW, &target, vignette::sky());
                 cpu_ms.push(t.elapsed().as_secs_f64() * 1000.0);
                 block_on(read_rgba(gpu, &target))?;
@@ -998,7 +998,7 @@ mod native {
             }
             // A wall-clock check on the GPU timer: the last frame drawn 300 times back to back,
             // waited for once at the end.
-            let frame = game.scene.frame(1.0, VIEW);
+            let frame = game.scene().frame(1.0, VIEW);
             let t = Instant::now();
             for _ in 0..300 {
                 renderer.render(gpu, &frame, VIEW, &target, vignette::sky());

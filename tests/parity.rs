@@ -19,10 +19,10 @@ const EVERY: u32 = 100;
 
 /// The game's state as one hash: the frame drawn now and what the frame doesn't show.
 fn hash(game: &Play) -> u64 {
-    let frame = game.scene.frame(1.0, VIEW);
+    let frame = game.scene().frame(1.0, VIEW);
     let state = format!(
         "{frame:?}\nlives {}\nlamp {:?}\nfolds {:?}\ndoors {:?}",
-        game.lives,
+        game.lives(),
         game.lamp(),
         game.folds(),
         game.doors()
@@ -77,7 +77,7 @@ fn tryout_run() -> Vec<(u32, u64)> {
             .iter()
             .any(|d| d.solid() && (0.0..20.0).contains(&(d.rect.x - (hero.pos.0 + HERO_SIZE.0))));
         let beetle_ahead = {
-            let (body, _) = game.beetle().body(&game.ground);
+            let (body, _) = game.beetle().body(game.ground());
             (0.0..60.0).contains(&(body.0 - (hero.pos.0 + HERO_SIZE.0)))
         };
         let wants_flare = (blocked && door_ahead) || (!flared_beetle && beetle_ahead);

@@ -476,7 +476,7 @@ pub struct Heard {
     pub strength: f64,
 }
 
-/// How near harm is for the score (`Vignette::danger`): full within `DANGER_NEAR` of the beetle's
+/// How near harm is for the score (`Run::danger`): full within `DANGER_NEAR` of the beetle's
 /// body, none past `DANGER_FAR`.
 const DANGER_NEAR: f64 = 220.0;
 const DANGER_FAR: f64 = 700.0;
@@ -523,20 +523,12 @@ pub struct Halfway {
     pub fell: f64,
 }
 
-/// The game's state and its scene, but for the wanderer ([`Wanderer`]) and the beetle
-/// ([`ThornBeetle`]).
-pub struct Vignette {
+/// What is drawn (port step P7: a resource of the ECS world): the scene, the camera, the
+/// characters' rims and shadows, the HUD's icons, the fade and the night's wash, the scenery's
+/// cards and the sparks still flying.
+pub struct Stage {
     pub scene: Scene,
     pub camera: Camera,
-    pub lives: u32,
-    /// The scaled clock: a hit's hit-stop slows the world.
-    clock: ScaledClock,
-    /// The safe time after a hit, while it runs.
-    safe: Option<Playhead>,
-    /// Seconds since the last life was lost, until the restart.
-    over: Option<f64>,
-    /// The floor and the mound.
-    pub ground: Ground,
     /// The characters' rims and shadows: copies of each rig behind it (the wanderer's, the
     /// beetle's).
     rims: [RigNodes; 2],
@@ -546,12 +538,6 @@ pub struct Vignette {
     shadows: [RigNodes; 2],
     /// The lantern icons, one a life.
     icons: Vec<NodeId>,
-    /// Seconds the wanderer has stood still near the end wall.
-    near: f64,
-    /// Seconds since the ending began.
-    pub ending: Option<f64>,
-    /// Seconds since the start or the last restart.
-    since: f64,
     /// The full-screen fade.
     fade: NodeId,
     /// The night's wash over the cards in the ending, and how far night had fallen when the
@@ -562,10 +548,86 @@ pub struct Vignette {
     cards: Vec<Card>,
     /// Sparks from a hit, and the scene time they are gone.
     sparks: Vec<(NodeId, f64)>,
+}
+
+/// How the run stands (port step P7: a resource of the ECS world): the lives, the clocks, the
+/// safe time, the loss, the ending.
+#[derive(Clone, Debug)]
+pub struct Run {
+    pub lives: u32,
+    /// The scaled clock: a hit's hit-stop slows the world.
+    clock: ScaledClock,
+    /// The safe time after a hit, while it runs.
+    safe: Option<Playhead>,
+    /// Seconds since the last life was lost, until the restart.
+    over: Option<f64>,
+    /// Seconds the wanderer has stood still near the end wall.
+    near: f64,
+    /// Seconds since the ending began.
+    pub ending: Option<f64>,
+    /// Seconds since the start or the last restart.
+    since: f64,
     /// Seconds played (real time).
     pub time: f64,
-    /// What was heard this step.
+}
+
+impl Run {
+    /// How near the wanderer is to harm, 0 to 1, for the score: by its distance from the beetle's
+    /// body, none in the ending or once lost.
+    pub fn danger(&self, ground: &Ground, w: &Wanderer, tb: &ThornBeetle) -> f32 {
+        if self.ending.is_some() || self.over.is_some() {
+            return 0.0;
+        }
+        let (body, size) = tb.beetle.body(ground);
+        let c = w.hero.center();
+        let (dx, dy) = (c.0 - (body.0 + size.0 * 0.5), c.1 - (body.1 + size.1 * 0.5));
+        let d = (dx * dx + dy * dy).sqrt();
+        let near = (1.0 - (d - DANGER_NEAR) / (DANGER_FAR - DANGER_NEAR)).clamp(0.0, 1.0);
+        near as f32
+    }
+
+    /// How far night has fallen in the ending, 0 to 1.
+    pub fn night(&self) -> f64 {
+        self.ending
+            .map_or(0.0, |ending| ramp((ending - NIGHT_START) / NIGHT_TIME))
+    }
+
+    /// How dark the fade is: in from the night sky at a start, out to it as the last life goes
+    /// or as the ending finishes.
+    pub fn fade(&self) -> f64 {
+        if let Some(ending) = self.ending {
+            ramp((ending - FADE_START) / FADE_TIME)
+        } else if let Some(over) = self.over {
+            ramp(over / OVER_TIME)
+        } else {
+            1.0 - ramp(self.since / FADE_IN)
+        }
+    }
+}
+
+/// What was heard this step (port step P7: a resource of the ECS world, for the sound).
+#[derive(Clone, Debug, Default)]
+pub struct Sounds(pub Vec<Heard>);
+
+/// One system's view of the world's resources while it runs the game's rules (port step P7):
+/// the stage, the run, what is heard and the ground, borrowed for one call. The vignette's old
+/// methods are its methods.
+pub struct Ctx<'a> {
+    pub stage: &'a mut Stage,
+    pub run: &'a mut Run,
+    pub heard: &'a mut Vec<Heard>,
+    pub ground: &'a Ground,
+}
+
+/// Everything the game is made of, as built (port step P7): the resources and the components.
+pub struct Built {
+    pub stage: Stage,
+    pub run: Run,
+    pub ground: Ground,
     pub heard: Vec<Heard>,
+    pub wanderer: Wanderer,
+    pub beetle: ThornBeetle,
+    pub pieces: Pieces,
 }
 
 /// A light-sealed door's nodes: its card and shadow, its seal's light, and the seal's glow
@@ -701,15 +763,15 @@ fn hero_at_start(skeleton: &Skeleton) -> Hero {
     }
 }
 
-impl Vignette {
-    /// The vignette and its wanderer, with every power on when `LANTERNFOLD_MOVES=all`.
-    pub fn new() -> (Vignette, Wanderer, ThornBeetle, Pieces) {
-        Vignette::with_tryout(trying())
-    }
+/// The game built, with every power on when `LANTERNFOLD_MOVES=all`.
+pub fn build_default() -> Built {
+    build(trying())
+}
 
-    /// The vignette and its wanderer (an entity of the ECS world, port step P2), with every
-    /// power on and the first room's try-out pieces when `tryout`.
-    pub fn with_tryout(tryout: bool) -> (Vignette, Wanderer, ThornBeetle, Pieces) {
+/// The game built (port step P7: its resources and components for the ECS world), with every
+/// power on and the first room's try-out pieces when `tryout`.
+pub fn build(tryout: bool) -> Built {
+    {
         let mut scene = Scene::new();
         let cards = backdrop(&mut scene);
         book(&mut scene);
@@ -916,29 +978,31 @@ impl Vignette {
             skeleton: b_skeleton,
             rig: b_rig,
         };
-        let mut vignette = Vignette {
+        let mut stage = Stage {
             scene,
             camera,
-            lives: LIVES,
-            clock: ScaledClock::new(),
-            safe: None,
-            over: None,
-            ground: Ground::new().expect("the mound's picture decodes"),
             rims,
             rim_sprites,
             shadows,
             icons,
-            near: 0.0,
-            ending: None,
-            since: 0.0,
             fade,
             night_wash,
             lit_night: 0.0,
             cards,
             sparks: Vec::new(),
-            time: 0.0,
-            heard: Vec::new(),
         };
+        let mut run = Run {
+            lives: LIVES,
+            clock: ScaledClock::new(),
+            safe: None,
+            over: None,
+            near: 0.0,
+            ending: None,
+            since: 0.0,
+            time: 0.0,
+        };
+        let ground = Ground::new().expect("the mound's picture decodes");
+        let mut heard = Vec::new();
         let mut pieces = Pieces {
             lamp: Lamp {
                 lamp: Lantern::default(),
@@ -972,23 +1036,39 @@ impl Vignette {
                 })
                 .collect(),
         };
-        vignette.restart(&mut wanderer, &mut beetle, &mut pieces);
-        (vignette, wanderer, beetle, pieces)
+        Ctx {
+            stage: &mut stage,
+            run: &mut run,
+            heard: &mut heard,
+            ground: &ground,
+        }
+        .restart(&mut wanderer, &mut beetle, &mut pieces);
+        Built {
+            stage,
+            run,
+            ground,
+            heard,
+            wanderer,
+            beetle,
+            pieces,
+        }
     }
+}
 
+impl Ctx<'_> {
     /// Back to the start: the wanderer on the floor at the left with every life, the beetle on its
     /// ledge, the camera on the wanderer; everything placed without blending (a cut).
     pub fn restart(&mut self, w: &mut Wanderer, tb: &mut ThornBeetle, pc: &mut Pieces) {
         w.hero = hero_at_start(&w.skeleton);
         w.clothes.reset();
-        tb.beetle = Beetle::new(&self.ground);
-        self.lives = LIVES;
-        self.clock = ScaledClock::new();
-        self.safe = None;
-        self.over = None;
-        self.near = 0.0;
-        self.ending = None;
-        self.since = 0.0;
+        tb.beetle = Beetle::new(self.ground);
+        self.run.lives = LIVES;
+        self.run.clock = ScaledClock::new();
+        self.run.safe = None;
+        self.run.over = None;
+        self.run.near = 0.0;
+        self.run.ending = None;
+        self.run.since = 0.0;
         pc.lamp.lamp = Lantern::default();
         for piece in &mut pc.folds {
             piece.fold = Fold::new(piece.fold.rect, piece.fold.kind);
@@ -998,7 +1078,7 @@ impl Vignette {
             *door = Door::new(door.rect, door.seal);
             if nodes.glow.is_none() {
                 let glow = engine_render::spectacle::magic(
-                    &mut self.scene,
+                    &mut self.stage.scene,
                     Place::world(door.seal, DOOR_LAYER + 1),
                     &engine_render::spectacle::Magic {
                         color: Color::linear(1.6, 1.2, 0.5, 1.0),
@@ -1017,11 +1097,13 @@ impl Vignette {
             x: START.0,
             strength: 1.0,
         });
-        for (node, _) in self.sparks.drain(..) {
-            self.scene.remove(node);
+        for (node, _) in self.stage.sparks.drain(..) {
+            self.stage.scene.remove(node);
         }
-        self.camera = new_camera(w.hero.center());
-        self.scene.teleport_view(View::from_camera(&self.camera));
+        self.stage.camera = new_camera(w.hero.center());
+        self.stage
+            .scene
+            .teleport_view(View::from_camera(&self.stage.camera));
         self.place(w, tb, pc, true);
     }
 
@@ -1035,21 +1117,21 @@ impl Vignette {
         pc: &mut Pieces,
     ) -> Option<(f64, bool)> {
         self.heard.clear();
-        self.time += STEP;
-        self.since += STEP;
-        if let Some(ending) = &mut self.ending {
+        self.run.time += STEP;
+        self.run.since += STEP;
+        if let Some(ending) = &mut self.run.ending {
             *ending += STEP;
         }
         // Scaled seconds: a hit's hit-stop slows everything but the clock itself.
-        let dt = self.clock.advance(STEP);
-        if let Some(over) = &mut self.over {
+        let dt = self.run.clock.advance(STEP);
+        if let Some(over) = &mut self.run.over {
             *over += STEP;
             if *over >= OVER_TIME {
                 self.restart(w, tb, pc);
                 return None;
             }
         }
-        Some((dt, self.over.is_none() && self.ending.is_none()))
+        Some((dt, self.run.over.is_none() && self.run.ending.is_none()))
     }
 
     /// The wanderer's movement (port step P2, the `move_wanderer` system): steered by `input`
@@ -1141,11 +1223,11 @@ impl Vignette {
             };
             if let Some((at, sparks, speed)) = burst {
                 let spent = impact(
-                    &mut self.scene,
+                    &mut self.stage.scene,
                     Place::world(at, HERO_LAYER - 1),
-                    self.time,
+                    self.run.time,
                     &Impact {
-                        seed: (self.time * 1000.0) as u32,
+                        seed: (self.run.time * 1000.0) as u32,
                         sparks,
                         color: Color::linear(0.9, 0.86, 0.74, 1.0),
                         speed,
@@ -1154,7 +1236,7 @@ impl Vignette {
                     },
                 );
                 if let Some(ends) = spent.ends {
-                    self.sparks.push((spent.nodes[0], ends));
+                    self.stage.sparks.push((spent.nodes[0], ends));
                 }
             }
         }
@@ -1198,32 +1280,32 @@ impl Vignette {
         } = halfway;
         // A touch of the beetle costs a life, outside the safe time; a stunned beetle is
         // harmless.
-        if let Some(safe) = &mut self.safe {
+        if let Some(safe) = &mut self.run.safe {
             safe.advance(dt);
             if safe.total() >= SAFE_TIME {
-                self.safe = None;
+                self.run.safe = None;
             }
         }
-        let (body, size) = tb.beetle.body(&self.ground);
+        let (body, size) = tb.beetle.body(self.ground);
         let inset = (w.hero.pos.0 + TOUCH_INSET, w.hero.pos.1 + TOUCH_INSET);
         let inset_size = (
             HERO_SIZE.0 - 2.0 * TOUCH_INSET,
             HERO_SIZE.1 - 2.0 * TOUCH_INSET,
         );
         if playing
-            && self.safe.is_none()
+            && self.run.safe.is_none()
             && !tb.beetle.stun.stunned()
             && overlaps(inset, inset_size, body, size)
         {
-            self.lives -= 1;
-            self.clock.hit_stop(HIT_STOP.0, HIT_STOP.1);
+            self.run.lives -= 1;
+            self.run.clock.hit_stop(HIT_STOP.0, HIT_STOP.1);
             let x = w.hero.center().0;
             self.heard.push(Heard {
                 sound: Sound::Hurt,
                 x,
                 strength: 1.0,
             });
-            if self.lives == 0 {
+            if self.run.lives == 0 {
                 self.heard.push(Heard {
                     sound: Sound::Lose,
                     x,
@@ -1236,11 +1318,11 @@ impl Vignette {
                 body.1 + size.1 * 0.3,
             );
             let burst = impact(
-                &mut self.scene,
+                &mut self.stage.scene,
                 Place::world(at, HERO_LAYER + 1),
-                self.time,
+                self.run.time,
                 &Impact {
-                    seed: 0xbee7_0000 + self.lives,
+                    seed: 0xbee7_0000 + self.run.lives,
                     sparks: 18,
                     color: Color::linear(2.4, 1.2, 0.35, 1.0),
                     speed: 420.0,
@@ -1249,23 +1331,23 @@ impl Vignette {
                 },
             );
             if let Some(ends) = burst.ends {
-                self.sparks.push((burst.nodes[0], ends));
+                self.stage.sparks.push((burst.nodes[0], ends));
             }
-            self.safe = Some(Playhead::once());
+            self.run.safe = Some(Playhead::once());
             w.hero.vel.1 = -HURT_HOP;
             w.hero.body.vel.1 = -HURT_HOP;
             w.hero.on_ground = false;
-            if self.lives == 0 {
-                self.over = Some(0.0);
+            if self.run.lives == 0 {
+                self.run.over = Some(0.0);
             }
         }
 
         // The ending: standing still near the end wall.
         let near = w.hero.pos.0 + HERO_SIZE.0 >= END - NEAR_END;
         if playing && w.hero.on_ground && run == 0.0 && near {
-            self.near += STEP;
-            if self.near >= STILL_FOR {
-                self.ending = Some(0.0);
+            self.run.near += STEP;
+            if self.run.near >= STILL_FOR {
+                self.run.ending = Some(0.0);
                 self.heard.push(Heard {
                     sound: Sound::Nightfall,
                     x: END,
@@ -1273,7 +1355,7 @@ impl Vignette {
                 });
             }
         } else {
-            self.near = 0.0;
+            self.run.near = 0.0;
         }
 
         // The wanderer's figure: its stride driven by the distance it covers, easing in and out;
@@ -1334,14 +1416,19 @@ impl Vignette {
                 dash: if hero.body.dashing > 0.0 { 1.0 } else { 0.0 },
                 glide: if hero.body.gliding { 1.0 } else { 0.0 },
                 landing: squash,
-                time: self.time,
+                time: self.run.time,
             };
             let mut pose = figure::pose(&w.skeleton, &motion);
             let feet = hero.drawn_feet();
             let mut root = Transform::at(feet.0, feet.1);
             root.scale = (HERO_SCALE * hero.facing, HERO_SCALE);
-            w.clothes
-                .step(&w.skeleton, &mut pose, root.matrix(), dt, breeze(self.time));
+            w.clothes.step(
+                &w.skeleton,
+                &mut pose,
+                root.matrix(),
+                dt,
+                breeze(self.run.time),
+            );
             // The lantern, larger at its handle.
             pose.local[figure::RIG.index("lantern")].scale = (LANTERN_SIZE, LANTERN_SIZE);
             hero.pose = pose;
@@ -1351,7 +1438,7 @@ impl Vignette {
     /// The camera following the wanderer, and the scene's step, time and view (port step P6,
     /// the `follow_camera` system).
     pub fn follow_camera(&mut self, w: &Wanderer, dt: f64) {
-        self.camera.update(
+        self.stage.camera.update(
             dt,
             &[Target {
                 position: w.hero.center(),
@@ -1362,24 +1449,26 @@ impl Vignette {
             }],
             VIEW,
         );
-        self.scene.begin_step();
-        self.scene.set_time(self.time);
-        self.scene.set_view(View::from_camera(&self.camera));
+        self.stage.scene.begin_step();
+        self.stage.scene.set_time(self.run.time);
+        self.stage
+            .scene
+            .set_view(View::from_camera(&self.stage.camera));
     }
 
     /// The scene placed for this step (port step P6, the `place_scene` system): spent sparks
     /// gone, the lantern's light as its charge and flare make it, and every node placed.
     pub fn place_scene(&mut self, w: &mut Wanderer, tb: &mut ThornBeetle, pc: &mut Pieces) {
-        let now = self.time;
-        let scene = &mut self.scene;
-        self.sparks.retain(|&(node, ends)| {
+        let now = self.run.time;
+        let scene = &mut self.stage.scene;
+        self.stage.sparks.retain(|&(node, ends)| {
             let spent = now > ends;
             if spent {
                 scene.remove(node);
             }
             !spent
         });
-        let bow = self.ending.map_or(0.0, |e| ramp(e / BOW_TIME));
+        let bow = self.run.ending.map_or(0.0, |e| ramp(e / BOW_TIME));
         let flash = pc
             .lamp
             .lamp
@@ -1395,7 +1484,8 @@ impl Vignette {
         let scale = HERO_SCALE * LANTERN_SIZE;
         point.radius /= scale;
         point.core /= scale;
-        self.scene
+        self.stage
+            .scene
             .set_visual(pc.lamp.light, Visual::Light(Light::Point(point)));
         self.place(w, tb, pc, false);
     }
@@ -1416,20 +1506,20 @@ impl Vignette {
         let at = pc.lamp.glass;
         if pressed && pc.lamp.lamp.flare() {
             let (node, ends) = paper::flare(
-                &mut self.scene,
+                &mut self.stage.scene,
                 at,
                 HERO_LAYER + 2,
-                self.time,
+                self.run.time,
                 t.flare_radius,
                 RING,
             );
-            self.sparks.push((node, ends));
+            self.stage.sparks.push((node, ends));
             self.heard.push(Heard {
                 sound: Sound::Jump,
                 x: at.0,
                 strength: 0.7,
             });
-            let (body, size) = tb.beetle.body(&self.ground);
+            let (body, size) = tb.beetle.body(self.ground);
             let body = lantern::Rect::new(body.0, body.1, size.0, size.1);
             if Lantern::reaches(&t, at, &body) {
                 tb.beetle.stun.strike(&t, at.0, tb.beetle.x);
@@ -1439,11 +1529,16 @@ impl Vignette {
                 let (door, nodes) = (&mut piece.door, &mut piece.nodes);
                 if door.flared(&t, at) {
                     if let Some(glow) = nodes.glow.take() {
-                        self.scene.remove(glow);
+                        self.stage.scene.remove(glow);
                     }
-                    let (node, ends) =
-                        paper::flecks(&mut self.scene, door.seal, DOOR_LAYER + 1, self.time, 16);
-                    self.sparks.push((node, ends));
+                    let (node, ends) = paper::flecks(
+                        &mut self.stage.scene,
+                        door.seal,
+                        DOOR_LAYER + 1,
+                        self.run.time,
+                        16,
+                    );
+                    self.stage.sparks.push((node, ends));
                     self.heard.push(Heard {
                         sound: Sound::Land,
                         x: door.seal.0,
@@ -1453,8 +1548,9 @@ impl Vignette {
             }
         }
         if pc.lamp.lamp.step(&t, dt) {
-            let (node, ends) = paper::glint(&mut self.scene, at, HERO_LAYER + 2, self.time);
-            self.sparks.push((node, ends));
+            let (node, ends) =
+                paper::glint(&mut self.stage.scene, at, HERO_LAYER + 2, self.run.time);
+            self.stage.sparks.push((node, ends));
         }
         let hero = lantern::Rect::new(w.hero.pos.0, w.hero.pos.1, HERO_SIZE.0, HERO_SIZE.1);
         let paper_power = pc.lamp.paper;
@@ -1465,8 +1561,8 @@ impl Vignette {
                 Folding::Opened => {
                     let top = (fold.rect.x + fold.rect.w * 0.5, fold.rect.y);
                     let (node, ends) =
-                        paper::flecks(&mut self.scene, top, FOLD_LAYER + 1, self.time, 8);
-                    self.sparks.push((node, ends));
+                        paper::flecks(&mut self.stage.scene, top, FOLD_LAYER + 1, self.run.time, 8);
+                    self.stage.sparks.push((node, ends));
                     self.heard.push(Heard {
                         sound: Sound::Land,
                         x: top.0,
@@ -1544,44 +1640,12 @@ impl Vignette {
         }
     }
 
-    /// How near the wanderer is to harm, 0 to 1, for the score: by its distance from the beetle's
-    /// body, none in the ending or once lost.
-    pub fn danger(&self, w: &Wanderer, tb: &ThornBeetle) -> f32 {
-        if self.ending.is_some() || self.over.is_some() {
-            return 0.0;
-        }
-        let (body, size) = tb.beetle.body(&self.ground);
-        let c = w.hero.center();
-        let (dx, dy) = (c.0 - (body.0 + size.0 * 0.5), c.1 - (body.1 + size.1 * 0.5));
-        let d = (dx * dx + dy * dy).sqrt();
-        let near = (1.0 - (d - DANGER_NEAR) / (DANGER_FAR - DANGER_NEAR)).clamp(0.0, 1.0);
-        near as f32
-    }
-
-    /// How dark the fade is: in from the night sky at a start, out to it as the last life goes
-    /// or as the ending finishes.
-    /// How far night has fallen in the ending, 0 to 1.
-    pub fn night(&self) -> f64 {
-        self.ending
-            .map_or(0.0, |ending| ramp((ending - NIGHT_START) / NIGHT_TIME))
-    }
-
-    pub fn fade(&self) -> f64 {
-        if let Some(ending) = self.ending {
-            ramp((ending - FADE_START) / FADE_TIME)
-        } else if let Some(over) = self.over {
-            ramp(over / OVER_TIME)
-        } else {
-            1.0 - ramp(self.since / FADE_IN)
-        }
-    }
-
     /// Moves every moving thing's nodes to where the state has it: blended from the last step, or
     /// placed outright on a `cut`.
     fn place(&mut self, w: &mut Wanderer, tb: &mut ThornBeetle, pc: &mut Pieces, cut: bool) {
-        let fade = self.fade();
-        let night = self.night();
-        let scene = &mut self.scene;
+        let fade = self.run.fade();
+        let night = self.run.night();
+        let scene = &mut self.stage.scene;
         let set = |scene: &mut Scene, node, t| {
             if cut {
                 scene.teleport(node, t);
@@ -1604,7 +1668,7 @@ impl Vignette {
         let feet = w.hero.drawn_feet();
         let mut root = Transform::at(feet.0, feet.1);
         root.scale = (HERO_SCALE * w.hero.facing, HERO_SCALE);
-        let rigs = [&w.rig, &self.rims[0], &self.shadows[0]];
+        let rigs = [&w.rig, &self.stage.rims[0], &self.stage.shadows[0]];
         pose_rig(scene, rigs, root, &w.hero.pose);
         // The embers rise from the lantern's glass, wherever the walk has swung it.
         let bones = w.skeleton.world(&w.hero.pose, root.matrix());
@@ -1613,15 +1677,16 @@ impl Vignette {
         pc.lamp.glass = glass;
         // Blinks five times a second of scaled time while safe.
         let shown = self
+            .run
             .safe
             .as_ref()
             .is_none_or(|safe| (safe.total() * 10.0).floor() as i64 % 2 == 0);
         scene.set_visible(w.rig.root, shown);
-        scene.set_visible(self.rims[0].root, shown);
-        scene.set_visible(self.shadows[0].root, shown);
+        scene.set_visible(self.stage.rims[0].root, shown);
+        scene.set_visible(self.stage.shadows[0].root, shown);
 
         // The beetle folds up into view like the scenery, hinged at its feet.
-        let cx = self.camera.view_center().0;
+        let cx = self.stage.camera.view_center().0;
         let beetle = &tb.beetle;
         let mut root = Transform::at(beetle.x, self.ground.at(beetle.x));
         root.scale = (
@@ -1631,7 +1696,7 @@ impl Vignette {
         if beetle.stun.stunned() {
             // Reeling: tipped up on the side the light came from, trembling, settling as the stun wears off.
             let k = (beetle.stun.left / pc.lamp.tuning.stun).clamp(0.0, 1.0);
-            let tremble = engine_core::math::sin(self.time * 47.0) * 0.04 * k;
+            let tremble = engine_core::math::sin(self.run.time * 47.0) * 0.04 * k;
             root.rotation = beetle.stun.push.signum() * 0.3 * k + tremble;
         }
         let pose = match beetle.turning {
@@ -1645,29 +1710,29 @@ impl Vignette {
         };
         pose_rig(
             scene,
-            [&tb.rig, &self.rims[1], &self.shadows[1]],
+            [&tb.rig, &self.stage.rims[1], &self.stage.shadows[1]],
             root,
             &pose,
         );
-        for (i, icon) in self.icons.iter().enumerate() {
-            scene.set_visible(*icon, (i as u32) < self.lives);
+        for (i, icon) in self.stage.icons.iter().enumerate() {
+            scene.set_visible(*icon, (i as u32) < self.run.lives);
         }
-        scene.set_visual(self.fade, fade_visual(fade));
-        scene.set_visible(self.fade, fade > 0.0);
-        scene.set_visual(self.night_wash, night_visual(night));
-        scene.set_visible(self.night_wash, night > 0.0);
-        if night != self.lit_night {
+        scene.set_visual(self.stage.fade, fade_visual(fade));
+        scene.set_visible(self.stage.fade, fade > 0.0);
+        scene.set_visual(self.stage.night_wash, night_visual(night));
+        scene.set_visible(self.stage.night_wash, night > 0.0);
+        if night != self.stage.lit_night {
             set_ambient(scene, night);
-            for node in &self.rim_sprites {
+            for node in &self.stage.rim_sprites {
                 scene.set_lit(*node, night as f32);
             }
-            self.lit_night = night;
+            self.stage.lit_night = night;
         }
 
         // The scenery folds up into view: each piece, hinged at its base, stands as it comes
         // `FOLD_BAND` in from either side of the screen (its own half width counted), and lies down
         // again as it leaves. Its shadow folds with it.
-        for card in &self.cards {
+        for card in &self.stage.cards {
             if !card.folds {
                 continue;
             }
@@ -1691,7 +1756,7 @@ impl Vignette {
             let r = fold.rect;
             let shown = paper::pop(fold.up);
             let tremble = if fold.trembling(t) {
-                engine_core::math::sin(self.time * 52.0) * 0.025
+                engine_core::math::sin(self.run.time * 52.0) * 0.025
             } else {
                 0.0
             };
@@ -1731,7 +1796,7 @@ impl Vignette {
             fallen.translation.0 += FIGURE_SHADOW.0;
             fallen.translation.1 += FIGURE_SHADOW.1;
             set(scene, nodes.shadow, fallen);
-            let pulse = 0.8 + 0.2 * engine_core::math::sin(self.time * 2.6);
+            let pulse = 0.8 + 0.2 * engine_core::math::sin(self.run.time * 2.6);
             scene.set_visual(
                 nodes.light,
                 Visual::Light(Light::Point(seal_light(door.open, pulse))),
@@ -3001,12 +3066,12 @@ impl Game for VignetteGame {
         self.play.step(input);
         self.steps += 1;
         if let Some(audio) = &mut self.audio {
-            let v = self.play.vignette();
+            let play = &self.play;
             audio.step(
-                &v.heard,
+                play.heard(),
                 self.steps,
-                v.camera.position().0,
-                self.play.danger(),
+                play.camera().position().0,
+                play.danger(),
             );
         }
     }
@@ -3074,7 +3139,7 @@ impl Game for VignetteGame {
     }
 
     fn scene(&self) -> Option<&Scene> {
-        Some(&self.play.vignette().scene)
+        Some(self.play.scene())
     }
 
     fn clear_color(&self) -> Color {
