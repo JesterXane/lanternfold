@@ -2,6 +2,8 @@
 
 The pop-up storybook metroidvania that shows off AgenticEngine: a tech demo, one fleshed-out first area. It grows from the engine's bar test (`../AgenticEngine/docs/design/bar-test.md`), whose world, wanderer, creatures and look the owner loves: "the whimsical pop up style with Ori whimsy" (`DECISIONS.md`, Nov 16).
 
+**The design document (Nov 17):** the Claude Doc "lanternfold: Design Document" (https://claude.ai/artifact/Hxea9cmiF3i3PLEy3N5Hs5) holds the whole design: the tech demo's requirements first, then the full game. It was built in the design session of Nov 17, and that session's answers (`DECISIONS.md`, Nov 17, "The design session", rounds 1 to 32) change parts of this spec: the boss is now the guardian, not the paper moth; the forest giant is removed from the demo; room 13 is The Old Lamp and room 14 is removed (13 rooms); room 5 is the settlement Wickhollow; powers and specials are found as lost pages; the six secrets are lamp memories; combat adds the staff and lantern oil; the bar test's three lives become masks. Where this spec and the design document differ, the design document and the dated decisions win.
+
 ## Concept (Decided Nov 16, 2026)
 
 - **A tech demo for AgenticEngine:** a fleshed-out first level of a pop-up-style metroidvania, made through the engine's agent pipeline.
