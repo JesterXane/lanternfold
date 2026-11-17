@@ -1,5 +1,5 @@
 # Every art and sound asset the lanternfold tech demo needs (DECISIONS.md, 2026-11-17, "The art
-# session, round 3": the fields). DRAFT for the owner's approval: nothing here is generated yet.
+# session, round 3": the fields; round 4: approved as the working list).
 #
 # Units: `size` in world units at 1080p (the wanderer's box is 56 by 120, src/vignette.rs
 # HERO_SIZE); `scale` the share of its master a rig is drawn at; `depth` a card's distance behind
@@ -18,7 +18,8 @@ id = "tallow"
 class = "character"
 purpose = "Tallow, the wanderer: the player"
 source = "Design doc, Abilities and Combat; every room"
-recipes = ["tallow"]
+recipes = ["lf-tallow-cloak"]
+masters = ["masters/character/lf-tallow-cloak-1.png"]
 rig = "rigs/tallow.rig.toml"
 motions = ["idle", "run", "jump", "fall", "land", "double-jump", "wall-cling", "wall-jump", "dash", "glide", "swing-forward", "swing-up", "swing-down", "pogo", "charged-swing", "lantern-throw", "light-slam", "flare", "hurt", "defeat", "rest-at-shrine", "relight-lamp"]
 size = [56, 120]
@@ -27,8 +28,8 @@ layer = "playfield"
 depth = 0
 pivot = [0.5, 1.0]
 states = ["rest"]
-status = "planned"
-notes = "New takes from text (art round 1). Staff in hand; lantern on a short chain, its own parts so it swings and can be thrown. ASK: his outfit; any view besides side-on; whether the cloak and glide 'paper wings' are painted parts or code."
+status = "kept"
+notes = "The hooded cloak, take 2 (art round 5). Next: his rig file, cut and fills. ASK: whether the glide's spread cloak and the double jump's paper burst are painted parts or code."
 
 [[asset]]
 id = "guardian"
@@ -121,13 +122,16 @@ id = "paper-moth"
 class = "creature"
 purpose = "Flutters toward the lantern; the flare scatters it, the swing knocks it down"
 source = "Design doc, creature table; Dusk Wood"
+recipes = ["lf-paper-moth"]
+masters = ["masters/creature/lf-paper-moth-1.png"]
 rig = "rigs/paper-moth.rig.toml"
 motions = ["fly", "approach", "scatter", "knocked-down"]
+size = [0, 70]
 layer = "playfield"
 depth = 0
 pivot = [0.5, 0.5]
-status = "planned"
-notes = "ASK: anatomy and size."
+status = "kept"
+notes = "Take 1 (art round 4); 70 tall (art round 6). Next: its rig (body, near and far wings, antennae, legs)."
 
 [[asset]]
 id = "inkcap-toad"
@@ -240,12 +244,15 @@ id = "shrine"
 class = "prop"
 purpose = "The save shrine: a Lamplighter's great lamp the wanderer relights"
 source = "Design doc, Look; rooms 8 and 12"
+recipes = ["lf-shrine"]
+masters = ["masters/prop/lf-shrine-1.png"]
+size = [0, 230]
 layer = "playfield"
 depth = 0
 pivot = [0.5, 1.0]
 states = ["unlit", "lit"]
-status = "planned"
-notes = "Lit state: flame and glow are the game's lights (art round 1). ASK: its look and size; one for both chapters or one each."
+status = "kept"
+notes = "Take 16 (art round 6), unlit; 230 tall. The lit state is the game's light (art round 1). ASK: one shrine for both chapters or one each."
 
 [[asset]]
 id = "lamp-memory"
@@ -428,9 +435,11 @@ id = "roots-below-cards"
 class = "backdrop"
 purpose = "Ceiling, far, distant, mid and near cards; ground strips; ledges, walls, ceilings, slopes"
 source = "Design doc, Scope and rooms table"
+recipes = ["lf-root-wall"]
+masters = ["masters/backdrop/lf-root-wall-1.png", "masters/backdrop/lf-root-wall-2.png"]
 layer = "cards"
 status = "planned"
-notes = "Place roots-below. ASK: the chapter's look."
+notes = "Place roots-below. Two root walls kept (art round 6); wall cards get ragged tops or stand under a ceiling. ASK: the chapter's look beyond the walls."
 
 [[asset]]
 id = "roots-below-rooms"
