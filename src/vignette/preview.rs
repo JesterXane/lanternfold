@@ -39,7 +39,7 @@ const SHOWN: [(Piece, Stand); 5] = [
         Stand::Air {
             x: START.0 + 330.0,
             y: FLOOR - 230.0,
-            height: 46.0,
+            height: 70.0,
             layer: HERO_LAYER + 5,
         },
     ),
