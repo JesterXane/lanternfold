@@ -1,0 +1,35 @@
+# lanternfold: build plan (Proposed, for the owner's approval)
+
+Each step ends with a commit (local only), a short note of what ran, and, where it shows something, stills and a build to play. Open design points are asked when their step is reached, not guessed. Steps are built through without stopping between them once the plan is approved, asking only at open design points.
+
+## What the engine already has, and what this shows off
+
+- **Rendering:** layer groups with depth, parallax, fog and blur; HDR, lights (point lights, fire lights from particles), bloom; particles, simulated in world space; bone rigs with slots, IK and secondary motion (the cloak); the paper-cut and fold-up look from the bar test.
+- **Physics (`engine-physics`):** solids and actors, sweeps and casts, hurtboxes, projectiles.
+- **Behaviour (`engine-behavior`):** behaviour trees, steering, senses, paths.
+- **Audio:** the mixer, the score's director (sections that follow danger), spatial sound.
+- **UI and saves (`engine-ui`, the host's saves).**
+- **The agent pipeline (M15):** recipes, contact sheets, provenance, the part cutter and its feather, critics.
+
+Where the game needs something a second game could use unchanged (a page-turn transition, perhaps a room-graph checker), that is engine work: I stop and ask before it is built.
+
+## Steps
+
+1. **The repo and the first room.** Cargo project with the engine as a path dependency (pinned as harvest-1621 pins it), a window, and the bar test's forest brought over as the first room: its art copied with its provenance into `art/`, its scene code adapted. Plays as the bar test does.
+2. **Rooms and the map as data.** Each room a data file: its solids, its scenery cards, its doors, the moves its obstacles need. Chapters of rooms joined edge to edge under a continuous camera. **The teaching check:** a test walks the map in the order the player can and fails if any obstacle needs a move not yet taught.
+3. **Movement on the engine's actors.** Run, jump, coyote time and buffered jumps moved onto `engine-physics`, then each move as it is earned: double jump (paper wings), wall jump (cling and leap), dash, glide (the cloak spread). Each with its pose on the wanderer's rig and its tuning in data.
+4. **The lantern.** The flare (light burst, stun, knock-back, a cooldown shown on the lantern). The paper power: folded paper that pops up into platforms and bridges where the lantern's light reaches, and light-sealed doors.
+5. **Creatures.** The thorn-beetle on a behaviour tree; two or three new creatures made through the pipeline (Open: which), each answering the flare differently.
+6. **Chapter 1, the Dusk Wood.** Its rooms built, art made through the pipeline, abilities placed and taught.
+7. **The page turn and chapter 2, the Roots Below.** The turn between chapters (asked first: engine or game code), and the second chapter's rooms and art.
+8. **The save point, the HUD, the pause screen and the map.** (Open: their form.)
+9. **The boss.** A great paper moth drawn to the lantern (Proposed), fought with flare timing and the moves.
+10. **The finale.** The forest giant carries the wanderer out.
+11. **Sound and music** for both chapters, the boss and the finale, through the score's director.
+12. **The measure and the show.** Frame times and memory against the bar test's budgets, a demo document with real stills, a playable build, an independent review against the owner's reference frames.
+
+## Proposed now (asked before step 2)
+
+- The area's shape: two chapters, about 14 rooms (`SPEC.md`, "Proposed").
+- The order abilities come in: the flare, the paper power, double jump, wall jump, dash, glide.
+- How each move is taught: a room where it is found and safe to try, a room that needs it, then rooms that combine it with earlier ones.
