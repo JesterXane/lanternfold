@@ -176,6 +176,11 @@ check = "owner"
 [places.dusk-forest]
 script = { status = "pending", check = "pixel" }
 
+# The Roots Below, chapter 2 (DECISIONS.md, 2026-11-17, "The art session, round 3"): the game-wide
+# palette until its first backdrop keeps are measured and a colour script is proposed.
+[places.roots-below]
+script = { status = "pending", check = "pixel" }
+
 # The bar test's sound (DECISIONS.md, 2026-11-16, "how its sound is made"): the score and the
 # forest bed from ACE-Step; pending until kept takes are measured and calibrated.
 [sound]
@@ -199,6 +204,22 @@ style = "hand_painted"
 style = "hand_painted"
 
 [classes.music]
+style = "hand_painted"
+
+# The tech demo's new kinds (DECISIONS.md, 2026-11-17, "The art session, round 3").
+[classes.creature]
+style = "hand_painted"
+
+[classes.pickup]
+style = "hand_painted"
+
+[classes.interface]
+style = "hand_painted"
+
+[classes.page]
+style = "hand_painted"
+
+[classes.sound]
 style = "hand_painted"
 
 # The reference games define a quality level only (SPEC.md): no prompt, brief or asset name may

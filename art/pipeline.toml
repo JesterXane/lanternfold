@@ -9,3 +9,10 @@ prop = 130
 # The score and the forest bed: ACE-Step turbo makes a 46 s clip in about a second; 240 made 204
 # takes on Nov 16 and their measuring outran the run; a cold model load takes most of 12.
 music = 40
+# The tech demo's new classes (DECISIONS.md, 2026-11-17, "The art session, round 3"): the
+# builder's placeholders, as above, until their first runs are timed.
+creature = 130
+pickup = 130
+interface = 130
+page = 130
+sound = 40
