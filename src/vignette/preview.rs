@@ -29,7 +29,7 @@ enum Stand {
 
 /// The previewed pictures, their opaque boxes and where each stands. Texture ids from
 /// `TEXTURES + 200`, clear of the backdrop's (`+ 20` to `+ 42`, their shadows `+ 100` more).
-const SHOWN: [(Piece, Stand); 2] = [
+const SHOWN: [(Piece, Stand); 5] = [
     (
         Piece {
             texture: TextureId(TEXTURES + 200),
@@ -55,6 +55,45 @@ const SHOWN: [(Piece, Stand); 2] = [
             x: START.0 + 140.0,
             height: 127.0,
             layer: HERO_LAYER - 5,
+        },
+    ),
+    (
+        // The save shrine, unlit, on the floor ahead of the start, about twice the wanderer's height.
+        Piece {
+            texture: TextureId(TEXTURES + 202),
+            png: art!("masters/prop/lf-shrine-1.png"),
+            bbox: (261.0, 58.0, 774.0, 919.0),
+        },
+        Stand::Floor {
+            x: START.0 + 640.0,
+            height: 230.0,
+            layer: HERO_LAYER - 10,
+        },
+    ),
+    (
+        // The Roots Below's two root walls, on the mid card among the trunks: chapter 2's art in
+        // chapter 1's room, for comparing the style only.
+        Piece {
+            texture: TextureId(TEXTURES + 203),
+            png: art!("masters/backdrop/lf-root-wall-1.png"),
+            bbox: (342.0, 63.0, 991.0, 718.0),
+        },
+        Stand::Mid {
+            x: 640.0,
+            feet: 1000.0,
+            height: 330.0,
+        },
+    ),
+    (
+        Piece {
+            texture: TextureId(TEXTURES + 204),
+            png: art!("masters/backdrop/lf-root-wall-2.png"),
+            bbox: (299.0, 78.0, 1055.0, 679.0),
+        },
+        Stand::Mid {
+            x: 1500.0,
+            feet: 1000.0,
+            height: 300.0,
         },
     ),
 ];
