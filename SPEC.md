@@ -24,10 +24,13 @@ The pop-up storybook metroidvania that shows off AgenticEngine: a tech demo, one
 
 - Its own repo, `lanternfold`, a sibling of `../AgenticEngine`, with the engine as a path dependency (as harvest-1621 has it). **Local only** until the owner says.
 
-## Proposed (each needs the owner's answer)
+## The area (Decided Nov 16)
 
 - **The area's shape:** two chapters. **Chapter 1, the Dusk Wood** (the bar test's forest: meadow, mound, the giant's glade, the canopy), then a page turn into **chapter 2, the Roots Below** (caverns of roots, glowing fungi, paper falls), ending at the boss's hollow. About 14 rooms: five abilities need about two rooms each to teach (a safe room to learn it, a room that tests it) plus rooms that combine them.
 - **The order abilities come in,** each found in its own room, then taught, then needed: the flare (from the start), the lantern's paper power, double jump, wall jump, dash, glide.
+
+## Proposed (each needs the owner's answer)
+
 - **The teaching rule, checked:** each room's data lists the moves it needs; a test walks the map in the order the player can and fails if any obstacle needs a move not yet taught.
 - **The boss:** a great paper moth drawn to the lantern, fought with flare timing and the new moves.
 - **The finale:** the roots give way as the moth falls; the forest giant reaches down and carries the wanderer up into the dawn.

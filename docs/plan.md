@@ -1,4 +1,4 @@
-# lanternfold: build plan (Proposed, for the owner's approval)
+# lanternfold: build plan (approved Nov 16)
 
 Each step ends with a commit (local only), a short note of what ran, and, where it shows something, stills and a build to play. Open design points are asked when their step is reached, not guessed. Steps are built through without stopping between them once the plan is approved, asking only at open design points.
 
@@ -28,8 +28,7 @@ Where the game needs something a second game could use unchanged (a page-turn tr
 11. **Sound and music** for both chapters, the boss and the finale, through the score's director.
 12. **The measure and the show.** Frame times and memory against the bar test's budgets, a demo document with real stills, a playable build, an independent review against the owner's reference frames.
 
-## Proposed now (asked before step 2)
+## Decided with the plan
 
-- The area's shape: two chapters, about 14 rooms (`SPEC.md`, "Proposed").
-- The order abilities come in: the flare, the paper power, double jump, wall jump, dash, glide.
-- How each move is taught: a room where it is found and safe to try, a room that needs it, then rooms that combine it with earlier ones.
+- The area: two chapters, about 14 rooms; the order abilities come in: the flare, the paper power, double jump, wall jump, dash, glide (`DECISIONS.md`, Nov 16).
+- Still Proposed: how each move is taught (a room where it is found and safe to try, a room that needs it, then rooms that combine it with earlier ones), asked at step 2.
