@@ -6,16 +6,16 @@ kind = "image"
 class = "backdrop"
 place = "roots-below"
 route = "model"
-brief = "A section of the Roots Below cave wall: tangled pale roots over dark earth, eerie, a few glowing fungi; whole, for a wall card; each take a different wall."
+brief = "A section of the Roots Below cave wall: a wide ragged slab of pale roots over dark earth with a few glowing fungi, a wall card to stand behind the playfield; each take a different wall (the art session, round 5)."
 seed = 5301
 
 [model]
 workflow = "templates/flux2-klein-base-4b-cutout.api.json"
 workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
-prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game art, a tall free-standing ragged pillar of underground cave wall made of thick tangled pale roots twisting over dark crumbling earth and stones, small clusters of faintly glowing teal fungi in the crevices, eerie and quiet, its outline irregular roots and broken earth on every side, the whole pillar in frame with clear space around it, isolated on a plain flat light grey background, no ground, no shadow"
-negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, animals, sky, trees, grass, multiple walls, paper border, torn paper edge, white border, card, rectangle, vignette"
-width = 768
-height = 1024
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game art, a wide slab of underground cave wall seen straight on, thick tangled pale roots twisting across dark crumbling earth and stones, small clusters of faintly glowing teal fungi in the crevices, eerie and quiet, wider than it is tall, its outline irregular roots and broken earth on every side, the whole slab in frame with clear space around it, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, animals, sky, trees, grass, multiple walls, pillar, column, tower, paper border, torn paper edge, white border, card, rectangle, vignette"
+width = 1344
+height = 768
 
 [model.slots]
 prompt = { node = "74", input = "text" }
