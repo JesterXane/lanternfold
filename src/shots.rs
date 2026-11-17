@@ -22,7 +22,6 @@ fn main() -> std::process::ExitCode {
 
 #[cfg(not(target_arch = "wasm32"))]
 mod native {
-    use lanternfold::wanderer::{self, IDLE, JUMP, LAND, WALK};
     use engine_core::animation::ClipId;
     use engine_render::color::Color;
     use engine_render::gpu::{Gpu, Target, read_rgba};
@@ -32,6 +31,7 @@ mod native {
     use engine_render::scene::{Pass, Scene, View};
     use engine_render::transform::Transform;
     use engine_render::wgpu;
+    use lanternfold::wanderer::{self, IDLE, JUMP, LAND, WALK};
     use std::future::Future;
 
     /// A tile's pose: the rest pose, or a clip at a time.
@@ -77,6 +77,23 @@ mod native {
     }
 
     pub fn run() -> Result<(), String> {
+        // `map` prints the map's walk and its teaching check, drawing nothing.
+        if std::env::args().nth(1).as_deref() == Some("map") {
+            let map = lanternfold::map::map();
+            for line in map.report() {
+                println!("{line}");
+            }
+            let problems = map.check();
+            for problem in &problems {
+                println!("PROBLEM: {problem}");
+            }
+            println!("the teaching check: {} problem(s)", problems.len());
+            return if problems.is_empty() {
+                Ok(())
+            } else {
+                Err("the map breaks the teaching rule".into())
+            };
+        }
         let folder = std::env::args()
             .nth(1)
             .unwrap_or_else(|| "target/lanternfold-shots".into());
@@ -345,8 +362,8 @@ mod native {
     }
 
     fn play(gpu: &Gpu, folder: &str, lose: bool, listen: bool) -> Result<(), String> {
-        use lanternfold::vignette::{self, Action, VIEW, Vignette};
         use engine_platform::input::{ActionMap, InputEvent, Key};
+        use lanternfold::vignette::{self, Action, VIEW, Vignette};
         // HDR, as the window draws it: the lantern's light and the bloom need it.
         let mut renderer = Renderer::with_samples(gpu, 4)?;
         renderer.set_hdr(gpu, true)?;
@@ -435,8 +452,8 @@ mod native {
     /// vignette's). Steps 120, 600 and 880's frames are saved as
     /// `target/lanternfold-shots/time-<step>.png`, to see what was timed.
     fn time(gpu: &Gpu) -> Result<(), String> {
-        use lanternfold::vignette::{self, Action, END, HERO_SIZE, VIEW, Vignette};
         use engine_platform::input::{ActionMap, InputEvent, Key};
+        use lanternfold::vignette::{self, Action, END, HERO_SIZE, VIEW, Vignette};
         use std::time::Instant;
         let arg = |n: usize| std::env::args().nth(n);
         let samples: u32 = arg(3).and_then(|a| a.parse().ok()).unwrap_or(4);
@@ -574,8 +591,8 @@ mod native {
             map: &mut engine_platform::input::ActionMap<lanternfold::vignette::Action>,
             step: u32,
         ) {
-            use lanternfold::vignette::{END, HERO_SIZE};
             use engine_platform::input::{InputEvent, Key};
+            use lanternfold::vignette::{END, HERO_SIZE};
             let hero = &game.hero;
             let blocked = self.holding && hero.on_ground && hero.vel.0.abs() < 1.0 && step > 40;
             let beetle_ahead = {
@@ -618,8 +635,8 @@ mod native {
     /// `<folder>/still-<step>.png`: the opening, the climb to the mound, the jump over the beetle,
     /// the giant waking, the giant following the wanderer, and the bow.
     fn stills(gpu: &Gpu, folder: &str) -> Result<(), String> {
-        use lanternfold::vignette::{self, Action, VIEW, Vignette};
         use engine_platform::input::ActionMap;
+        use lanternfold::vignette::{self, Action, VIEW, Vignette};
         const AT: [u32; 9] = [120, 330, 385, 420, 820, 900, 990, 1100, 1240];
         let mut renderer = Renderer::with_samples(gpu, 1)?;
         renderer.set_hdr(gpu, true)?;
@@ -662,9 +679,9 @@ mod native {
     /// double-buffered swapchain) against its 350 MB share. GI is out of the vignette, so no GI
     /// reserve is added.
     fn measure(gpu: &Gpu) -> Result<(), String> {
-        use lanternfold::vignette::{self, Action, VIEW, Vignette};
         use engine_platform::input::ActionMap;
         use engine_render::coverage::CoverageSettings;
+        use lanternfold::vignette::{self, Action, VIEW, Vignette};
         use std::time::Instant;
         const MIB: f64 = 1024.0 * 1024.0;
         let stats = |mut v: Vec<f64>| {

@@ -1,0 +1,206 @@
+# lanternfold's area as a map (SPEC.md; DECISIONS.md, Nov 16, "The rooms, teaching, secrets and
+# platforms" and "The lost pages"): the moves in the order they are taught, the rooms, the ways
+# between them and what each way needs, and the lost pages. `src/map.rs` reads it, and its check
+# walks the map as a player can: no way may need a move not yet taught.
+#
+# A way joins two rooms both ways unless it is `one_way` (a fall); its `needs` are the moves its
+# obstacles take, in either direction. Ids are the rooms' names, lower case and hyphenated.
+
+# The flare is the wanderer's from the start; it is taught (its pictured page) in the Beetle Mound.
+moves = ["flare", "paper", "double-jump", "wall-jump", "dash", "glide"]
+start = "meadow-gate"
+
+# ---- Chapter 1, the Dusk Wood (a continuous camera) ----
+
+[[room]]
+id = "meadow-gate"
+number = 1
+name = "Meadow Gate"
+chapter = "dusk-wood"
+
+[[room]]
+id = "beetle-mound"
+number = 2
+name = "Beetle Mound"
+chapter = "dusk-wood"
+teaches = "flare"
+
+[[room]]
+id = "mushroom-hollow"
+number = 3
+name = "Mushroom Hollow"
+chapter = "dusk-wood"
+teaches = "paper"
+
+[[room]]
+id = "paper-bridge"
+number = 4
+name = "Paper Bridge"
+chapter = "dusk-wood"
+
+[[room]]
+id = "giants-glade"
+number = 5
+name = "Giant's Glade"
+chapter = "dusk-wood"
+teaches = "double-jump"
+
+[[room]]
+id = "canopy-climb"
+number = 6
+name = "Canopy Climb"
+chapter = "dusk-wood"
+
+[[room]]
+id = "hollow-trunk"
+number = 7
+name = "Hollow Trunk"
+chapter = "dusk-wood"
+teaches = "wall-jump"
+
+[[room]]
+id = "crown-and-shrine"
+number = 8
+name = "Crown and Shrine"
+chapter = "dusk-wood"
+shrine = true
+
+# ---- Chapter 2, the Roots Below (a page turn as the wanderer falls in) ----
+
+[[room]]
+id = "root-cavern"
+number = 9
+name = "Root Cavern"
+chapter = "roots-below"
+teaches = "dash"
+
+[[room]]
+id = "fungus-gallery"
+number = 10
+name = "Fungus Gallery"
+chapter = "roots-below"
+
+[[room]]
+id = "updraft-well"
+number = 11
+name = "Updraft Well"
+chapter = "roots-below"
+teaches = "glide"
+
+[[room]]
+id = "paper-falls"
+number = 12
+name = "Paper Falls"
+chapter = "roots-below"
+shrine = true
+
+[[room]]
+id = "moths-hollow"
+number = 13
+name = "Moth's Hollow"
+chapter = "roots-below"
+boss = true
+
+[[room]]
+id = "giants-reach"
+number = 14
+name = "Giant's Reach"
+chapter = "roots-below"
+finale = true
+
+# ---- The ways ----
+
+[[way]]
+between = ["meadow-gate", "beetle-mound"]
+needs = []
+
+# The thorn-beetles hold the way on; the flare stuns them.
+[[way]]
+between = ["beetle-mound", "mushroom-hollow"]
+needs = ["flare"]
+
+[[way]]
+between = ["mushroom-hollow", "paper-bridge"]
+needs = []
+
+# The bridge pops up in the lantern's light; a light-sealed door; beetles on the span.
+[[way]]
+between = ["paper-bridge", "giants-glade"]
+needs = ["paper", "flare"]
+
+[[way]]
+between = ["giants-glade", "canopy-climb"]
+needs = []
+
+[[way]]
+between = ["canopy-climb", "hollow-trunk"]
+needs = ["double-jump", "paper"]
+
+[[way]]
+between = ["hollow-trunk", "crown-and-shrine"]
+needs = ["wall-jump"]
+
+# The hole in the crown: the wanderer falls, and the page turns.
+[[way]]
+between = ["crown-and-shrine", "root-cavern"]
+needs = []
+one_way = true
+
+# The shortcut back up to the shrine, through a paper wall.
+[[way]]
+between = ["root-cavern", "crown-and-shrine"]
+needs = ["dash"]
+
+[[way]]
+between = ["root-cavern", "fungus-gallery"]
+needs = []
+
+[[way]]
+between = ["fungus-gallery", "updraft-well"]
+needs = ["dash", "wall-jump", "paper"]
+
+[[way]]
+between = ["updraft-well", "paper-falls"]
+needs = ["glide"]
+
+[[way]]
+between = ["paper-falls", "moths-hollow"]
+needs = ["glide", "dash"]
+
+# Out of the hollow once the moth falls; the roots give way behind.
+[[way]]
+between = ["moths-hollow", "giants-reach"]
+needs = []
+one_way = true
+
+# ---- The lost pages: each behind a move found later than the wanderer first comes to its room ----
+
+[[page]]
+room = "beetle-mound"
+place = "a high ledge"
+needs = ["double-jump"]
+
+[[page]]
+room = "paper-bridge"
+place = "a sealed alcove"
+needs = ["paper", "wall-jump"]
+
+[[page]]
+room = "meadow-gate"
+place = "under the floor, behind a paper wall"
+needs = ["dash"]
+
+[[page]]
+room = "canopy-climb"
+place = "a far branch"
+needs = ["glide"]
+
+[[page]]
+room = "root-cavern"
+place = "a nook in the ceiling"
+needs = ["wall-jump", "dash"]
+
+[[page]]
+room = "fungus-gallery"
+place = "across the dark"
+needs = ["glide", "dash"]

@@ -33,7 +33,7 @@ The pop-up storybook metroidvania that shows off AgenticEngine: a tech demo, one
 
 - **The rooms**, in order: (1) Meadow Gate, (2) Beetle Mound, (3) Mushroom Hollow, (4) Paper Bridge, (5) Giant's Glade, (6) Canopy Climb, (7) Hollow Trunk, (8) Crown and Shrine; a page turn; (9) Root Cavern, (10) Fungus Gallery, (11) Updraft Well, (12) Paper Falls, (13) Moth's Hollow, (14) Giant's Reach. What each holds: `DECISIONS.md`, Nov 16, "The rooms, teaching, secrets and platforms".
 - **Teaching:** pictured pages: a small pop-up illustration unfolds when a power is found, showing the move and its button, with no words; the room then teaches by its shape.
-- **Secrets:** lost pages behind later abilities; all of them unfold a final illustration at the end.
+- **Secrets:** six lost pages, each behind a power found later (where: `data/map.toml`); all six unfold a final illustration at the end.
 - **Platforms:** native Windows first, keyboard and gamepad; the web later.
 
 ## Proposed (each needs the owner's answer)
@@ -45,7 +45,6 @@ The pop-up storybook metroidvania that shows off AgenticEngine: a tech demo, one
 ## Open
 
 - The save shrine's form and what it saves; a map screen.
-- How many lost pages, and where.
 - New creatures beyond the thorn-beetle; the boss's design.
 - Story beats and any words on screen.
 - Music and sound per chapter.
