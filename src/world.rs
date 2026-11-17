@@ -8,8 +8,9 @@
 //!
 //! A step runs, in order: `begin` (the clocks and the restart), `pieces_to_solids` (each piece's
 //! solid box on while it blocks) and `sync_solids`, `move_wanderer`, `finish_before_beetle` (the
-//! wanderer's sounds and bursts, the lantern), `step_beetle`, and `finish_after_beetle` (a touch
-//! of the beetle, the ending, the clips, the camera, the scene). The systems that need the
+//! wanderer's sounds and bursts, the lantern), `step_beetle`, `finish_after_beetle` (a touch of
+//! the beetle, the ending, the clips), then P6's render sync: `follow_camera` (the camera and the
+//! scene's step, time and view) and `place_scene` (every node placed). The systems that need the
 //! lantern and the pieces take them from their entities as [`Pieces`] and give them back.
 
 use engine_ecs::component::Component;
@@ -194,26 +195,53 @@ fn step_beetle(
     }
 }
 
-#[allow(clippy::too_many_arguments)]
 fn finish_after_beetle(
     begun: Res<Begun>,
     mut midway: ResMut<Midway>,
     mut vignette: ResMut<Vignette>,
     mut wanderers: Query<&mut Wanderer>,
     mut beetles: Query<&mut ThornBeetle>,
-    mut parts: PartsQuery,
 ) {
     let (Some((dt, playing)), Some(halfway)) = (begun.0, midway.0.take()) else {
         return;
     };
-    let mut pieces = gather(&mut parts);
     let mut halfway = Some(halfway);
     wanderers.for_each(|w| {
         beetles.for_each(|tb| {
             if let Some(halfway) = halfway.take() {
-                vignette.finish_after_beetle(w, tb, &mut pieces, dt, playing, halfway);
+                vignette.finish_after_beetle(w, tb, dt, playing, halfway);
             }
         })
+    });
+}
+
+/// Render sync (port step P6): the camera follows the wanderer and the scene takes its step,
+/// time and view; on a step that didn't restart (a restart places everything itself).
+fn follow_camera(
+    begun: Res<Begun>,
+    mut vignette: ResMut<Vignette>,
+    mut wanderers: Query<&Wanderer>,
+) {
+    if let Some((dt, _)) = begun.0 {
+        wanderers.for_each(|w| vignette.follow_camera(w, dt));
+    }
+}
+
+/// Render sync (port step P6): every node placed for this step, after the camera; on a step
+/// that didn't restart.
+fn place_scene(
+    begun: Res<Begun>,
+    mut vignette: ResMut<Vignette>,
+    mut wanderers: Query<&mut Wanderer>,
+    mut beetles: Query<&mut ThornBeetle>,
+    mut parts: PartsQuery,
+) {
+    if begun.0.is_none() {
+        return;
+    }
+    let mut pieces = gather(&mut parts);
+    wanderers.for_each(|w| {
+        beetles.for_each(|tb| vignette.place_scene(w, tb, &mut pieces));
     });
     scatter(pieces, &mut parts);
 }
@@ -272,6 +300,8 @@ impl Play {
         phases.add(Phase::Physics, finish_before_beetle.after("move_wanderer"));
         phases.add(Phase::Physics, step_beetle.after("finish_before_beetle"));
         phases.add(Phase::Physics, finish_after_beetle.after("step_beetle"));
+        phases.add(Phase::Physics, follow_camera.after("finish_after_beetle"));
+        phases.add(Phase::Physics, place_scene.after("follow_camera"));
         phases
             .build(&mut world)
             .unwrap_or_else(|errors| panic!("the game's systems: {errors:?}"));

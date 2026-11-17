@@ -1182,12 +1182,11 @@ impl Vignette {
     }
 
     /// The rest of a fixed step after the beetle's (port step P3, the `finish_after_beetle`
-    /// system): a touch of it, the ending, the clips, the camera, the scene.
+    /// system): a touch of it, the ending, the clips (the camera and the scene follow in P6's render systems).
     pub fn finish_after_beetle(
         &mut self,
         w: &mut Wanderer,
         tb: &mut ThornBeetle,
-        pc: &mut Pieces,
         dt: f64,
         playing: bool,
         halfway: Halfway,
@@ -1347,7 +1346,11 @@ impl Vignette {
             pose.local[figure::RIG.index("lantern")].scale = (LANTERN_SIZE, LANTERN_SIZE);
             hero.pose = pose;
         }
+    }
 
+    /// The camera following the wanderer, and the scene's step, time and view (port step P6,
+    /// the `follow_camera` system).
+    pub fn follow_camera(&mut self, w: &Wanderer, dt: f64) {
         self.camera.update(
             dt,
             &[Target {
@@ -1362,6 +1365,11 @@ impl Vignette {
         self.scene.begin_step();
         self.scene.set_time(self.time);
         self.scene.set_view(View::from_camera(&self.camera));
+    }
+
+    /// The scene placed for this step (port step P6, the `place_scene` system): spent sparks
+    /// gone, the lantern's light as its charge and flare make it, and every node placed.
+    pub fn place_scene(&mut self, w: &mut Wanderer, tb: &mut ThornBeetle, pc: &mut Pieces) {
         let now = self.time;
         let scene = &mut self.scene;
         self.sparks.retain(|&(node, ends)| {
