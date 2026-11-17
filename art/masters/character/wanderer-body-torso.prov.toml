@@ -1,0 +1,41 @@
+format = 1
+asset = "wanderer-body-torso"
+recipe_hash = "9722e4d79732569b"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "6b00ff1dae543cc1"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-15"
+master = "wanderer-body-torso-1.png"
+sha256 = "b8a17f1f669086dfe85eecd500bc8d342129d02ee8336269228dde9c6ac2883c"
+from = "masters/character/bt-wanderer-base-1.png"
+from_sha256 = "50af442075f2c9a4ef40f6c670a98686bd3cfeec7534fa075985c480ef16fbda"
+rig = "wanderer-body"
+part = "torso"
+crop = [294, 228, 172, 350]
+scale = 2
+outline = [[298, 244], [444, 244], [450, 562], [306, 562]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-16"
+master = "wanderer-body-torso-2.png"
+sha256 = "378f94043b836415b008d87ecb2447bcabc07eca69ac5d17f0c41f917d411d86"
+from = "masters/character/bt-wanderer-base-ink-1.png"
+from_sha256 = "2b93d86665b6aa2c37bbf26a3a8df1e62c4a9d27de22e591b69c36032d0101d6"
+rig = "wanderer-body"
+part = "torso"
+crop = [293, 228, 173, 350]
+scale = 2
+outline = [[298, 244], [444, 244], [450, 562], [306, 562]]
+extend = []

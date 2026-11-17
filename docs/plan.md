@@ -32,3 +32,7 @@ Where the game needs something a second game could use unchanged (a page-turn tr
 
 - The area: two chapters, about 14 rooms; the order abilities come in: the flare, the paper power, double jump, wall jump, dash, glide (`DECISIONS.md`, Nov 16).
 - Still Proposed: how each move is taught (a room where it is found and safe to try, a room that needs it, then rooms that combine it with earlier ones), asked at step 2.
+
+## Progress
+
+- **Step 1, done (Nov 16):** the bar test's code, art (masters, rigs, recipes, templates, the bible; not its generated takes) and rig tests copied in and renamed; the engine as path dependencies, the engine's `Cargo.lock` as the seed, its toolchain and clippy settings; masters in Git LFS as harvest-1621 keeps them. `lanternfold-shots stills` matches the bar test's stills exactly (mean difference 0 at steps 120, 385, 900 and 1240); `asset-check art` finds no problems.

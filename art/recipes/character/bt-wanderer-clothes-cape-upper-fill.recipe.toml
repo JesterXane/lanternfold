@@ -1,0 +1,29 @@
+# Paints the hidden region of the rebuilt wanderer's cape-upper, the area another garment covers in the
+# picked dressed picture (docs/design/bar-test.md, "The part cutter"; DECISIONS.md, 2026-11-15,
+# "the wanderer rebuilt as a rigged body with simulated clothing"). The reference is the cut part;
+# the template keeps its own pixels exactly and repaints its seeded hidden area from step 8 of 20.
+format = 1
+id = "bt-wanderer-clothes-cape-upper-fill"
+kind = "image"
+class = "character"
+place = "dusk-forest"
+route = "model"
+brief = "The cape's shoulders, where the hood covers it filled as the cape."
+seed = 3952
+
+[model]
+workflow = "templates/flux2-klein-base-4b-inpaint.api.json"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+reference = "410d2aa1fefde48c9353f0975e7858fd2051eb0a45fb3a60e5c24d1fbc48afa1"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a short moss green wool cape over the shoulders, its folds continuing smoothly"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hood, face, hand"
+width = 688
+height = 800
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }
+reference = { node = "90", input = "image" }

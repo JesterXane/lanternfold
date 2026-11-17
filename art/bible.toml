@@ -1,0 +1,216 @@
+# The bar test's style bible (DECISIONS.md, 2026-11-13, "The bar test's world, characters,
+# animation and model"; docs/design/bar-test.md): a luminous hand-painted forest at dusk, side-on.
+# Agents write rules only as proposed or pending; the owner approves them. The palette is left
+# pending until it is calibrated from the art the owner keeps (`cargo xtask asset-calibrate`).
+format = 1
+name = "bar-test"
+styles = ["hand_painted"]
+
+[palette]
+near = { value = 0.06, status = "approved", check = "pixel", decided = "2026-11-16", decision = "The bar test's palette recalibrated for ink and watercolour", rationale = "In delta E OK, unchanged; with it every one of the 27 ink-and-watercolour picks has 0.78 to 0.99 of its pixels near the palette." }
+share_within = { value = 0.70, status = "approved", check = "pixel", decided = "2026-11-16", decision = "The bar test's palette recalibrated for ink and watercolour", rationale = "Unchanged: the least share of a picture within palette.near of the palette; the ink picks score 0.78 and up." }
+lightness_range = { value = [0.0, 0.984], status = "approved", check = "pixel", decided = "2026-11-16", decision = "The bar test's palette recalibrated for ink and watercolour", rationale = "From asset-calibrate over the 27 ink-and-watercolour picks: ink lines reach black, the paper whites come near 1." }
+max_chroma = { value = 0.161, status = "approved", check = "pixel", decided = "2026-11-16", decision = "The bar test's palette recalibrated for ink and watercolour", rationale = "From asset-calibrate over the 27 ink-and-watercolour picks." }
+no_pure_black = { value = true, tolerance = 0.0102, status = "approved", check = "pixel", decided = "2026-11-16", decision = "The bar test's palette recalibrated for ink and watercolour", rationale = "Ink linework touches pure black: up to 1.02% of a picture in the 27 picks." }
+no_pure_white = { value = true, tolerance = 0.0003, status = "approved", check = "pixel", decided = "2026-11-16", decision = "The bar test's palette recalibrated for ink and watercolour", rationale = "Up to 0.03% of a picture in the 27 picks." }
+
+
+# The palette (DECISIONS.md, 2026-11-16, "The bar test's palette recalibrated for ink and
+# watercolour"): 16 colours measured from the builder's 27 ink-and-watercolour picks (opaque
+# pixels, k-means in OKLab), dark to light, approved by the owner. Names are the builder's.
+
+[[palette.color]]
+id = "ink-black"
+value = "#04070e"
+status = "approved"
+check = "exact"
+decided = "2026-11-16"
+decision = "The bar test's palette recalibrated for ink and watercolour"
+rationale = "Measured from the ink picks: 2.9% of their pixels."
+
+[[palette.color]]
+id = "night-ink"
+value = "#111c27"
+status = "approved"
+check = "exact"
+decided = "2026-11-16"
+decision = "The bar test's palette recalibrated for ink and watercolour"
+rationale = "Measured from the ink picks: 5.6% of their pixels."
+
+[[palette.color]]
+id = "deep-teal-shadow"
+value = "#1e323d"
+status = "approved"
+check = "exact"
+decided = "2026-11-16"
+decision = "The bar test's palette recalibrated for ink and watercolour"
+rationale = "Measured from the ink picks: 6.8% of their pixels."
+
+[[palette.color]]
+id = "indigo-teal"
+value = "#274857"
+status = "approved"
+check = "exact"
+decided = "2026-11-16"
+decision = "The bar test's palette recalibrated for ink and watercolour"
+rationale = "Measured from the ink picks: 7.1% of their pixels."
+
+[[palette.color]]
+id = "umber-shadow"
+value = "#4c4633"
+status = "approved"
+check = "exact"
+decided = "2026-11-16"
+decision = "The bar test's palette recalibrated for ink and watercolour"
+rationale = "Measured from the ink picks: 3.0% of their pixels."
+
+[[palette.color]]
+id = "slate-teal"
+value = "#3b5e65"
+status = "approved"
+check = "exact"
+decided = "2026-11-16"
+decision = "The bar test's palette recalibrated for ink and watercolour"
+rationale = "Measured from the ink picks: 8.9% of their pixels."
+
+[[palette.color]]
+id = "olive-shadow"
+value = "#6e6746"
+status = "approved"
+check = "exact"
+decided = "2026-11-16"
+decision = "The bar test's palette recalibrated for ink and watercolour"
+rationale = "Measured from the ink picks: 4.0% of their pixels."
+
+[[palette.color]]
+id = "sea-teal"
+value = "#4c7479"
+status = "approved"
+check = "exact"
+decided = "2026-11-16"
+decision = "The bar test's palette recalibrated for ink and watercolour"
+rationale = "Measured from the ink picks: 9.3% of their pixels."
+
+[[palette.color]]
+id = "dusk-teal"
+value = "#628888"
+status = "approved"
+check = "exact"
+decided = "2026-11-16"
+decision = "The bar test's palette recalibrated for ink and watercolour"
+rationale = "Measured from the ink picks: 9.9% of their pixels."
+
+[[palette.color]]
+id = "moss-ochre"
+value = "#8c8554"
+status = "approved"
+check = "exact"
+decided = "2026-11-16"
+decision = "The bar test's palette recalibrated for ink and watercolour"
+rationale = "Measured from the ink picks: 4.5% of their pixels."
+
+[[palette.color]]
+id = "sage-teal"
+value = "#7b9d98"
+status = "approved"
+check = "exact"
+decided = "2026-11-16"
+decision = "The bar test's palette recalibrated for ink and watercolour"
+rationale = "Measured from the ink picks: 9.9% of their pixels."
+
+[[palette.color]]
+id = "ochre"
+value = "#b79f5f"
+status = "approved"
+check = "exact"
+decided = "2026-11-16"
+decision = "The bar test's palette recalibrated for ink and watercolour"
+rationale = "Measured from the ink picks: 3.9% of their pixels."
+
+[[palette.color]]
+id = "pale-sage"
+value = "#98b4a9"
+status = "approved"
+check = "exact"
+decided = "2026-11-16"
+decision = "The bar test's palette recalibrated for ink and watercolour"
+rationale = "Measured from the ink picks: 8.6% of their pixels."
+
+[[palette.color]]
+id = "mist-green"
+value = "#b6cdc2"
+status = "approved"
+check = "exact"
+decided = "2026-11-16"
+decision = "The bar test's palette recalibrated for ink and watercolour"
+rationale = "Measured from the ink picks: 6.5% of their pixels."
+
+[[palette.color]]
+id = "amber-glow"
+value = "#e4c587"
+status = "approved"
+check = "exact"
+decided = "2026-11-16"
+decision = "The bar test's palette recalibrated for ink and watercolour"
+rationale = "Measured from the ink picks: 3.2% of their pixels."
+
+[[palette.color]]
+id = "paper-cream"
+value = "#e0eddc"
+status = "approved"
+check = "exact"
+decided = "2026-11-16"
+decision = "The bar test's palette recalibrated for ink and watercolour"
+rationale = "Measured from the ink picks: 5.7% of their pixels."
+
+[characters]
+canvas = { status = "pending", check = "exact" }
+thumbnail_height = { status = "pending", check = "geometry" }
+
+[[motion.note]]
+id = "dusk-calm"
+text = "The forest breathes slowly: leaves sway, motes drift; only the beetle moves quickly."
+status = "proposed"
+check = "owner"
+
+[places.dusk-forest]
+script = { status = "pending", check = "pixel" }
+
+# The bar test's sound (DECISIONS.md, 2026-11-16, "how its sound is made"): the score and the
+# forest bed from ACE-Step; pending until kept takes are measured and calibrated.
+[sound]
+loudness = { status = "pending", check = "sound" }
+max_true_peak = { status = "pending", check = "sound" }
+
+[[sound.note]]
+id = "dusk-score"
+text = "The score is slow and hushed, instruments few and close (harp, soft strings, a wooden flute), in D minor at 84 beats a minute; the forest bed under it has no tune."
+status = "proposed"
+check = "owner"
+
+# The bar test's asset classes.
+[classes.backdrop]
+style = "hand_painted"
+
+[classes.character]
+style = "hand_painted"
+
+[classes.prop]
+style = "hand_painted"
+
+[classes.music]
+style = "hand_painted"
+
+# The reference games define a quality level only (SPEC.md): no prompt, brief or asset name may
+# lean on them, their characters or their places.
+[[forbidden_work]]
+id = "ori"
+names = ["Ori and the Blind Forest", "Ori and the Will of the Wisps", "Ori", "Sein", "Kuro", "Nibel", "Niwen"]
+source = "SPEC.md: reference games define a quality level only; the bar test is an original scene"
+status = "proposed"
+
+[[forbidden_work]]
+id = "hollow-knight"
+names = ["Hollow Knight", "Hallownest", "Hornet", "Silksong"]
+source = "SPEC.md: reference games define a quality level only; the bar test is an original scene"
+status = "proposed"

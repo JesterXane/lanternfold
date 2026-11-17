@@ -1,0 +1,21 @@
+# A recipe names its workflow template by SHA-256, so templates keep LF line endings on every
+# checkout.
+art/templates/*.json text eol=lf
+# A provenance log only grows, and tools compare a master's copy with the working one, so logs
+# keep LF line endings on every checkout.
+art/**/*.prov.toml text eol=lf
+# Masters are kept in Git LFS (DECISIONS.md, 2026-11-10, "Art folder paths and the model machine").
+art/masters/**/*.png filter=lfs diff=lfs merge=lfs -text
+# The list of rejected variants is added to a line at a time by the sheet server.
+art/rejects.manifest text eol=lf
+# Exemplars, the owner's approved reference images, are kept in Git LFS too (DECISIONS.md,
+# 2026-11-11, "Exemplars").
+art/exemplars/**/*.png filter=lfs diff=lfs merge=lfs -text
+# Sound masters arrive as FLAC, or WAV, and are masters like any other.
+art/masters/**/*.flac filter=lfs diff=lfs merge=lfs -text
+art/masters/**/*.wav filter=lfs diff=lfs merge=lfs -text
+# Baked fonts stay byte-identical to a fresh `cargo xtask bake-font`, as in AgenticEngine; the
+# font binaries are binary.
+assets/fonts/*.msdf.txt text eol=lf
+assets/fonts/*.png binary
+assets/fonts/*.ttf binary

@@ -1,0 +1,41 @@
+format = 1
+asset = "thorn-beetle-near-rear-lower"
+recipe_hash = "575273ccfb16d86e"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "6b00ff1dae543cc1"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-15"
+master = "thorn-beetle-near-rear-lower-1.png"
+sha256 = "8e775d715a2484b573c8b048ab8af62949bb740415134015fcfb51f858154425"
+from = "masters/character/bt-thorn-beetle-1.png"
+from_sha256 = "39d8cd8933df2c813c2d224e59ec7f8bedafdc8384fe59f4fadfcd1adc9253a9"
+rig = "thorn-beetle"
+part = "near-rear-lower"
+crop = [85, 673, 165, 138]
+scale = 6
+outline = [[187, 676], [247, 721], [235, 745], [200, 762], [170, 770], [150, 800], [130, 812], [95, 808], [88, 780], [110, 760], [140, 745], [150, 720], [135, 705], [150, 690]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-16"
+master = "thorn-beetle-near-rear-lower-2.png"
+sha256 = "ba81447c9f3146188861bad17758a1d033715e41107c5ecc16e9b3dc2e3687ce"
+from = "masters/character/bt-thorn-beetle-ink-1.png"
+from_sha256 = "8cf7a02ba2392193f256ca6b11ea83af76d16a3c2edb26233b79c035b89a2d3e"
+rig = "thorn-beetle"
+part = "near-rear-lower"
+crop = [85, 673, 163, 138]
+scale = 6
+outline = [[187, 676], [247, 721], [235, 745], [200, 762], [170, 770], [150, 800], [130, 812], [95, 808], [88, 780], [110, 760], [140, 745], [150, 720], [135, 705], [150, 690]]
+extend = []

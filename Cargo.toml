@@ -1,0 +1,29 @@
+[package]
+name = "lanternfold"
+version = "0.1.0"
+description = "lanternfold, a pop-up storybook metroidvania: AgenticEngine's tech demo"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+# Named apart from the library: on Windows both would otherwise write lanternfold.pdb.
+[[bin]]
+name = "lanternfold-window"
+path = "src/main.rs"
+
+# Stills, timing and the measure, as the bar test's shots tool has them.
+[[bin]]
+name = "lanternfold-shots"
+path = "src/shots.rs"
+
+# The engine is a path dependency on the sibling folder (DECISIONS.md, 2026-11-16, "The repo").
+# These are the bar test's, whose forest is the first room (docs/plan.md, step 1).
+[dependencies]
+engine-core = { path = "../AgenticEngine/engine/core" }
+engine-audio = { path = "../AgenticEngine/engine/audio" }
+engine-audio-decode = { path = "../AgenticEngine/engine/audio-decode" }
+engine-host = { path = "../AgenticEngine/engine/host" }
+engine-platform = { path = "../AgenticEngine/engine/platform" }
+engine-render = { path = "../AgenticEngine/engine/render", default-features = false }
+engine-cutout = { path = "../AgenticEngine/engine/cutout" }
+
