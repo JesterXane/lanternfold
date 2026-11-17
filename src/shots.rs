@@ -757,7 +757,7 @@ mod native {
     fn lantern_run(gpu: &Gpu, folder: &str) -> Result<(), String> {
         use engine_platform::input::{ActionMap, InputEvent, Key};
         use lanternfold::vignette::{self, Action, HERO_SIZE, VIEW, Vignette};
-        const EVERY: u32 = 6;
+        const EVERY: u32 = 2;
         const STEPS: u32 = 820;
         let mut renderer = Renderer::with_samples(gpu, 1)?;
         renderer.set_hdr(gpu, true)?;

@@ -1097,9 +1097,12 @@ impl Vignette {
             // Settled onto the ground under its middle while on a slope; eased, so a step
             // onto the slope doesn't jump.
             let hero = &mut self.hero;
+            // Only on the floor and the mound: standing higher (on paper), the ground under its
+            // middle is far below and it isn't settled.
             let (x, y) = hero.feet();
-            let want = if hero.on_ground {
-                (self.ground.at(x) - y).clamp(0.0, SETTLE_MOST)
+            let below = self.ground.at(x) - y;
+            let want = if hero.on_ground && below <= SETTLE_MOST + 1.0 {
+                below.clamp(0.0, SETTLE_MOST)
             } else {
                 0.0
             };
@@ -1706,7 +1709,8 @@ impl Vignette {
             };
             let at = match fold.kind {
                 Kind::Step => {
-                    let mut at = Transform::at(r.x + r.w * 0.5, r.y + r.h);
+                    // Its card is drawn from its bottom-left corner.
+                    let mut at = Transform::at(r.x, r.y + r.h);
                     at.scale = (1.0, shown.max(FOLD_FLAT));
                     at.rotation = tremble;
                     at
@@ -1715,6 +1719,8 @@ impl Vignette {
                     let side = f64::from(side);
                     let hinge = if side > 0.0 { r.x } else { r.x + r.w };
                     let mut at = Transform::at(hinge, r.y + r.h);
+                    // Hinged at its right end, it is drawn mirrored, out to the left.
+                    at.scale = (side, 1.0);
                     at.rotation = -side * std::f64::consts::FRAC_PI_2 * (1.0 - shown) + tremble;
                     at
                 }
