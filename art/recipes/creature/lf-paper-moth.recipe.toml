@@ -1,0 +1,25 @@
+# The style-lock batch's creature and a first look at the paper moth (DECISIONS.md, 2026-11-17,
+# "The art session, round 4"): whole, side-on, in a rest pose for its rig. The owner keeps.
+format = 1
+id = "lf-paper-moth"
+kind = "image"
+class = "creature"
+place = "dusk-forest"
+route = "model"
+brief = "A paper moth of the Dusk Wood, which flutters toward the lantern: side-on, facing right, wings raised so both are seen, for cutting into a rig; each take a different moth."
+seed = 5101
+
+[model]
+workflow = "templates/flux2-klein-base-4b-cutout.api.json"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game art, a small moth made of folded paper, delicate creased paper wings with faint ink markings and soft eye-spots, a fuzzy body, feathery antennae, thin legs, seen from the side facing right, hovering in a rest pose with both wings raised and spread apart so the near and far wing are each clearly visible and separate, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, multiple creatures, people, top view, front view, wings folded flat"
+width = 1024
+height = 1024
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }

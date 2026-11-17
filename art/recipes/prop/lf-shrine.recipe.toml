@@ -1,0 +1,25 @@
+# The style-lock batch's prop and a first look at the save shrine (DECISIONS.md, 2026-11-17, "The
+# art session, round 4"): a Lamplighter's great lamp, unlit; the lit state is the game's light.
+format = 1
+id = "lf-shrine"
+kind = "image"
+class = "prop"
+place = "dusk-forest"
+route = "model"
+brief = "The save shrine: a Lamplighter's great old lamp that the wanderer relights; unlit, whole, standing on a flat base line; each take a different lamp."
+seed = 5201
+
+[model]
+workflow = "templates/flux2-klein-base-4b-cutout.api.json"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game art, a Lamplighter's great old lamp standing alone, a tall carved post of dark wood and worn brass holding a large glass lantern at its top, the glass dark and unlit with a cold wick inside, small paper charms and ribbons tied around the post, moss at its foot, the whole lamp in frame from base to top, its base on a flat base line, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, animals, multiple lamps, lit flame, glow, light rays"
+width = 768
+height = 1024
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }

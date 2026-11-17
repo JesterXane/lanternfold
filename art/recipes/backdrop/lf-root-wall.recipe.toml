@@ -1,0 +1,25 @@
+# The style-lock batch's Roots Below piece (DECISIONS.md, 2026-11-17, "The art session, round 4"):
+# one section of cave wall made of roots, a cut-out card; eerier than the Dusk Wood.
+format = 1
+id = "lf-root-wall"
+kind = "image"
+class = "backdrop"
+place = "roots-below"
+route = "model"
+brief = "A section of the Roots Below cave wall: tangled pale roots over dark earth, eerie, a few glowing fungi; whole, for a wall card; each take a different wall."
+seed = 5301
+
+[model]
+workflow = "templates/flux2-klein-base-4b-cutout.api.json"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game art, a tall section of underground cave wall made of thick tangled pale roots twisting over dark crumbling earth and stones, small clusters of faintly glowing teal fungi in the crevices, eerie and quiet, the whole section in frame with ragged edges on every side, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, animals, sky, trees, grass, multiple walls"
+width = 768
+height = 1024
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }

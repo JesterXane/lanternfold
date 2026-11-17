@@ -1,0 +1,26 @@
+# Tallow's new look, the cape direction (DECISIONS.md, 2026-11-17, "The design session, round 25":
+# the builder proposes takes; "The art session, round 4": three outfits on one sheet). Whole,
+# side-on, at rest, for cutting into a rig. The owner keeps.
+format = 1
+id = "lf-tallow-cape"
+kind = "image"
+class = "character"
+place = "dusk-forest"
+route = "model"
+brief = "Tallow, the young Lamplighter wanderer, in a short cape and a long knitted scarf trailing behind, a soft cap; he holds a staff upright with an unlit lantern hanging from its top on a short chain; side-on, facing right, limbs clearly apart, for cutting into a rig."
+seed = 5601
+
+[model]
+workflow = "templates/flux2-klein-base-4b-cutout.api.json"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game character art, of a small young lamplighter wanderer wearing a short cape and a long knitted scarf trailing behind, a soft cap, holding a tall wooden staff upright in his near hand, a small unlit lantern with dark glass hanging from a hook at the top of the staff on a short chain, full body, seen exactly from the side facing right, standing in a relaxed rest pose with the free arm held slightly away from the body and the legs slightly apart so every limb, the staff, the chain and the lantern are clearly visible and separate, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, multiple characters, cut off feet, front view, three-quarter view, lantern held in the hand, lit flame, glow"
+width = 1024
+height = 1024
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }
