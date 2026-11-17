@@ -112,6 +112,7 @@ mod native {
             Some("stills") => return stills(&gpu, &folder),
             Some("lantern") => return lantern_run(&gpu, &folder),
             Some("probe") => return probe(),
+            Some("breach") => return breach(),
             Some("figure") => return figure(&gpu, &folder),
             _ => {}
         }
@@ -672,6 +673,55 @@ mod native {
             }
         }
         Ok(())
+    }
+
+    /// Whether the sealed door can be got past without a flare: holding right (and, in turns,
+    /// left for a moment, to zigzag off its face), jump pressed in several rhythms, with double
+    /// jumps, wall jumps and dashes, for 15 seconds each; prints the furthest right the
+    /// wanderer reached against the door's far side.
+    fn breach() -> Result<(), String> {
+        use engine_platform::input::{ActionMap, InputEvent, Key};
+        use lanternfold::vignette::{self, Action, Vignette};
+        let mut map: ActionMap<Action> = ActionMap::new();
+        vignette::bind(&mut map);
+        let key = |map: &mut ActionMap<Action>, key: Key, down: bool| {
+            map.handle(if down {
+                InputEvent::KeyDown { key, repeat: false }
+            } else {
+                InputEvent::KeyUp { key }
+            });
+        };
+        let mut breached = false;
+        for (every, hold, back) in [(10u32, 6u32, 0u32), (16, 12, 0), (24, 20, 0), (12, 8, 5), (20, 14, 8), (8, 4, 3)] {
+            let mut game = Vignette::with_tryout(true);
+            let door = game.doors[0].rect;
+            let mut furthest = 0.0f64;
+            let mut highest = f64::MAX;
+            for step in 0..900u32 {
+                let phase = step % every;
+                key(&mut map, Key::ArrowRight, phase >= back);
+                key(&mut map, Key::ArrowLeft, phase < back);
+                key(&mut map, Key::Space, phase < hold);
+                key(&mut map, Key::ShiftLeft, step % 45 == 0);
+                game.step(&map.take_step());
+                furthest = furthest.max(game.hero.pos.0);
+                highest = highest.min(game.hero.pos.1);
+            }
+            for k in [Key::ArrowRight, Key::ArrowLeft, Key::Space, Key::ShiftLeft] {
+                key(&mut map, k, false);
+            }
+            map.take_step();
+            let past = furthest > door.x + door.w;
+            breached |= past;
+            println!(
+                "every {every:>2}, hold {hold:>2}, back {back}: furthest x {furthest:.0} (door {:.0} to {:.0}), highest top {highest:.0}, door open {}{}",
+                door.x,
+                door.x + door.w,
+                game.doors[0].open,
+                if past { "  BREACHED" } else { "" }
+            );
+        }
+        if breached { Err("the door was got past without a flare".into()) } else { Ok(()) }
     }
 
     /// Whether a player gets onto the first paper step: hold right from the start, and at each

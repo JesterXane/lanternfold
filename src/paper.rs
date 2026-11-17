@@ -15,8 +15,10 @@ use std::f64::consts::PI;
 /// The try-out pieces in the first room, there only while every power is on
 /// (`LANTERNFOLD_MOVES=all`), to try the lantern before the rooms that teach it are built: two
 /// paper steps up from the floor, a bridge that swings down off the second, and a light-sealed door
-/// past the bridge's end. `floor` is the floor's y.
-pub fn tryout(floor: f64) -> (Vec<Fold>, Vec<Door>) {
+/// past the bridge's end, running from the floor up past the top of the view (to `top`, where
+/// the room's ceiling is) so there is no way over it. Its seal is at the lantern's height.
+/// `floor` is the floor's y.
+pub fn tryout(floor: f64, top: f64) -> (Vec<Fold>, Vec<Door>) {
     let folds = vec![
         Fold::new(Rect::new(700.0, floor - 120.0, 160.0, 120.0), Kind::Step),
         Fold::new(Rect::new(900.0, floor - 250.0, 160.0, 250.0), Kind::Step),
@@ -25,11 +27,8 @@ pub fn tryout(floor: f64) -> (Vec<Fold>, Vec<Door>) {
             Kind::Bridge(1),
         ),
     ];
-    let door = Rect::new(1500.0, floor - 340.0, 70.0, 340.0);
-    let doors = vec![Door::new(
-        door,
-        (door.x + door.w * 0.5, door.y + door.h * 0.64),
-    )];
+    let door = Rect::new(1500.0, top, 70.0, floor - top);
+    let doors = vec![Door::new(door, (door.x + door.w * 0.5, floor - 125.0))];
     (folds, doors)
 }
 

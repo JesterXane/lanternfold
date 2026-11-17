@@ -180,7 +180,16 @@ pub fn with_pieces(ground: &Ground, pieces: &[lantern::Rect]) -> engine_physics:
         points.push(IVec2::new(x, ground.at(f64::from(x)).round() as i32));
     }
     points.push(IVec2::new(WIDTH as i32 + 400, FLOOR as i32));
-    let mut boxes = vec![wall(-200.0, 200.0), wall(END, 400.0)];
+    // The ceiling, just above the view: nothing is climbed out of the room over its top.
+    let ceiling = SolidBox {
+        aabb: Aabb::new(
+            IVec2::new(-400, CEILING as i32 - 1000),
+            IVec2::new(WIDTH as i32 + 800, 1000),
+        ),
+        layer: 1,
+        height: None,
+    };
+    let mut boxes = vec![wall(-200.0, 200.0), wall(END, 400.0), ceiling];
     boxes.extend(pieces.iter().map(|r| SolidBox {
         aabb: Aabb::new(
             IVec2::new(r.x.round() as i32, r.y.round() as i32),
@@ -613,6 +622,10 @@ const FLARE_BRIGHT: f64 = 2.2;
 const FLARE_WIDE: f64 = 0.6;
 const FLARE_FLASH: f64 = 0.3;
 
+/// The room's ceiling's underside: just above the top of the view (the camera never shows above
+/// y 0).
+pub const CEILING: f64 = -150.0;
+
 /// Where the wanderer starts: a little in from the left, on the floor.
 const START: (f64, f64) = (240.0, FLOOR - HERO_SIZE.1);
 
@@ -837,7 +850,7 @@ impl Vignette {
         motes(&mut scene);
         set_atmosphere(&mut scene);
         let (folds, doors) = if tryout {
-            paper::tryout(FLOOR)
+            paper::tryout(FLOOR, CEILING)
         } else {
             (Vec::new(), Vec::new())
         };
@@ -2915,7 +2928,7 @@ pub fn load(gpu: &Gpu, renderer: &mut Renderer) -> Result<(), String> {
     atlas.add(GUTTER, gutter()?);
     atlas.add(FACING, facing()?);
     atlas.add(RING, paper::ring()?);
-    let (folds, doors) = paper::tryout(FLOOR);
+    let (folds, doors) = paper::tryout(FLOOR, CEILING);
     for (i, f) in folds.iter().enumerate() {
         let card = paper::card(
             f.rect.w.round() as u32,
