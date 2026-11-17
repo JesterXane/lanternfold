@@ -36,6 +36,14 @@ The pop-up storybook metroidvania that shows off AgenticEngine: a tech demo, one
 - **Secrets:** six lost pages, each behind a power found later (where: `data/map.toml`); all six unfold a final illustration at the end.
 - **Platforms:** native Windows first, keyboard and gamepad; the web later.
 
+## Movement (Decided Nov 16)
+
+- **Feel:** tight and precise, Hollow Knight-like.
+- **Controls:** move on arrows, A and D, the left stick or the d-pad; jump on Space, W or Up, or the south button (in the air, a double jump; on a wall, a wall jump; held in the air, a glide); dash on Shift or X, RB/R1; flare on F or C, the west button.
+- **Wall jump:** cling and slide; jump leaps up and away.
+- **Dash:** horizontal along the facing, breaking thin paper walls; once in the air until landing or touching a wall.
+- **The ground:** slopes, made in the engine (AgenticEngine's `DECISIONS.md`, Nov 16, "Track G, M8: slopes").
+
 ## Proposed (each needs the owner's answer)
 
 - **The teaching rule, checked:** each room's data lists the moves it needs; a test walks the map in the order the player can and fails if any obstacle needs a move not yet taught.
