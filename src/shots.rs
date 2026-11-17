@@ -299,7 +299,7 @@ mod native {
             })
         }
 
-        fn step(&mut self, game: &lanternfold::vignette::Vignette, step: u64) {
+        fn step(&mut self, game: &lanternfold::world::Play, step: u64) {
             for heard in &game.heard {
                 println!("step {step}: {:?}", heard.sound);
             }
@@ -308,7 +308,7 @@ mod native {
 
         /// The sound's step and the graph's render, printing only changes of section and
         /// underruns.
-        fn step_quiet(&mut self, game: &lanternfold::vignette::Vignette, step: u64) {
+        fn step_quiet(&mut self, game: &lanternfold::world::Play, step: u64) {
             let x = game.camera.position().0;
             self.audio.step(&game.heard, step, x, game.danger());
             self.graph.drain(&mut self.consumer);
@@ -368,14 +368,14 @@ mod native {
 
     fn play(gpu: &Gpu, folder: &str, lose: bool, listen: bool) -> Result<(), String> {
         use engine_platform::input::{ActionMap, InputEvent, Key};
-        use lanternfold::vignette::{self, Action, VIEW, Vignette};
+        use lanternfold::vignette::{self, Action, VIEW};
         // HDR, as the window draws it: the lantern's light and the bloom need it.
         let mut renderer = Renderer::with_samples(gpu, 4)?;
         renderer.set_hdr(gpu, true)?;
         vignette::load(gpu, &mut renderer)?;
         let mut map: ActionMap<Action> = ActionMap::new();
         vignette::bind(&mut map);
-        let mut game = Vignette::new();
+        let mut game = lanternfold::world::Play::default();
         let size = ((VIEW.0 * 0.5) as u32, (VIEW.1 * 0.5) as u32);
         let frames = format!("{folder}/frames");
         // The script reacts to the game, as a player would: it holds right, jumps once when it is
@@ -389,7 +389,7 @@ mod native {
         // Listening runs on through the ending's bow and fade.
         let steps: u32 = if listen { 1_500 } else { 1_200 };
         for step in 0..steps {
-            let hero = &game.hero;
+            let hero = game.hero();
             let blocked = holding && hero.on_ground && hero.vel.0.abs() < 1.0 && step > 40;
             let beetle_ahead = {
                 let (body, _) = game.beetle.body(&game.ground);
@@ -458,7 +458,7 @@ mod native {
     /// `target/lanternfold-shots/time-<step>.png`, to see what was timed.
     fn time(gpu: &Gpu) -> Result<(), String> {
         use engine_platform::input::{ActionMap, InputEvent, Key};
-        use lanternfold::vignette::{self, Action, END, HERO_SIZE, VIEW, Vignette};
+        use lanternfold::vignette::{self, Action, END, HERO_SIZE, VIEW};
         use std::time::Instant;
         let arg = |n: usize| std::env::args().nth(n);
         let samples: u32 = arg(3).and_then(|a| a.parse().ok()).unwrap_or(4);
@@ -479,7 +479,7 @@ mod native {
         );
         let mut map: ActionMap<Action> = ActionMap::new();
         vignette::bind(&mut map);
-        let mut game = Vignette::new();
+        let mut game = lanternfold::world::Play::default();
         let mut listener = Listener::new()?;
         renderer.set_gpu_timing(true);
         let mut gpu_times: Vec<engine_render::renderer::GpuTimings> = Vec::new();
@@ -489,7 +489,7 @@ mod native {
         let mut holding = false;
         let mut jump_held = 0u32;
         for step in 0..900u32 {
-            let hero = &game.hero;
+            let hero = game.hero();
             let blocked = holding && hero.on_ground && hero.vel.0.abs() < 1.0 && step > 40;
             let wants_hold = step >= 10 && hero.pos.0 + HERO_SIZE.0 < END - 60.0;
             if wants_hold != holding {
@@ -592,13 +592,13 @@ mod native {
 
         fn input(
             &mut self,
-            game: &lanternfold::vignette::Vignette,
+            game: &lanternfold::world::Play,
             map: &mut engine_platform::input::ActionMap<lanternfold::vignette::Action>,
             step: u32,
         ) {
             use engine_platform::input::{InputEvent, Key};
             use lanternfold::vignette::{END, HERO_SIZE};
-            let hero = &game.hero;
+            let hero = game.hero();
             let blocked = self.holding && hero.on_ground && hero.vel.0.abs() < 1.0 && step > 40;
             let beetle_ahead = {
                 let (body, _) = game.beetle.body(&game.ground);
@@ -641,14 +641,14 @@ mod native {
     /// the giant waking, the giant following the wanderer, and the bow.
     fn stills(gpu: &Gpu, folder: &str) -> Result<(), String> {
         use engine_platform::input::ActionMap;
-        use lanternfold::vignette::{self, Action, VIEW, Vignette};
+        use lanternfold::vignette::{self, Action, VIEW};
         const AT: [u32; 9] = [120, 330, 385, 420, 820, 900, 990, 1100, 1240];
         let mut renderer = Renderer::with_samples(gpu, 1)?;
         renderer.set_hdr(gpu, true)?;
         vignette::load(gpu, &mut renderer)?;
         let mut map: ActionMap<Action> = ActionMap::new();
         vignette::bind(&mut map);
-        let mut game = Vignette::new();
+        let mut game = lanternfold::world::Play::default();
         let mut script = Script::new();
         let size = (VIEW.0 as u32, VIEW.1 as u32);
         let target = Target::new(gpu, size);
@@ -681,7 +681,7 @@ mod native {
     /// wanderer reached against the door's far side.
     fn breach() -> Result<(), String> {
         use engine_platform::input::{ActionMap, InputEvent, Key};
-        use lanternfold::vignette::{self, Action, Vignette};
+        use lanternfold::vignette::{self, Action};
         let mut map: ActionMap<Action> = ActionMap::new();
         vignette::bind(&mut map);
         let key = |map: &mut ActionMap<Action>, key: Key, down: bool| {
@@ -692,8 +692,15 @@ mod native {
             });
         };
         let mut breached = false;
-        for (every, hold, back) in [(10u32, 6u32, 0u32), (16, 12, 0), (24, 20, 0), (12, 8, 5), (20, 14, 8), (8, 4, 3)] {
-            let mut game = Vignette::with_tryout(true);
+        for (every, hold, back) in [
+            (10u32, 6u32, 0u32),
+            (16, 12, 0),
+            (24, 20, 0),
+            (12, 8, 5),
+            (20, 14, 8),
+            (8, 4, 3),
+        ] {
+            let mut game = lanternfold::world::Play::new(true);
             let door = game.doors[0].rect;
             let mut furthest = 0.0f64;
             let mut highest = f64::MAX;
@@ -704,8 +711,8 @@ mod native {
                 key(&mut map, Key::Space, phase < hold);
                 key(&mut map, Key::ShiftLeft, step % 45 == 0);
                 game.step(&map.take_step());
-                furthest = furthest.max(game.hero.pos.0);
-                highest = highest.min(game.hero.pos.1);
+                furthest = furthest.max(game.hero().pos.0);
+                highest = highest.min(game.hero().pos.1);
             }
             for k in [Key::ArrowRight, Key::ArrowLeft, Key::Space, Key::ShiftLeft] {
                 key(&mut map, k, false);
@@ -721,7 +728,11 @@ mod native {
                 if past { "  BREACHED" } else { "" }
             );
         }
-        if breached { Err("the door was got past without a flare".into()) } else { Ok(()) }
+        if breached {
+            Err("the door was got past without a flare".into())
+        } else {
+            Ok(())
+        }
     }
 
     /// Whether a player gets onto the first paper step: hold right from the start, and at each
@@ -729,12 +740,12 @@ mod native {
     /// each try ends.
     fn probe() -> Result<(), String> {
         use engine_platform::input::{ActionMap, InputEvent, Key};
-        use lanternfold::vignette::{self, Action, HERO_SIZE, Vignette};
+        use lanternfold::vignette::{self, Action, HERO_SIZE};
         let mut map: ActionMap<Action> = ActionMap::new();
         vignette::bind(&mut map);
         for gap in [0.0, 30.0, 80.0, 150.0] {
             for hold in [4u32, 8, 14, 30] {
-                let mut game = Vignette::with_tryout(true);
+                let mut game = lanternfold::world::Play::new(true);
                 map.handle(InputEvent::KeyDown {
                     key: Key::ArrowRight,
                     repeat: false,
@@ -743,7 +754,7 @@ mod native {
                 let mut best = f64::MAX;
                 let mut log = Vec::new();
                 for step in 0..240u32 {
-                    let hero = &game.hero;
+                    let hero = game.hero();
                     let right = hero.pos.0 + HERO_SIZE.0;
                     let first = game.folds[0].rect;
                     if !pressed && step > 20 && first.x - right <= gap && hero.on_ground {
@@ -760,16 +771,16 @@ mod native {
                         }
                     }
                     game.step(&map.take_step());
-                    best = best.min(game.hero.pos.1);
+                    best = best.min(game.hero().pos.1);
                     if step % 10 == 0 || (pressed && log.len() < 60) {
                         log.push(format!(
                             "{step}:({:.0},{:.0}) v({:.0},{:.0}) g{} w{} up{:.2}",
-                            game.hero.pos.0,
-                            game.hero.pos.1,
-                            game.hero.vel.0,
-                            game.hero.vel.1,
-                            game.hero.on_ground as u8,
-                            game.hero.body.wall,
+                            game.hero().pos.0,
+                            game.hero().pos.1,
+                            game.hero().vel.0,
+                            game.hero().vel.1,
+                            game.hero().on_ground as u8,
+                            game.hero().body.wall,
                             game.folds[0].up
                         ));
                     }
@@ -779,7 +790,7 @@ mod native {
                 });
                 map.handle(InputEvent::KeyUp { key: Key::Space });
                 map.take_step();
-                let hero = &game.hero;
+                let hero = game.hero();
                 println!(
                     "gap {gap:>3}, hold {hold:>2}: ends at ({:.0}, {:.0}), highest top {best:.0}{}",
                     hero.pos.0,
@@ -806,7 +817,7 @@ mod native {
     /// `EVERY`th step from step 20 as `<folder>/lantern-<step>.png`.
     fn lantern_run(gpu: &Gpu, folder: &str) -> Result<(), String> {
         use engine_platform::input::{ActionMap, InputEvent, Key};
-        use lanternfold::vignette::{self, Action, HERO_SIZE, VIEW, Vignette};
+        use lanternfold::vignette::{self, Action, HERO_SIZE, VIEW};
         const EVERY: u32 = 2;
         const STEPS: u32 = 820;
         let mut renderer = Renderer::with_samples(gpu, 1)?;
@@ -814,7 +825,7 @@ mod native {
         vignette::load(gpu, &mut renderer)?;
         let mut map: ActionMap<Action> = ActionMap::new();
         vignette::bind(&mut map);
-        let mut game = Vignette::with_tryout(true);
+        let mut game = lanternfold::world::Play::new(true);
         let size = (VIEW.0 as u32, VIEW.1 as u32);
         let target = Target::new(gpu, size);
         let (mut jump_held, mut flare_held, mut flared_beetle) = (0u32, 0u32, false);
@@ -830,7 +841,7 @@ mod native {
             if step == 10 {
                 press(&mut map, Key::ArrowRight, true);
             }
-            let hero = &game.hero;
+            let hero = game.hero();
             let stopped = hero.vel.0.abs() < 1.0 && hero.vel.1.abs() < 1.0;
             let blocked = step > 40 && ((stopped && hero.on_ground) || hero.body.wall != 0.0);
             let stuck = step > 40 && stopped;
@@ -870,7 +881,12 @@ mod native {
             if now != was {
                 println!(
                     "step {step}: hero at ({:.0}, {:.0}); folds up {:?}, doors opening {:?}, beetle stunned {}, lives {}",
-                    game.hero.pos.0, game.hero.pos.1, now.0, now.1, now.2, game.lives
+                    game.hero().pos.0,
+                    game.hero().pos.1,
+                    now.0,
+                    now.1,
+                    now.2,
+                    game.lives
                 );
                 was = now;
             }
@@ -887,7 +903,11 @@ mod native {
         }
         println!(
             "at the end: lives {}, hero at ({:.0}, {:.0}), wall {}, charge {:.2}",
-            game.lives, game.hero.pos.0, game.hero.pos.1, game.hero.body.wall, game.lamp.charge
+            game.lives,
+            game.hero().pos.0,
+            game.hero().pos.1,
+            game.hero().body.wall,
+            game.lamp.charge
         );
         Ok(())
     }
@@ -903,7 +923,7 @@ mod native {
     fn measure(gpu: &Gpu) -> Result<(), String> {
         use engine_platform::input::ActionMap;
         use engine_render::coverage::CoverageSettings;
-        use lanternfold::vignette::{self, Action, VIEW, Vignette};
+        use lanternfold::vignette::{self, Action, VIEW};
         use std::time::Instant;
         const MIB: f64 = 1024.0 * 1024.0;
         let stats = |mut v: Vec<f64>| {
@@ -928,7 +948,7 @@ mod native {
             renderer.set_gpu_timing(true);
             let mut map: ActionMap<Action> = ActionMap::new();
             vignette::bind(&mut map);
-            let mut game = Vignette::new();
+            let mut game = lanternfold::world::Play::default();
             let mut listener = Listener::new()?;
             let mut script = Script::new();
             let size = ((VIEW.0 * scale) as u32, (VIEW.1 * scale) as u32);

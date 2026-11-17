@@ -39,17 +39,16 @@ fn press(map: &mut ActionMap<Action>, key: Key, down: bool) {
 
 /// `steps` steps of `game`, `script` pressing keys before each; the hash at each checkpoint.
 fn run(
-    game: Vignette,
+    mut play: Play,
     steps: u32,
-    mut script: impl FnMut(u32, &Vignette, &mut ActionMap<Action>),
+    mut script: impl FnMut(u32, &Play, &mut ActionMap<Action>),
 ) -> Vec<(u32, u64)> {
     let mut map: ActionMap<Action> = ActionMap::new();
     vignette::bind(&mut map);
-    // Stepped through the ECS world (port step P1), as the game is.
-    let mut play = Play::from_vignette(game);
+    // Stepped through the ECS world (port steps P1 and P2), as the game is.
     let mut hashes = Vec::new();
     for step in 0..steps {
-        script(step, play.vignette(), &mut map);
+        script(step, &play, &mut map);
         play.step(&map.take_step());
         let done = step + 1;
         if done % EVERY == 0 || done == steps {
@@ -62,11 +61,11 @@ fn run(
 /// The try-out run, as `lanternfold-shots lantern` plays it (`src/shots.rs`, `lantern_run`).
 fn tryout_run() -> Vec<(u32, u64)> {
     let (mut jump_held, mut flare_held, mut flared_beetle) = (0u32, 0u32, false);
-    run(Vignette::with_tryout(true), 820, move |step, game, map| {
+    run(Play::new(true), 820, move |step, game, map| {
         if step == 10 {
             press(map, Key::ArrowRight, true);
         }
-        let hero = &game.hero;
+        let hero = game.hero();
         let stopped = hero.vel.0.abs() < 1.0 && hero.vel.1.abs() < 1.0;
         let blocked = step > 40 && ((stopped && hero.on_ground) || hero.body.wall != 0.0);
         let stuck = step > 40 && stopped;
@@ -103,7 +102,7 @@ fn tryout_run() -> Vec<(u32, u64)> {
 
 /// A plain walk through the first room: right held from step 10, a 14-step jump every 90 steps.
 fn walk_run() -> Vec<(u32, u64)> {
-    run(Vignette::with_tryout(false), 600, |step, _, map| {
+    run(Play::new(false), 600, |step, _, map| {
         if step == 10 {
             press(map, Key::ArrowRight, true);
         }

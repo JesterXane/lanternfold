@@ -46,3 +46,4 @@ The game moves onto the engine's ECS in steps P0 to P7, each keeping `tests/pari
 
 - **P0, done (Nov 17):** `tests/parity.rs`, the try-out run and a plain walk hashed every 100 steps, goldens recorded from the `Vignette` struct.
 - **P1, done (Nov 17):** `src/world.rs`, `Play`: an `engine-ecs` world with the `Vignette` as one resource stepped by one system; the host's `VignetteGame` and the parity harness step it.
+- **P2, done (Nov 17):** the wanderer on an entity: `vignette::Wanderer` (its state, the movement's tuning and powers, skeleton, clothes and rig) as a component, the step split into three systems, `begin` (the clocks and the restart), `move_wanderer` (its movement) and `finish` (the rest, given the wanderer); `Play` reads it (`hero()`, `wanderer()`, `danger()`) and, until P7, derefs to the vignette for its other state; `lanternfold-shots` steps `Play`.
