@@ -1,0 +1,8 @@
+# The demo's NPCs and boss (the design document, NPCs and the guardian; DECISIONS.md, 2026-11-17,
+# "The art session", rounds 4 to 6): the guardian in three directions, the peddler, the fellow
+# Lamplighter and the forest folk. The owner keeps each look.
+format = 1
+id = "characters"
+title = "lanternfold: the guardian, the peddler, the fellow Lamplighter, the forest folk"
+per_recipe = 7
+recipes = ["lf-guardian-robed", "lf-guardian-coat", "lf-guardian-armour", "lf-peddler", "lf-fellow-lamplighter", "lf-forest-folk"]
