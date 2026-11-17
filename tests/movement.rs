@@ -78,7 +78,7 @@ fn a_held_jump_rises_its_height_and_a_tap_rises_less() {
     };
     let low = run(&mut tapped, tap, Powers::default(), &solids, 40);
     assert!(
-        start - low < 0.6 * t.jump_height,
+        start - low < 0.7 * t.jump_height,
         "a tap rose {}",
         start - low
     );

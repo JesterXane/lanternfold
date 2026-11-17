@@ -24,6 +24,7 @@ pub struct Tuning {
     pub jump_height: f64,
     pub jump_rise: f64,
     pub jump_cut: f64,
+    pub tap_time: f64,
     pub fall_gravity: f64,
     pub max_fall: f64,
     pub coyote: f64,
@@ -81,6 +82,7 @@ pub fn read_tuning(text: &str) -> Result<Tuning, String> {
         jump_height: f("jump_height")?,
         jump_rise: f("jump_rise")?,
         jump_cut: f("jump_cut")?,
+        tap_time: f("tap_time")?,
         fall_gravity: f("fall_gravity")?,
         max_fall: f("max_fall")?,
         coyote: f("coyote")?,
@@ -162,8 +164,10 @@ pub struct Body {
     air_jumps: u32,
     dash_ready: bool,
     wall_lock: f64,
-    /// Rising from a jump with jump still held: letting go cuts the rise.
+    /// Rising from a jump with jump still held: letting go cuts the rise; and seconds since it
+    /// left the ground (the cut waits `tap_time`, so a tap still rises a useful height).
     rising: bool,
+    rose: f64,
 }
 
 impl Body {
@@ -189,6 +193,7 @@ impl Body {
             dash_ready: false,
             wall_lock: 0.0,
             rising: false,
+            rose: 0.0,
         }
     }
 
@@ -280,6 +285,7 @@ impl Body {
             if standing || self.coyote > 0.0 || steep.is_some() {
                 self.vel.1 = -t.jump_speed();
                 self.rising = true;
+                self.rose = 0.0;
                 events.push(Event::Jumped);
                 self.buffer = 0.0;
                 self.coyote = 0.0;
@@ -288,6 +294,7 @@ impl Body {
                 self.facing = -self.wall;
                 self.wall_lock = t.wall_lock;
                 self.rising = true;
+                self.rose = 0.0;
                 events.push(Event::WallJumped(self.wall));
                 self.wall = 0.0;
                 self.buffer = 0.0;
@@ -295,6 +302,7 @@ impl Body {
                 self.air_jumps -= 1;
                 self.vel.1 = -t.double_jump_speed();
                 self.rising = true;
+                self.rose = 0.0;
                 events.push(Event::DoubleJumped);
                 self.buffer = 0.0;
             }
@@ -325,7 +333,9 @@ impl Body {
         self.gliding = false;
         self.sliding = None;
         if self.dashing <= 0.0 {
-            if self.rising && (!c.jump_held || self.vel.1 >= 0.0) {
+            self.rose += dt;
+            let cut = !c.jump_held && self.rose >= t.tap_time;
+            if self.rising && (cut || self.vel.1 >= 0.0) {
                 if self.vel.1 < 0.0 {
                     self.vel.1 *= t.jump_cut;
                 }

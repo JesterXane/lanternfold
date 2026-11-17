@@ -18,10 +18,10 @@ use std::f64::consts::PI;
 /// past the bridge's end. `floor` is the floor's y.
 pub fn tryout(floor: f64) -> (Vec<Fold>, Vec<Door>) {
     let folds = vec![
-        Fold::new(Rect::new(700.0, floor - 150.0, 160.0, 150.0), Kind::Step),
-        Fold::new(Rect::new(900.0, floor - 290.0, 160.0, 290.0), Kind::Step),
+        Fold::new(Rect::new(700.0, floor - 120.0, 160.0, 120.0), Kind::Step),
+        Fold::new(Rect::new(900.0, floor - 250.0, 160.0, 250.0), Kind::Step),
         Fold::new(
-            Rect::new(1060.0, floor - 290.0, 380.0, 26.0),
+            Rect::new(1060.0, floor - 250.0, 380.0, 26.0),
             Kind::Bridge(1),
         ),
     ];

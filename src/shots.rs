@@ -111,6 +111,7 @@ mod native {
             Some("measure") => return measure(&gpu),
             Some("stills") => return stills(&gpu, &folder),
             Some("lantern") => return lantern_run(&gpu, &folder),
+            Some("probe") => return probe(),
             Some("figure") => return figure(&gpu, &folder),
             _ => {}
         }
@@ -667,6 +668,82 @@ mod native {
                     let path = format!("{folder}/still-{step}.png");
                     save(&path, size, rgba)?;
                     println!("{path}");
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// Whether a player gets onto the first paper step: hold right from the start, and at each
+    /// of several distances from the step press jump for each of several lengths; prints where
+    /// each try ends.
+    fn probe() -> Result<(), String> {
+        use engine_platform::input::{ActionMap, InputEvent, Key};
+        use lanternfold::vignette::{self, Action, HERO_SIZE, Vignette};
+        let mut map: ActionMap<Action> = ActionMap::new();
+        vignette::bind(&mut map);
+        for gap in [0.0, 30.0, 80.0, 150.0] {
+            for hold in [4u32, 8, 14, 30] {
+                let mut game = Vignette::with_tryout(true);
+                map.handle(InputEvent::KeyDown {
+                    key: Key::ArrowRight,
+                    repeat: false,
+                });
+                let (mut pressed, mut held) = (false, 0u32);
+                let mut best = f64::MAX;
+                let mut log = Vec::new();
+                for step in 0..240u32 {
+                    let hero = &game.hero;
+                    let right = hero.pos.0 + HERO_SIZE.0;
+                    let first = game.folds[0].rect;
+                    if !pressed && step > 20 && first.x - right <= gap && hero.on_ground {
+                        pressed = true;
+                        held = hold;
+                        map.handle(InputEvent::KeyDown {
+                            key: Key::Space,
+                            repeat: false,
+                        });
+                    } else if held > 0 {
+                        held -= 1;
+                        if held == 0 {
+                            map.handle(InputEvent::KeyUp { key: Key::Space });
+                        }
+                    }
+                    game.step(&map.take_step());
+                    best = best.min(game.hero.pos.1);
+                    if step % 10 == 0 || (pressed && log.len() < 60) {
+                        log.push(format!(
+                            "{step}:({:.0},{:.0}) v({:.0},{:.0}) g{} w{} up{:.2}",
+                            game.hero.pos.0,
+                            game.hero.pos.1,
+                            game.hero.vel.0,
+                            game.hero.vel.1,
+                            game.hero.on_ground as u8,
+                            game.hero.body.wall,
+                            game.folds[0].up
+                        ));
+                    }
+                }
+                map.handle(InputEvent::KeyUp {
+                    key: Key::ArrowRight,
+                });
+                map.handle(InputEvent::KeyUp { key: Key::Space });
+                map.take_step();
+                let hero = &game.hero;
+                println!(
+                    "gap {gap:>3}, hold {hold:>2}: ends at ({:.0}, {:.0}), highest top {best:.0}{}",
+                    hero.pos.0,
+                    hero.pos.1,
+                    if hero.pos.0 > 760.0 {
+                        "  PAST"
+                    } else {
+                        "  STUCK"
+                    }
+                );
+                if gap == 0.0 && hold == 14 {
+                    for l in &log {
+                        println!("    {l}");
+                    }
                 }
             }
         }
