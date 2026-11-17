@@ -1,0 +1,25 @@
+# The guardian, the coat direction (the design document: a father-like, aged trainer Lamplighter, the boss of The Old Lamp): whole, side-on, at rest, for his rig. The owner keeps.
+# DECISIONS.md, 2026-11-17, "The art session", rounds 4 to 6.
+format = 1
+id = "lf-guardian-coat"
+kind = "image"
+class = "character"
+place = "roots-below"
+route = "model"
+brief = "The guardian: a father-like aged trainer Lamplighter, an old broad-shouldered Lamplighter in a long patched coat and a wide-brimmed hat, a great lamp-pole over his shoulder with a large lantern hanging from its hook; side-on, facing left toward the player, at rest, for cutting into a rig."
+seed = 6601
+
+[model]
+workflow = "templates/flux2-klein-base-4b-cutout.api.json"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game character art, of an old broad-shouldered Lamplighter in a long patched coat and a wide-brimmed hat, a great lamp-pole over his shoulder with a large lantern hanging from its hook, kind but stern, the lantern dark and unlit, full body, seen exactly from the side facing left, standing in a calm rest pose with the free arm away from the body and the legs apart so every limb, the pole and the lantern are clearly visible and separate, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, paper border, white border, multiple characters, cut off feet, front view, three-quarter view, lit flame, glow, sword, weapon blade"
+width = 1024
+height = 1024
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }
