@@ -1,0 +1,460 @@
+# Every art and sound asset the lanternfold tech demo needs (DECISIONS.md, 2026-11-17, "The art
+# session, round 3": the fields). DRAFT for the owner's approval: nothing here is generated yet.
+#
+# Units: `size` in world units at 1080p (the wanderer's box is 56 by 120, src/vignette.rs
+# HERO_SIZE); `scale` the share of its master a rig is drawn at; `depth` a card's distance behind
+# (+) or in front of (-) the playfield, under a camera 1500 in front (src/vignette.rs: far 2500,
+# distant 1500, mid 800, near -350); `pivot` a share of the picture from its top-left.
+# `status`: planned, generating, kept, rigged, filled, accepted.
+# A note starting "ASK:" is a design point the owner answers before the asset is made
+# (lanternfold CLAUDE.md, rule 2). Sizes marked "proposed" are the builder's, for approval.
+
+format = 1
+
+# ---------------------------------------------------------------- characters (rigged cut-outs)
+
+[[asset]]
+id = "tallow"
+class = "character"
+purpose = "Tallow, the wanderer: the player"
+source = "Design doc, Abilities and Combat; every room"
+recipes = ["tallow"]
+rig = "rigs/tallow.rig.toml"
+motions = ["idle", "run", "jump", "fall", "land", "double-jump", "wall-cling", "wall-jump", "dash", "glide", "swing-forward", "swing-up", "swing-down", "pogo", "charged-swing", "lantern-throw", "light-slam", "flare", "hurt", "defeat", "rest-at-shrine", "relight-lamp"]
+size = [56, 120]
+scale = 0.14
+layer = "playfield"
+depth = 0
+pivot = [0.5, 1.0]
+states = ["rest"]
+status = "planned"
+notes = "New takes from text (art round 1). Staff in hand; lantern on a short chain, its own parts so it swings and can be thrown. ASK: his outfit; any view besides side-on; whether the cloak and glide 'paper wings' are painted parts or code."
+
+[[asset]]
+id = "guardian"
+class = "character"
+purpose = "The guardian, an aged father-like trainer Lamplighter: the boss of room 13"
+source = "Design doc, Creatures, boss and finale; room 13, The Old Lamp"
+rig = "rigs/guardian.rig.toml"
+layer = "playfield"
+depth = 0
+pivot = [0.5, 1.0]
+states = ["rest"]
+status = "planned"
+notes = "ASK: his look, his weapon or lantern, his attacks and tells (one escalating fight), the yield and gift-giving motion, his size."
+
+[[asset]]
+id = "peddler"
+class = "character"
+purpose = "The paper-craft peddler, a folded-paper creature with a pack of goods who mimes haggling"
+source = "Design doc, NPCs; room 5, Wickhollow"
+rig = "rigs/peddler.rig.toml"
+motions = ["idle", "haggle", "show-goods", "react"]
+layer = "playfield"
+depth = 0
+pivot = [0.5, 1.0]
+status = "planned"
+notes = "ASK: his look and size; his stall (see wickhollow-stall)."
+
+[[asset]]
+id = "fellow-lamplighter"
+class = "character"
+purpose = "The fellow Lamplighter: mimes hints and lore"
+source = "Design doc, NPCs; room 5, Wickhollow only"
+rig = "rigs/fellow-lamplighter.rig.toml"
+motions = ["idle", "point", "mime-hint", "mime-lore", "react"]
+layer = "playfield"
+depth = 0
+pivot = [0.5, 1.0]
+status = "planned"
+notes = "ASK: their look and size."
+
+[[asset]]
+id = "forest-folk"
+class = "character"
+purpose = "Small paper creatures of the Dusk Wood living their routines (Living Minds)"
+source = "Design doc, NPCs; Wickhollow and the Dusk Wood"
+layer = "playfield"
+depth = 0
+pivot = [0.5, 1.0]
+status = "planned"
+notes = "ASK: how many kinds and what they are; their routines' motions; sizes. One entry per kind once answered."
+
+[[asset]]
+id = "lumen"
+class = "page"
+purpose = "Lumen, Tallow's sister: on the opening and ending pages"
+source = "Design doc, Premise; DECISIONS.md rounds 23 and 31"
+status = "planned"
+notes = "ASK: her look; page art only, or also a rig."
+
+[[asset]]
+id = "ashen"
+class = "page"
+purpose = "Ashen, the rogue Void agent: on the pages, and glimpsed in play"
+source = "Design doc, Premise; DECISIONS.md round 3"
+status = "planned"
+notes = "ASK: their look; how the glimpse in play is drawn (a passing shadow, a torn page); page art only or also a rig."
+
+# ---------------------------------------------------------------- creatures (rigged cut-outs)
+
+[[asset]]
+id = "thorn-beetle"
+class = "character"
+purpose = "Patrols a ledge; touching it costs a mask"
+source = "Design doc, creature table; room 2 and others"
+recipes = ["bt-thorn-beetle-ink"]
+masters = ["masters/character/bt-thorn-beetle-ink-1.png"]
+rig = "rigs/thorn-beetle.rig.toml"
+motions = ["idle", "patrol", "turn", "stunned", "hit", "freed-or-defeated"]
+size = [150, 0]
+scale = 0.16
+layer = "playfield"
+depth = 0
+pivot = [0.5, 1.0]
+states = ["rest"]
+status = "filled"
+notes = "From the bar test, 14 parts, ink. ASK: any change to its art; what a defeated wild creature does (the design gives only the Void-touched one's)."
+
+[[asset]]
+id = "paper-moth"
+class = "creature"
+purpose = "Flutters toward the lantern; the flare scatters it, the swing knocks it down"
+source = "Design doc, creature table; Dusk Wood"
+rig = "rigs/paper-moth.rig.toml"
+motions = ["fly", "approach", "scatter", "knocked-down"]
+layer = "playfield"
+depth = 0
+pivot = [0.5, 0.5]
+status = "planned"
+notes = "ASK: anatomy and size."
+
+[[asset]]
+id = "inkcap-toad"
+class = "creature"
+purpose = "A mushroom-capped toad that hops and spits ink blots; the flare makes it shrink into its cap"
+source = "Design doc, creature table; Dusk Wood"
+rig = "rigs/inkcap-toad.rig.toml"
+motions = ["idle", "hop", "spit", "shrink-into-cap", "emerge", "hit"]
+layer = "playfield"
+depth = 0
+pivot = [0.5, 1.0]
+status = "planned"
+notes = "ASK: anatomy and size."
+
+[[asset]]
+id = "ink-blot"
+class = "creature"
+purpose = "The inkcap toad's projectile, and its splash"
+source = "Design doc, creature table"
+layer = "playfield"
+depth = 0
+pivot = [0.5, 0.5]
+states = ["flying", "splash"]
+status = "planned"
+notes = "ASK: painted frames, or drawn in code as a particle."
+
+[[asset]]
+id = "root-crawler"
+class = "creature"
+purpose = "A pale centipede-like root that crawls on walls and ceilings; recoils from light"
+source = "Design doc, creature table; Roots Below"
+rig = "rigs/root-crawler.rig.toml"
+motions = ["crawl-floor", "crawl-wall", "crawl-ceiling", "corner", "recoil", "hit", "freed"]
+layer = "playfield"
+depth = 0
+pivot = [0.5, 1.0]
+status = "planned"
+notes = "ASK: anatomy (segment count), size."
+
+[[asset]]
+id = "spore-puffer"
+class = "creature"
+purpose = "A fungus that bursts into choking spore clouds; the flare burns the spores away"
+source = "Design doc, creature table; Roots Below"
+rig = "rigs/spore-puffer.rig.toml"
+motions = ["rest", "swell", "burst", "recover", "hit", "freed"]
+layer = "playfield"
+depth = 0
+pivot = [0.5, 1.0]
+status = "planned"
+notes = "ASK: anatomy and size; whether the spore cloud is particles (code) or painted."
+
+[[asset]]
+id = "shade-wisp"
+class = "creature"
+purpose = "A Void-flecked shadow that flickers toward the wanderer and drains oil on touch"
+source = "Design doc, creature table; Roots Below"
+motions = ["drift", "flicker", "touch", "freed"]
+layer = "playfield"
+depth = 0
+pivot = [0.5, 0.5]
+status = "planned"
+notes = "ASK: anatomy and size; painted rig, or mostly code (shadow and particles)."
+
+[[asset]]
+id = "void-touch"
+class = "creature"
+purpose = "How Void-touched creatures of the Roots Below look, and the darkness lifting off when freed"
+source = "Design doc, creature table and Open line; DECISIONS.md round 25"
+status = "planned"
+notes = "ASK: a dark overlay drawn in code, or painted variants of each creature."
+
+# ---------------------------------------------------------------- gameplay pieces and props
+
+[[asset]]
+id = "paper-folds"
+class = "prop"
+purpose = "Folded paper the lantern's light unfolds: steps that stand up, bridges that swing down, platforms"
+source = "Design doc, Abilities; src/paper.rs draws them in code today"
+layer = "playfield"
+depth = 0
+states = ["folded", "unfolded"]
+status = "planned"
+notes = "ASK: how many kinds and sizes; painted faces on the code's cards or whole painted pieces."
+
+[[asset]]
+id = "sealed-door"
+class = "prop"
+purpose = "A light-sealed door that opens like a page, and its gold seal"
+source = "Design doc, Abilities; room 4 and others"
+layer = "playfield"
+depth = 0
+states = ["sealed", "open"]
+status = "planned"
+notes = "ASK: its look and size per chapter."
+
+[[asset]]
+id = "paper-wall"
+class = "prop"
+purpose = "A thin paper wall the dash breaks, and its torn pieces"
+source = "Design doc, Abilities; room 9 and others"
+layer = "playfield"
+depth = 0
+states = ["whole", "torn"]
+status = "planned"
+notes = "ASK: size; how many torn pieces."
+
+[[asset]]
+id = "shrine"
+class = "prop"
+purpose = "The save shrine: a Lamplighter's great lamp the wanderer relights"
+source = "Design doc, Look; rooms 8 and 12"
+layer = "playfield"
+depth = 0
+pivot = [0.5, 1.0]
+states = ["unlit", "lit"]
+status = "planned"
+notes = "Lit state: flame and glow are the game's lights (art round 1). ASK: its look and size; one for both chapters or one each."
+
+[[asset]]
+id = "lamp-memory"
+class = "prop"
+purpose = "Six small unlit lamps hidden in the rooms; each gives a glass fragment when lit"
+source = "Design doc, Secrets"
+layer = "playfield"
+depth = 0
+pivot = [0.5, 1.0]
+states = ["unlit", "lit"]
+status = "planned"
+notes = "ASK: one look or six; size."
+
+[[asset]]
+id = "lost-page"
+class = "pickup"
+purpose = "The pickup that gives a power or a special"
+source = "Design doc, Teaching"
+layer = "playfield"
+depth = 0
+pivot = [0.5, 0.5]
+status = "planned"
+notes = "ASK: its pickup look."
+
+[[asset]]
+id = "pickups"
+class = "pickup"
+purpose = "Glass fragment, oil vessel, oil pickup, health pickup, ember, staff upgrade"
+source = "Design doc, NPCs, upgrades and quests"
+layer = "playfield"
+depth = 0
+pivot = [0.5, 0.5]
+status = "planned"
+notes = "Six pieces, one entry each once their looks are answered. ASK: each look; whether embers are painted or particles."
+
+[[asset]]
+id = "dropped-remains"
+class = "pickup"
+purpose = "The oil and embers dropped where Tallow fell"
+source = "Design doc, Combat (its look is Open)"
+layer = "playfield"
+depth = 0
+status = "planned"
+notes = "ASK: its look."
+
+[[asset]]
+id = "wicks"
+class = "pickup"
+purpose = "Slow Burn, Ember Wick, Wide Flare, Mentor's Flame: an icon each, and a world object where found"
+source = "Design doc, NPCs, upgrades and quests"
+status = "planned"
+notes = "Four icons, plus up to three world objects. ASK: their look."
+
+[[asset]]
+id = "spore-vent"
+class = "prop"
+purpose = "Spore updraft vents"
+source = "Design doc, rooms table; room 11"
+layer = "playfield"
+depth = 0
+pivot = [0.5, 1.0]
+status = "planned"
+notes = "The updraft itself is particles (code). ASK: the vent's look."
+
+[[asset]]
+id = "hazards"
+class = "prop"
+purpose = "Hazards beyond creatures (thorns, ink pools or others)"
+source = "Not in the design doc"
+status = "planned"
+notes = "ASK: which, with the room layouts."
+
+# ---------------------------------------------------------------- pages
+
+[[asset]]
+id = "page-opening"
+class = "page"
+purpose = "The opening narrated page: the two siblings at dusk, Ashen tearing Lumen away, her lantern dimming; folds down into room 1"
+source = "Design doc, Premise; DECISIONS.md round 15"
+status = "planned"
+notes = "ASK: one picture or pop-up pieces that fold; how many beats."
+
+[[asset]]
+id = "page-ending"
+class = "page"
+purpose = "The closing narrated page and its tease: Lumen's fading lantern and Ashen shown"
+source = "Design doc, Scope; DECISIONS.md rounds 3 and 17"
+status = "planned"
+notes = "ASK: as for the opening page."
+
+[[asset]]
+id = "pictured-pages"
+class = "page"
+purpose = "One wordless page per power and special, showing the move and its button: paper power, double jump, wall jump, dash, glide, charged swing, lantern throw, light slam"
+source = "Design doc, Teaching"
+status = "planned"
+notes = "Eight pages. ASK: whether the flare gets one; how button glyphs are drawn (they change with keyboard or pad)."
+
+[[asset]]
+id = "page-turn"
+class = "page"
+purpose = "The page curl between chapters, about 1.5 s"
+source = "Design doc, World and rooms; DECISIONS.md round 18"
+status = "planned"
+notes = "ASK: painted art for the page's back, or all code."
+
+[[asset]]
+id = "pages-album"
+class = "interface"
+purpose = "The lost pages album in the pause screen"
+source = "Design doc, Look (Pause)"
+status = "planned"
+notes = "Shows the pictured pages; ASK: its frame's look."
+
+# ---------------------------------------------------------------- interface
+
+[[asset]]
+id = "hud"
+class = "interface"
+purpose = "Glass masks (full, empty), the oil gauge in a little lantern icon, the ember count; top-left, hides when idle"
+source = "Design doc, Look (HUD)"
+layer = "screen"
+states = ["mask-full", "mask-empty"]
+status = "planned"
+notes = "ASK: on-screen sizes."
+
+[[asset]]
+id = "pause"
+class = "interface"
+purpose = "Pause screen panels: resume, return to title, quit; inventory and wicks (two slots, upgrades, embers); settings"
+source = "Design doc, Look (Pause)"
+layer = "screen"
+status = "planned"
+notes = "ASK: panel look."
+
+[[asset]]
+id = "title"
+class = "interface"
+purpose = "A title screen, a logo, a cursor, button prompts"
+source = "Not in the design doc"
+layer = "screen"
+status = "planned"
+notes = "ASK: whether each is wanted; the logo's look. Fonts are not made by the image model: ASK where they come from."
+
+# ---------------------------------------------------------------- environments, chapter 1, the Dusk Wood
+
+[[asset]]
+id = "dusk-wood-cards"
+class = "backdrop"
+purpose = "Sky, far trees, distant trunks, trunks, mound, ground strips, bushes"
+source = "The bar test's ink pieces (src/vignette.rs)"
+recipes = ["bt-ink-sky", "bt-ink-far-trees", "bt-ink-trunk", "bt-ink-mound", "bt-ink-ground", "bt-ink-bush"]
+masters = ["masters/backdrop/bt-ink-sky-1.png", "masters/backdrop/bt-ink-far-trees-1.png", "masters/backdrop/bt-ink-far-trees-2.png", "masters/backdrop/bt-ink-trunk-1.png", "masters/backdrop/bt-ink-mound-1.png", "masters/backdrop/bt-ink-ground-1.png", "masters/backdrop/bt-ink-bush-1.png"]
+layer = "cards"
+status = "kept"
+notes = "Reused. All nine trunks, three ground strips and seven bushes are kept; one of each is listed here. No ink mid trees or near foliage exist (only the earlier style)."
+
+[[asset]]
+id = "dusk-wood-rooms"
+class = "backdrop"
+purpose = "What rooms 1 to 8 need beyond the bar test's pieces: canopy branches, the trunk's inside, the crown, ledges, walls, ceilings, slopes"
+source = "Design doc, rooms table"
+layer = "cards"
+status = "planned"
+notes = "Waits on this session's room layouts (art rounds 1 and 2). ASK: tile and slope approach (painted strips or pieces fitted to the engine's slope tiles)."
+
+[[asset]]
+id = "wickhollow"
+class = "backdrop"
+purpose = "Room 5: a village of paper houses built around old candle-stubs, with the peddler's stall"
+source = "Design doc, rooms table; DECISIONS.md round 18"
+layer = "cards"
+status = "planned"
+notes = "Waits on its layout. ASK: how many houses; whether the candle-stubs are lit."
+
+# ---------------------------------------------------------------- environments, chapter 2, the Roots Below
+
+[[asset]]
+id = "roots-below-cards"
+class = "backdrop"
+purpose = "Ceiling, far, distant, mid and near cards; ground strips; ledges, walls, ceilings, slopes"
+source = "Design doc, Scope and rooms table"
+layer = "cards"
+status = "planned"
+notes = "Place roots-below. ASK: the chapter's look."
+
+[[asset]]
+id = "roots-below-rooms"
+class = "backdrop"
+purpose = "Set pieces of rooms 9 to 13: root cavern, fungus gallery, updraft well, paper falls, the great old lamp"
+source = "Design doc, rooms table"
+layer = "cards"
+status = "planned"
+notes = "Waits on the room layouts. ASK: each room's look."
+
+# ---------------------------------------------------------------- sound (art round 2: in scope, after the pictures)
+
+[[asset]]
+id = "music"
+class = "music"
+purpose = "Themes for the Dusk Wood and the Roots Below (calm and tense), the guardian's fight, the opening and ending pages"
+source = "Design doc, Look (Music): chamber and music box, folk acoustic, ambient and sparse"
+status = "planned"
+notes = "The bar test's calm, tense and bed recipes exist. ASK: how many sections each; whether Wickhollow has its own."
+
+[[asset]]
+id = "sound-effects"
+class = "sound"
+purpose = "Tallow's moves, the staff and lantern, the flare, paper unfolding, doors, pickups, each creature, the guardian, the HUD and pages"
+source = "Design doc, Look (sound effects are Open)"
+status = "planned"
+notes = "The bar test made its effects as synth patches in code. ASK: generated through M15, code patches, or both; and the narrator's voice."
