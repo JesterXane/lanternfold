@@ -275,20 +275,25 @@ impl Map {
         }
         let walk = self.walk();
         // One move a wave, in the decided order, until all are taught.
-        let mut next = 0;
-        for wave in &walk.waves {
+        for (next, wave) in walk.waves.iter().enumerate() {
             if wave.learned == 0 {
                 break;
             }
             if wave.learned != 1 << next {
-                problems.push(format!(
-                    "the walk learns {} together, where {} comes next on its own",
-                    self.names(wave.learned),
-                    self.moves.get(next).map_or("nothing", |s| s.as_str())
-                ));
+                let due = self.moves.get(next).map_or("nothing", |s| s.as_str());
+                problems.push(if wave.learned.count_ones() > 1 {
+                    format!(
+                        "the walk learns {} together, where {due} comes next on its own",
+                        self.names(wave.learned)
+                    )
+                } else {
+                    format!(
+                        "the walk learns {} where {due} comes next",
+                        self.names(wave.learned)
+                    )
+                });
                 break;
             }
-            next += 1;
         }
         let known = walk.waves.iter().fold(0, |set, wave| set | wave.learned);
         if known != all {
