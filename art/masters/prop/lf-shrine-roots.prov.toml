@@ -1,0 +1,417 @@
+format = 1
+asset = "lf-shrine-roots"
+recipe_hash = "0d83519aaa0239bf"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "6aa5da344302d45c55d4a31a19c8f72859dde91af01f2cb50f62b8d7168d6e7f"
+seed = "5217965363380765340"
+gpu_seconds = 43.106
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, soft loose watercolour washes; the same great shrine lamp in exactly the same place and size, the same lantern and plinth shape, but now gripped and half-swallowed by pale knotted roots that climb over the steps and wrap the plinth and coil up around the lantern's collar, the stone darker and damp, the glass dim with a faint teal tint, eerie and old, side-on, on a plain flat light grey background"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, animals, ground, grass, puddle, drop shadow, paper border, white border, moved, different lamp, lit flame, glow, light rays, moss carpet"
+reference = "bd1e9b6ac64a04b56a66eb2e39ce7ea4c4925f3a8ac34be53e0f884a5a4a161f"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "b79755861100962d94eacb641398e544351f8cb860fce0dcb8ae5d37228c97e8"
+seed = "5033691705296153935"
+gpu_seconds = 41.684
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, soft loose watercolour washes; the same great shrine lamp in exactly the same place and size, the same lantern and plinth shape, but now gripped and half-swallowed by pale knotted roots that climb over the steps and wrap the plinth and coil up around the lantern's collar, the stone darker and damp, the glass dim with a faint teal tint, eerie and old, side-on, on a plain flat light grey background"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, animals, ground, grass, puddle, drop shadow, paper border, white border, moved, different lamp, lit flame, glow, light rays, moss carpet"
+reference = "bd1e9b6ac64a04b56a66eb2e39ce7ea4c4925f3a8ac34be53e0f884a5a4a161f"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "484b3e607f6c88df4123a5e00ee0c0103e3ec4aac84227741e74ec14ce8ab29d"
+seed = "5676538770213737161"
+gpu_seconds = 41.544
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, soft loose watercolour washes; the same great shrine lamp in exactly the same place and size, the same lantern and plinth shape, but now gripped and half-swallowed by pale knotted roots that climb over the steps and wrap the plinth and coil up around the lantern's collar, the stone darker and damp, the glass dim with a faint teal tint, eerie and old, side-on, on a plain flat light grey background"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, animals, ground, grass, puddle, drop shadow, paper border, white border, moved, different lamp, lit flame, glow, light rays, moss carpet"
+reference = "bd1e9b6ac64a04b56a66eb2e39ce7ea4c4925f3a8ac34be53e0f884a5a4a161f"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "6aa5da344302d45c55d4a31a19c8f72859dde91af01f2cb50f62b8d7168d6e7f"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 85386215.0
+lightness_low = 0.1037581289476966
+lightness_high = 0.9489545628444963
+chroma_high = 0.08164695411328651
+pure_black = 0.00023489740117886712
+pure_white = 0.0
+share_within = 0.9591692288971938
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "6aa5da344302d45c55d4a31a19c8f72859dde91af01f2cb50f62b8d7168d6e7f"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.44162053632864545
+masters_hash = "e0a28e1f8ac893c6"
+nearest = "lf-shrine-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "6aa5da344302d45c55d4a31a19c8f72859dde91af01f2cb50f62b8d7168d6e7f"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.020940523010652246
+compared = 0.9629978658100079
+lightness = 0.13030915003159577
+distance = 0.22587220385565754
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "6aa5da344302d45c55d4a31a19c8f72859dde91af01f2cb50f62b8d7168d6e7f"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 336302.0
+box_width = 956.0
+box_height = 944.0
+fill = 0.372648659669527
+feet_line = 1001.0
+edge_touch = 0.0
+stray = 0.0005857830164554478
+pieces = 12.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "6aa5da344302d45c55d4a31a19c8f72859dde91af01f2cb50f62b8d7168d6e7f"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.6697080291970803
+cast_hash = "b46019ff0dc6aa11"
+nearest = "lf-shrine-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "6aa5da344302d45c55d4a31a19c8f72859dde91af01f2cb50f62b8d7168d6e7f"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.5784427943972344
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "b79755861100962d94eacb641398e544351f8cb860fce0dcb8ae5d37228c97e8"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 65237035.0
+lightness_low = 0.07833394224883737
+lightness_high = 0.9129619065209478
+chroma_high = 0.09308101456381285
+pure_black = 0.0022323516082544217
+pure_white = 1.839445952747546e-7
+share_within = 0.9504061918203364
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "b79755861100962d94eacb641398e544351f8cb860fce0dcb8ae5d37228c97e8"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.518412546151025
+masters_hash = "e0a28e1f8ac893c6"
+nearest = "lf-shrine-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "b79755861100962d94eacb641398e544351f8cb860fce0dcb8ae5d37228c97e8"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.025527386399458528
+compared = 0.9907958237731718
+lightness = 0.15972847042375743
+distance = 0.2610037447881728
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "b79755861100962d94eacb641398e544351f8cb860fce0dcb8ae5d37228c97e8"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 256998.0
+box_width = 726.0
+box_height = 893.0
+fill = 0.39640731863067197
+feet_line = 950.0
+edge_touch = 0.0
+stray = 8.949485988217807e-5
+pieces = 3.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "b79755861100962d94eacb641398e544351f8cb860fce0dcb8ae5d37228c97e8"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.7846924177396281
+cast_hash = "b46019ff0dc6aa11"
+nearest = "lf-shrine-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "b79755861100962d94eacb641398e544351f8cb860fce0dcb8ae5d37228c97e8"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.48476873465037995
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "484b3e607f6c88df4123a5e00ee0c0103e3ec4aac84227741e74ec14ce8ab29d"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 68969055.0
+lightness_low = 0.0822199192460426
+lightness_high = 0.9077673672162205
+chroma_high = 0.0932022247033965
+pure_black = 0.0010214146039843521
+pure_white = 0.0
+share_within = 0.9485035716380339
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "484b3e607f6c88df4123a5e00ee0c0103e3ec4aac84227741e74ec14ce8ab29d"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.47839953067541796
+masters_hash = "e0a28e1f8ac893c6"
+nearest = "lf-shrine-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "484b3e607f6c88df4123a5e00ee0c0103e3ec4aac84227741e74ec14ce8ab29d"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.021894572863148554
+compared = 0.9863785786941872
+lightness = 0.16396441875772405
+distance = 0.270212173461831
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "484b3e607f6c88df4123a5e00ee0c0103e3ec4aac84227741e74ec14ce8ab29d"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 271729.0
+box_width = 695.0
+box_height = 909.0
+fill = 0.4301176880277956
+feet_line = 966.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "484b3e607f6c88df4123a5e00ee0c0103e3ec4aac84227741e74ec14ce8ab29d"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.7498277050310131
+cast_hash = "b46019ff0dc6aa11"
+nearest = "lf-shrine-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "484b3e607f6c88df4123a5e00ee0c0103e3ec4aac84227741e74ec14ce8ab29d"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.49131168814491877
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 0
+tile = 18
+sheet = "round-19"
+
+[[event]]
+kind = "rejected"
+actor = "owner"
+date = "2026-11-18"
+variant = 0
+sheet = "round-19"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 1
+tile = 19
+sheet = "round-19"
+
+[[event]]
+kind = "rejected"
+actor = "owner"
+date = "2026-11-18"
+variant = 1
+sheet = "round-19"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 2
+tile = 20
+sheet = "round-19"
+
+[[event]]
+kind = "selected"
+actor = "owner"
+date = "2026-11-18"
+variant = 2
+sheet = "round-19"
+master = "lf-shrine-roots-1.png"
