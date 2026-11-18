@@ -1,0 +1,548 @@
+format = 1
+asset = "lf-forest-snail"
+recipe_hash = "5842261ca62bdbd0"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-17"
+variant = 0
+file = "v000.png"
+sha256 = "3cb339c8f3654a8cca4794040a938bd29bf86896bc844fd523caf6b494b74ab0"
+seed = "11367692190056498571"
+gpu_seconds = 26.212
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game character art, of one small gentle snail made of folded and cut paper, a spiral shell of curled paper with faint ink patterns, a soft paper body, two little eye stalks, a tiny lantern-like dewdrop on its shell, full body, seen exactly from the side, at rest, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, paper border, white border, ground, puddle, multiple creatures, people, front view, top view"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-17"
+variant = 1
+file = "v001.png"
+sha256 = "14d680fab93e7f134661c05b059b5de1fc7f54bfa5e6051778d22b45a67b3686"
+seed = "6410563084096493809"
+gpu_seconds = 25.427
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game character art, of one small gentle snail made of folded and cut paper, a spiral shell of curled paper with faint ink patterns, a soft paper body, two little eye stalks, a tiny lantern-like dewdrop on its shell, full body, seen exactly from the side, at rest, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, paper border, white border, ground, puddle, multiple creatures, people, front view, top view"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-17"
+variant = 2
+file = "v002.png"
+sha256 = "1d1bb2cdf331b80850bf65ed109f561adee8982df24aa4315646c90018f103a9"
+seed = "4634002420948770056"
+gpu_seconds = 24.72
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game character art, of one small gentle snail made of folded and cut paper, a spiral shell of curled paper with faint ink patterns, a soft paper body, two little eye stalks, a tiny lantern-like dewdrop on its shell, full body, seen exactly from the side, at rest, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, paper border, white border, ground, puddle, multiple creatures, people, front view, top view"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-17"
+variant = 3
+file = "v003.png"
+sha256 = "1f71aa2a3280f9805ac16828876c5ab758f951b1a688cc05c1826d9db7a5bdd9"
+seed = "12921517805468424357"
+gpu_seconds = 38.135
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game character art, of one small gentle snail made of folded and cut paper, a spiral shell of curled paper with faint ink patterns, a soft paper body, two little eye stalks, a tiny lantern-like dewdrop on its shell, full body, seen exactly from the side, at rest, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, paper border, white border, ground, puddle, multiple creatures, people, front view, top view"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 0
+file = "v000.png"
+sha256 = "3cb339c8f3654a8cca4794040a938bd29bf86896bc844fd523caf6b494b74ab0"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 33291863.0
+lightness_low = 0.07822119998960246
+lightness_high = 0.9296345045056887
+chroma_high = 0.10977952569429356
+pure_black = 0.002304467010452374
+pure_white = 0.0
+share_within = 0.9603887892966518
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 0
+file = "v000.png"
+sha256 = "3cb339c8f3654a8cca4794040a938bd29bf86896bc844fd523caf6b494b74ab0"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.2841315554497255
+masters_hash = "d1b676c43f2052dd"
+nearest = "lf-root-crawler-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 0
+file = "v000.png"
+sha256 = "3cb339c8f3654a8cca4794040a938bd29bf86896bc844fd523caf6b494b74ab0"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.012879783867907902
+compared = 0.9999930036008134
+lightness = 0.08617164754499766
+distance = 0.273601225965893
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 0
+file = "v000.png"
+sha256 = "3cb339c8f3654a8cca4794040a938bd29bf86896bc844fd523caf6b494b74ab0"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 131021.0
+box_width = 618.0
+box_height = 335.0
+fill = 0.6328599719847365
+feet_line = 693.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 0
+file = "v000.png"
+sha256 = "3cb339c8f3654a8cca4794040a938bd29bf86896bc844fd523caf6b494b74ab0"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.6773813530797711
+cast_hash = "b6174142ac681661"
+nearest = "thorn-beetle-far-rear-lower-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 0
+file = "v000.png"
+sha256 = "3cb339c8f3654a8cca4794040a938bd29bf86896bc844fd523caf6b494b74ab0"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6254668057022916
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 1
+file = "v001.png"
+sha256 = "14d680fab93e7f134661c05b059b5de1fc7f54bfa5e6051778d22b45a67b3686"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 52057360.0
+lightness_low = 0.04822112978682869
+lightness_high = 0.947931660797914
+chroma_high = 0.10966298557960792
+pure_black = 0.004320599431089091
+pure_white = 0.0
+share_within = 0.9555308221546387
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 1
+file = "v001.png"
+sha256 = "14d680fab93e7f134661c05b059b5de1fc7f54bfa5e6051778d22b45a67b3686"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.23826735935626087
+masters_hash = "d1b676c43f2052dd"
+nearest = "lf-tallow-cloak-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 1
+file = "v001.png"
+sha256 = "14d680fab93e7f134661c05b059b5de1fc7f54bfa5e6051778d22b45a67b3686"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.008360950305585991
+compared = 0.9999977024645662
+lightness = 0.08977161945740696
+distance = 0.40922676875745384
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 1
+file = "v001.png"
+sha256 = "14d680fab93e7f134661c05b059b5de1fc7f54bfa5e6051778d22b45a67b3686"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 204861.0
+box_width = 662.0
+box_height = 440.0
+fill = 0.7033129634715738
+feet_line = 756.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 1
+file = "v001.png"
+sha256 = "14d680fab93e7f134661c05b059b5de1fc7f54bfa5e6051778d22b45a67b3686"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.7631205673758865
+cast_hash = "b6174142ac681661"
+nearest = "lf-root-wall-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 1
+file = "v001.png"
+sha256 = "14d680fab93e7f134661c05b059b5de1fc7f54bfa5e6051778d22b45a67b3686"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6034385890583894
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 2
+file = "v002.png"
+sha256 = "1d1bb2cdf331b80850bf65ed109f561adee8982df24aa4315646c90018f103a9"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 53399792.0
+lightness_low = 0.09023419347569528
+lightness_high = 0.9586523513085189
+chroma_high = 0.1269162401491516
+pure_black = 0.0012949675908849982
+pure_white = 0.0
+share_within = 0.9059223301843573
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 2
+file = "v002.png"
+sha256 = "1d1bb2cdf331b80850bf65ed109f561adee8982df24aa4315646c90018f103a9"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.25986422222268585
+masters_hash = "d1b676c43f2052dd"
+nearest = "lf-root-crawler-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 2
+file = "v002.png"
+sha256 = "1d1bb2cdf331b80850bf65ed109f561adee8982df24aa4315646c90018f103a9"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.009622546844377222
+compared = 1.0
+lightness = 0.1964124537823454
+distance = 0.28583921367093706
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 2
+file = "v002.png"
+sha256 = "1d1bb2cdf331b80850bf65ed109f561adee8982df24aa4315646c90018f103a9"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 210150.0
+box_width = 747.0
+box_height = 518.0
+fill = 0.5430990370749407
+feet_line = 802.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 2
+file = "v002.png"
+sha256 = "1d1bb2cdf331b80850bf65ed109f561adee8982df24aa4315646c90018f103a9"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.640295358649789
+cast_hash = "b6174142ac681661"
+nearest = "bt-ink-bush-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 2
+file = "v002.png"
+sha256 = "1d1bb2cdf331b80850bf65ed109f561adee8982df24aa4315646c90018f103a9"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6591613373338088
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 3
+file = "v003.png"
+sha256 = "1f71aa2a3280f9805ac16828876c5ab758f951b1a688cc05c1826d9db7a5bdd9"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 46118307.0
+lightness_low = 0.04381180397263885
+lightness_high = 0.931704006514179
+chroma_high = 0.13136637673252005
+pure_black = 0.005291369433834594
+pure_white = 0.0
+share_within = 0.9380333063830812
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 3
+file = "v003.png"
+sha256 = "1f71aa2a3280f9805ac16828876c5ab758f951b1a688cc05c1826d9db7a5bdd9"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.2576762328236856
+masters_hash = "d1b676c43f2052dd"
+nearest = "lf-root-crawler-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 3
+file = "v003.png"
+sha256 = "1f71aa2a3280f9805ac16828876c5ab758f951b1a688cc05c1826d9db7a5bdd9"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.010702843016331887
+compared = 0.9997042121406735
+lightness = 0.08868951922660501
+distance = 0.2784351870509564
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 3
+file = "v003.png"
+sha256 = "1f71aa2a3280f9805ac16828876c5ab758f951b1a688cc05c1826d9db7a5bdd9"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 181534.0
+box_width = 555.0
+box_height = 430.0
+fill = 0.7606704378797402
+feet_line = 767.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 3
+file = "v003.png"
+sha256 = "1f71aa2a3280f9805ac16828876c5ab758f951b1a688cc05c1826d9db7a5bdd9"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.7955153260645957
+cast_hash = "b6174142ac681661"
+nearest = "thorn-beetle-near-rear-lower-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 3
+file = "v003.png"
+sha256 = "1f71aa2a3280f9805ac16828876c5ab758f951b1a688cc05c1826d9db7a5bdd9"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6122867394396606
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 0
+tile = 20
+sheet = "round-8"
+
+[[event]]
+kind = "selected"
+actor = "owner"
+date = "2026-11-18"
+variant = 0
+sheet = "round-8"
+master = "lf-forest-snail-1.png"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 1
+tile = 21
+sheet = "round-8"
+
+[[event]]
+kind = "rejected"
+actor = "owner"
+date = "2026-11-18"
+variant = 1
+sheet = "round-8"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 2
+tile = 22
+sheet = "round-8"
+
+[[event]]
+kind = "rejected"
+actor = "owner"
+date = "2026-11-18"
+variant = 2
+sheet = "round-8"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 3
+tile = 23
+sheet = "round-8"
+
+[[event]]
+kind = "rejected"
+actor = "owner"
+date = "2026-11-18"
+variant = 3
+sheet = "round-8"

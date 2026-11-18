@@ -1,0 +1,6 @@
+# Tallow's cape-hanging edits, shown again (DECISIONS.md, 2026-11-17, "The art session, round 9").
+format = 1
+id = "tallow-cape"
+title = "Tallow, cape hanging: keep one (his base body and cloth are cut from it)"
+per_recipe = 3
+recipes = ["lf-tallow-dressed"]

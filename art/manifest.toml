@@ -49,37 +49,43 @@ id = "peddler"
 class = "character"
 purpose = "The paper-craft peddler, a folded-paper creature with a pack of goods who mimes haggling"
 source = "Design doc, NPCs; room 5, Wickhollow"
+recipes = ["lf-peddler", "lf-peddler-round"]
+masters = ["character/lf-peddler-round-1.png", "character/lf-peddler-round-2.png"]
 rig = "rigs/peddler.rig.toml"
 motions = ["idle", "haggle", "show-goods", "react"]
 layer = "playfield"
 depth = 0
 pivot = [0.5, 1.0]
-status = "planned"
-notes = "ASK: his look and size; his stall (see wickhollow-stall)."
+status = "kept"
+notes = "Look kept (DECISIONS round 9): the rig is lf-peddler-round-1; -2 is kept but unused. ASK: his size in the room; his stall (see wickhollow-stall)."
 
 [[asset]]
 id = "fellow-lamplighter"
 class = "character"
 purpose = "The fellow Lamplighter: mimes hints and lore"
 source = "Design doc, NPCs; room 5, Wickhollow only"
+recipes = ["lf-fellow-lamplighter"]
+masters = ["character/lf-fellow-lamplighter-1.png", "character/lf-fellow-lamplighter-2.png"]
 rig = "rigs/fellow-lamplighter.rig.toml"
 motions = ["idle", "point", "mime-hint", "mime-lore", "react"]
 layer = "playfield"
 depth = 0
 pivot = [0.5, 1.0]
-status = "planned"
-notes = "ASK: their look and size."
+status = "kept"
+notes = "Look kept (DECISIONS round 9): the rig is lf-fellow-lamplighter-1; -2 is kept but unused. ASK: size in the room."
 
 [[asset]]
 id = "forest-folk"
 class = "character"
 purpose = "Small paper creatures of the Dusk Wood living their routines (Living Minds)"
 source = "Design doc, NPCs; Wickhollow and the Dusk Wood"
+recipes = ["lf-forest-mouse", "lf-forest-snail", "lf-forest-bird"]
+masters = ["character/lf-forest-mouse-1.png", "character/lf-forest-snail-1.png", "character/lf-forest-bird-1.png"]
 layer = "playfield"
 depth = 0
 pivot = [0.5, 1.0]
-status = "planned"
-notes = "ASK: how many kinds and what they are; their routines' motions; sizes. One entry per kind once answered."
+status = "kept"
+notes = "Three kinds kept (DECISIONS rounds 8 and 9): a mouse carrying twigs, a snail, a bird. ASK: their routines' motions; sizes."
 
 [[asset]]
 id = "lumen"
