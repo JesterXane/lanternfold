@@ -1,0 +1,26 @@
+format = 1
+asset = "guardian-body-torso"
+recipe_hash = "637575b4563ffc07"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "guardian-body-torso-1.png"
+sha256 = "dcdcc4b210645ff5a54037552a32efd9792fa7730a8818a6928c4577fdf194e0"
+from = "masters/character/lf-guardian-body-1.png"
+from_sha256 = "2f141a9473adbae04274c7af4c0085728fef75af960b269a17b613bb0cedf198"
+rig = "guardian-body"
+part = "torso"
+crop = [477, 367, 196, 276]
+scale = 3
+outline = [[496, 383], [660, 383], [664, 520], [657, 627], [498, 627], [493, 500]]
+extend = []

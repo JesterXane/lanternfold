@@ -1,0 +1,26 @@
+format = 1
+asset = "guardian-body-near-shin"
+recipe_hash = "637575b4563ffc07"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "guardian-body-near-shin-1.png"
+sha256 = "b8b2275e9c06459ee29bdbea9d722888f65972817cbf53f0faf05f2f84a1d82b"
+from = "masters/character/lf-guardian-body-1.png"
+from_sha256 = "2f141a9473adbae04274c7af4c0085728fef75af960b269a17b613bb0cedf198"
+rig = "guardian-body"
+part = "near-shin"
+crop = [540, 752, 105, 166]
+scale = 6
+outline = [[556, 768], [630, 768], [628, 902], [560, 902]]
+extend = []

@@ -1,0 +1,26 @@
+format = 1
+asset = "guardian-body-near-foot"
+recipe_hash = "637575b4563ffc07"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "guardian-body-near-foot-1.png"
+sha256 = "4ee5117019512e2bcb38ae3bfd9734c01c813b6c16c1bb88df0aa2984cf59b3d"
+from = "masters/character/lf-guardian-body-1.png"
+from_sha256 = "2f141a9473adbae04274c7af4c0085728fef75af960b269a17b613bb0cedf198"
+rig = "guardian-body"
+part = "near-foot"
+crop = [540, 869, 112, 117]
+scale = 8
+outline = [[556, 885], [630, 885], [642, 935], [640, 970], [556, 970]]
+extend = []

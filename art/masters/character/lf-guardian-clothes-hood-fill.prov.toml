@@ -1,0 +1,385 @@
+format = 1
+asset = "lf-guardian-clothes-hood-fill"
+recipe_hash = "217108c60af8e395"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "0db6f609195cc705774c6fea75d79dd6829ec3de27b732c65b7a5e4ce0910ca3"
+seed = "17977865799938647503"
+gpu_seconds = 21.598
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, plain pale green hood cloth with soft watercolour washes, the same hood continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, woman, man, face, head, hair, eyes, neck, body, arm, hand, fingers, skin, silhouette, outline drawing, sketch lines, new shapes"
+reference = "3f82d366b6732239a9af519ede18d8103177dc23ed878609e710e34ff563a59d"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 816
+height = 896
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "a60dbf8e403a4a5da4d86cb01a9b842a211df8642db218f2915baf36e8052825"
+seed = "7057525434486739682"
+gpu_seconds = 13.726
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, plain pale green hood cloth with soft watercolour washes, the same hood continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, woman, man, face, head, hair, eyes, neck, body, arm, hand, fingers, skin, silhouette, outline drawing, sketch lines, new shapes"
+reference = "3f82d366b6732239a9af519ede18d8103177dc23ed878609e710e34ff563a59d"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 816
+height = 896
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "ce68d6e96dbee515ba819d2c261c4c286ae5311df35174dfabe8c495d707165c"
+seed = "9532813398967629295"
+gpu_seconds = 13.747
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, plain pale green hood cloth with soft watercolour washes, the same hood continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, woman, man, face, head, hair, eyes, neck, body, arm, hand, fingers, skin, silhouette, outline drawing, sketch lines, new shapes"
+reference = "3f82d366b6732239a9af519ede18d8103177dc23ed878609e710e34ff563a59d"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 816
+height = 896
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "0db6f609195cc705774c6fea75d79dd6829ec3de27b732c65b7a5e4ce0910ca3"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 103264800.0
+lightness_low = 0.0
+lightness_high = 0.9583055317257805
+chroma_high = 0.10355671408724983
+pure_black = 0.013255630185697352
+pure_white = 9.877518767285658e-6
+share_within = 0.928264519952588
+findings = ["fail palette.no_pure_black: 1.33% of the image is pure black (#000000), above the 1.02% `palette.no_pure_black` allows"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "0db6f609195cc705774c6fea75d79dd6829ec3de27b732c65b7a5e4ce0910ca3"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.965261304240684
+masters_hash = "b154299105523c5f"
+nearest = "guardian-clothes-hood-2.png"
+findings = ["report near_duplicate: nearly the same as `guardian-clothes-hood-2.png`: similarity 0.965, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "0db6f609195cc705774c6fea75d79dd6829ec3de27b732c65b7a5e4ce0910ca3"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.007398261556696957
+compared = 1.0
+lightness = 0.03971197054917641
+distance = 0.06332167500575954
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "0db6f609195cc705774c6fea75d79dd6829ec3de27b732c65b7a5e4ce0910ca3"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 404960.0
+box_width = 680.0
+box_height = 760.0
+fill = 0.7835913312693499
+feet_line = 824.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 816 by 896", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "0db6f609195cc705774c6fea75d79dd6829ec3de27b732c65b7a5e4ce0910ca3"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.8539823008849557
+cast_hash = "9b235025aea2364d"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "0db6f609195cc705774c6fea75d79dd6829ec3de27b732c65b7a5e4ce0910ca3"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6349964860020078
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "a60dbf8e403a4a5da4d86cb01a9b842a211df8642db218f2915baf36e8052825"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 103264800.0
+lightness_low = 0.0
+lightness_high = 0.9578814950207438
+chroma_high = 0.10355671408724983
+pure_black = 0.012564203871987357
+pure_white = 0.0
+share_within = 0.929190537337021
+findings = ["fail palette.no_pure_black: 1.26% of the image is pure black (#000000), above the 1.02% `palette.no_pure_black` allows"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "a60dbf8e403a4a5da4d86cb01a9b842a211df8642db218f2915baf36e8052825"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.9788065402790768
+masters_hash = "b154299105523c5f"
+nearest = "guardian-clothes-hood-2.png"
+findings = ["report near_duplicate: nearly the same as `guardian-clothes-hood-2.png`: similarity 0.979, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "a60dbf8e403a4a5da4d86cb01a9b842a211df8642db218f2915baf36e8052825"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.007398261556696957
+compared = 1.0
+lightness = 0.03429263681683126
+distance = 0.05380650133261668
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "a60dbf8e403a4a5da4d86cb01a9b842a211df8642db218f2915baf36e8052825"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 404960.0
+box_width = 680.0
+box_height = 760.0
+fill = 0.7835913312693499
+feet_line = 824.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 816 by 896", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "a60dbf8e403a4a5da4d86cb01a9b842a211df8642db218f2915baf36e8052825"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.8539823008849557
+cast_hash = "9b235025aea2364d"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "a60dbf8e403a4a5da4d86cb01a9b842a211df8642db218f2915baf36e8052825"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6293051141904754
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "ce68d6e96dbee515ba819d2c261c4c286ae5311df35174dfabe8c495d707165c"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 103264800.0
+lightness_low = 0.0
+lightness_high = 0.9578814950207438
+chroma_high = 0.10355671408724983
+pure_black = 0.012564203871987357
+pure_white = 0.0
+share_within = 0.9291979454760964
+findings = ["fail palette.no_pure_black: 1.26% of the image is pure black (#000000), above the 1.02% `palette.no_pure_black` allows"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "ce68d6e96dbee515ba819d2c261c4c286ae5311df35174dfabe8c495d707165c"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.9777793566334062
+masters_hash = "b154299105523c5f"
+nearest = "guardian-clothes-hood-2.png"
+findings = ["report near_duplicate: nearly the same as `guardian-clothes-hood-2.png`: similarity 0.978, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "ce68d6e96dbee515ba819d2c261c4c286ae5311df35174dfabe8c495d707165c"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.007398261556696957
+compared = 1.0
+lightness = 0.03443691970391398
+distance = 0.0546945358029552
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "ce68d6e96dbee515ba819d2c261c4c286ae5311df35174dfabe8c495d707165c"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 404960.0
+box_width = 680.0
+box_height = 760.0
+fill = 0.7835913312693499
+feet_line = 824.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 816 by 896", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "ce68d6e96dbee515ba819d2c261c4c286ae5311df35174dfabe8c495d707165c"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.8539823008849557
+cast_hash = "9b235025aea2364d"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "ce68d6e96dbee515ba819d2c261c4c286ae5311df35174dfabe8c495d707165c"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6345726652567333
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "picked"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+master = "lf-guardian-clothes-hood-fill-1.png"
+why = "Builder's pick (owner: the builder picks fills): the hood continues under the sleeve's top; least grey left."

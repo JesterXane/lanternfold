@@ -36,13 +36,15 @@ id = "guardian"
 class = "character"
 purpose = "The guardian, an aged father-like trainer Lamplighter: the boss of room 13"
 source = "Design doc, Creatures, boss and finale; room 13, The Old Lamp"
-rig = "rigs/guardian.rig.toml"
+recipes = ["lf-guardian-robed", "lf-guardian-body", "lf-guardian-dressed"]
+masters = ["masters/character/lf-guardian-robed-1.png", "masters/character/lf-guardian-robed-2.png", "masters/character/lf-guardian-body-1.png", "masters/character/lf-guardian-dressed-1.png"]
+rig = ["rigs/guardian-body.rig.toml", "rigs/guardian-clothes.rig.toml"]
 layer = "playfield"
 depth = 0
 pivot = [0.5, 1.0]
 states = ["rest"]
-status = "planned"
-notes = "ASK: his look, his weapon or lantern, his attacks and tells (one escalating fight), the yield and gift-giving motion, his size."
+status = "kept"
+notes = "The robed look, take 3 (art round 8), his lantern pole; built as Tallow was (round 13): base body (round 14) and robe repainted far arm down (round 15), rigged as guardian-body (13 parts) and guardian-clothes (9 parts, robe bands and lining as cloth), cut, filled (builder's picks). ASK: his attacks and tells (one escalating fight), the yield and gift-giving motion, his size."
 
 [[asset]]
 id = "peddler"

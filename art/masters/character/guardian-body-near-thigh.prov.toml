@@ -1,0 +1,26 @@
+format = 1
+asset = "guardian-body-near-thigh"
+recipe_hash = "637575b4563ffc07"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "guardian-body-near-thigh-1.png"
+sha256 = "6b17b533ba1c4de0853b8b9773511f8d4922fe629dfeb12790dc923cba42d1e6"
+from = "masters/character/lf-guardian-body-1.png"
+from_sha256 = "2f141a9473adbae04274c7af4c0085728fef75af960b269a17b613bb0cedf198"
+rig = "guardian-body"
+part = "near-thigh"
+crop = [527, 596, 123, 210]
+scale = 4
+outline = [[543, 612], [634, 612], [632, 785], [552, 790]]
+extend = []

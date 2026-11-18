@@ -1,0 +1,26 @@
+format = 1
+asset = "guardian-body-pole"
+recipe_hash = "637575b4563ffc07"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "guardian-body-pole-1.png"
+sha256 = "d556dd318ffa0a4135d9a0ed6630e6fea916e3d2844d073f8b10d30f8086a8d6"
+from = "masters/character/lf-guardian-body-1.png"
+from_sha256 = "2f141a9473adbae04274c7af4c0085728fef75af960b269a17b613bb0cedf198"
+rig = "guardian-body"
+part = "pole"
+crop = [309, 33, 211, 941]
+scale = 1
+outline = [[318, 43], [507, 43], [507, 332], [442, 332], [444, 964], [394, 964], [396, 332], [318, 332]]
+extend = []
