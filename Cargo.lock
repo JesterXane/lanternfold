@@ -492,6 +492,7 @@ dependencies = [
  "engine-extract",
  "engine-map",
  "engine-physics",
+ "engine-platformer",
  "engine-render",
 ]
 

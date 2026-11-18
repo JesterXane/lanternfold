@@ -1195,6 +1195,7 @@ impl Ctx<'_> {
             jump_pressed: jump,
             jump_held: held(Action::Jump),
             dash_pressed: playing && input.presses(Action::Dash) > 0,
+            climb: 0.0,
         };
         let hero = &mut w.hero;
         let before = hero.vel.0;
