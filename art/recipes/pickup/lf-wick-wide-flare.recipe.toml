@@ -1,0 +1,26 @@
+# A pickup (DECISIONS.md, 2026-11-18, "The art session", round 22). No glow is painted; the game adds
+# it. The owner keeps.
+format = 1
+id = "lf-wick-wide-flare"
+kind = "image"
+class = "pickup"
+place = "dusk-forest"
+route = "model"
+brief = "The Wide Flare wick: a broad flat wick splayed open like a fan. Each take a different one."
+seed = 12901
+gpu_seconds = 60
+
+[model]
+workflow = "templates/flux2-klein-base-4b-cutout.api.json"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game art, a single broad flat lantern wick of woven cream cotton, splayed open at its top like a little fan, set in a wide flat brass burner collar, side-on, centred, small in the frame, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, hands, ground, grass, puddle, drop shadow, paper border, white border, glow halo, light rays, sparkles, candle, flame, fire, multiple wicks"
+width = 1024
+height = 1024
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }
