@@ -24,6 +24,18 @@ macro_rules! creature_art {
     };
 }
 
+/// Part `$id` of character rig `$rig`, embedded, as [`creature_art!`] but under `masters/character/`.
+macro_rules! npc_art {
+    ($rig:literal, $id:literal, $picture:literal) => {
+        crate::cutout::PartArt::new(
+            $id,
+            &include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"), "/art/", $picture))[..],
+            &include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"), "/art/rigs/", $rig, "-", $id, ".mask.png"))[..],
+            include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/art/masters/character/", $rig, "-", $id, ".prov.toml")),
+        )
+    };
+}
+
 /// A creature: its rig file's id, its rig, and its texture ids' start.
 pub struct Creature {
     pub id: &'static str,
@@ -126,14 +138,124 @@ pub static WISP: LazyLock<Rig> = LazyLock::new(|| {
     .unwrap_or_else(|e| panic!("the shade wisp's rig: {e}"))
 });
 
+/// The fellow lamplighter's rig (rigid pieces, art round 16; keyed only where its fills' ground shows and no paint is paper-pale).
+pub static LAMPLIGHTER: LazyLock<Rig> = LazyLock::new(|| {
+    Rig::read(
+        "fellow-lamplighter",
+        (422.0, 973.0),
+        7_700,
+        vec![RigFile::new(
+            rig_file!("fellow-lamplighter"),
+            vec![
+                npc_art!("fellow-lamplighter", "head", "masters/character/lf-fellow-lamplighter-head-fill-1.png"),
+                npc_art!("fellow-lamplighter", "body", "masters/character/lf-fellow-lamplighter-body-fill-1.png").keying_ground(),
+                npc_art!("fellow-lamplighter", "cloak-upper", "masters/character/lf-fellow-lamplighter-cloak-upper-fill-1.png"),
+                npc_art!("fellow-lamplighter", "cloak-lower", "masters/character/lf-fellow-lamplighter-cloak-lower-fill-1.png"),
+                npc_art!("fellow-lamplighter", "satchel", "masters/character/lf-fellow-lamplighter-satchel-fill-1.png"),
+                npc_art!("fellow-lamplighter", "near-arm", "masters/character/fellow-lamplighter-near-arm-1.png"),
+                npc_art!("fellow-lamplighter", "lantern", "masters/character/lf-fellow-lamplighter-lantern-fill-1.png"),
+                npc_art!("fellow-lamplighter", "far-arm", "masters/character/lf-fellow-lamplighter-far-arm-fill-1.png"),
+                npc_art!("fellow-lamplighter", "stick", "masters/character/lf-fellow-lamplighter-stick-fill-1.png").keying_ground(),
+            ],
+        )],
+    )
+    .unwrap_or_else(|e| panic!("the fellow lamplighter's rig: {e}"))
+});
+
+/// The peddler round's rig (rigid pieces, art round 16; keyed only where its fills' ground shows and no paint is paper-pale).
+pub static PEDDLER: LazyLock<Rig> = LazyLock::new(|| {
+    Rig::read(
+        "peddler-round",
+        (576.0, 783.0),
+        7_730,
+        vec![RigFile::new(
+            rig_file!("peddler-round"),
+            vec![
+                npc_art!("peddler-round", "body", "masters/character/lf-peddler-round-body-fill-1.png"),
+                npc_art!("peddler-round", "near-hand", "masters/character/peddler-round-near-hand-1.png"),
+                npc_art!("peddler-round", "far-hand", "masters/character/lf-peddler-round-far-hand-fill-1.png"),
+                npc_art!("peddler-round", "near-leg", "masters/character/peddler-round-near-leg-1.png"),
+                npc_art!("peddler-round", "far-leg", "masters/character/lf-peddler-round-far-leg-fill-1.png"),
+                npc_art!("peddler-round", "pack", "masters/character/lf-peddler-round-pack-fill-1.png"),
+            ],
+        )],
+    )
+    .unwrap_or_else(|e| panic!("the peddler round's rig: {e}"))
+});
+
+/// The forest mouse's rig (rigid pieces, art round 16; keyed only where its fills' ground shows and no paint is paper-pale).
+pub static MOUSE: LazyLock<Rig> = LazyLock::new(|| {
+    Rig::read(
+        "forest-mouse",
+        (563.0, 915.0),
+        7_760,
+        vec![RigFile::new(
+            rig_file!("forest-mouse"),
+            vec![
+                npc_art!("forest-mouse", "body", "masters/character/lf-forest-mouse-body-fill-1.png"),
+                npc_art!("forest-mouse", "head", "masters/character/lf-forest-mouse-head-fill-1.png"),
+                npc_art!("forest-mouse", "twigs", "masters/character/forest-mouse-twigs-1.png"),
+                npc_art!("forest-mouse", "near-leg", "masters/character/lf-forest-mouse-near-leg-fill-1.png").keying_ground(),
+                npc_art!("forest-mouse", "far-leg", "masters/character/lf-forest-mouse-far-leg-fill-1.png").keying_ground(),
+                npc_art!("forest-mouse", "tail", "masters/character/lf-forest-mouse-tail-fill-1.png"),
+            ],
+        )],
+    )
+    .unwrap_or_else(|e| panic!("the forest mouse's rig: {e}"))
+});
+
+/// The forest snail's rig (rigid pieces, art round 16; keyed only where its fills' ground shows and no paint is paper-pale).
+pub static SNAIL: LazyLock<Rig> = LazyLock::new(|| {
+    Rig::read(
+        "forest-snail",
+        (474.0, 691.0),
+        7_790,
+        vec![RigFile::new(
+            rig_file!("forest-snail"),
+            vec![
+                npc_art!("forest-snail", "foot", "masters/character/lf-forest-snail-foot-fill-1.png"),
+                npc_art!("forest-snail", "shell", "masters/character/forest-snail-shell-1.png"),
+                npc_art!("forest-snail", "head", "masters/character/forest-snail-head-1.png"),
+            ],
+        )],
+    )
+    .unwrap_or_else(|e| panic!("the forest snail's rig: {e}"))
+});
+
+/// The forest bird's rig (rigid pieces, art round 16; keyed only where its fills' ground shows and no paint is paper-pale).
+pub static BIRD: LazyLock<Rig> = LazyLock::new(|| {
+    Rig::read(
+        "forest-bird",
+        (570.0, 819.0),
+        7_820,
+        vec![RigFile::new(
+            rig_file!("forest-bird"),
+            vec![
+                npc_art!("forest-bird", "body", "masters/character/lf-forest-bird-body-fill-1.png"),
+                npc_art!("forest-bird", "head", "masters/character/lf-forest-bird-head-fill-1.png"),
+                npc_art!("forest-bird", "wing", "masters/character/forest-bird-wing-1.png"),
+                npc_art!("forest-bird", "tail", "masters/character/lf-forest-bird-tail-fill-1.png"),
+                npc_art!("forest-bird", "near-leg", "masters/character/lf-forest-bird-near-leg-fill-1.png").keying_ground(),
+                npc_art!("forest-bird", "far-leg", "masters/character/lf-forest-bird-far-leg-fill-1.png").keying_ground(),
+            ],
+        )],
+    )
+    .unwrap_or_else(|e| panic!("the forest bird's rig: {e}"))
+});
+
 /// Every creature, in the order the preview shows them.
-pub fn all() -> [Creature; 5] {
+pub fn all() -> [Creature; 10] {
     [
         Creature { id: "inkcap-toad", rig: &TOAD, textures: 7_400 },
         Creature { id: "paper-moth", rig: &MOTH, textures: 7_430 },
         Creature { id: "root-crawler", rig: &CRAWLER, textures: 7_460 },
         Creature { id: "spore-puffer", rig: &PUFFER, textures: 7_490 },
         Creature { id: "shade-wisp", rig: &WISP, textures: 7_520 },
+        Creature { id: "fellow-lamplighter", rig: &LAMPLIGHTER, textures: 7_700 },
+        Creature { id: "peddler-round", rig: &PEDDLER, textures: 7_730 },
+        Creature { id: "forest-mouse", rig: &MOUSE, textures: 7_760 },
+        Creature { id: "forest-snail", rig: &SNAIL, textures: 7_790 },
+        Creature { id: "forest-bird", rig: &BIRD, textures: 7_820 },
     ]
 }
 
@@ -187,6 +309,46 @@ pub fn pose(creature: &Creature, skeleton: &Skeleton, t: f64) -> (Pose, f64) {
             let s = 1.0 + swell + 0.25 * burst;
             pose.local[rig.index("body")].scale = (s, s);
             turn(&mut pose, "cap", 0.04 * sin(TAU * t / 1.4 - 0.6) - 0.1 * burst);
+        }
+        "fellow-lamplighter" => {
+            // Breathing; at 1 s he lifts his lantern to show it (a hint), then nods.
+            let show = smooth((t - 1.0) / 0.5) * (1.0 - smooth((t - 2.6) / 0.5));
+            turn(&mut pose, "near-arm", -0.45 * show + 0.02 * sin(TAU * t / 3.0));
+            turn(&mut pose, "lantern", 0.4 * show + 0.08 * sin(TAU * 1.3 * t));
+            turn(&mut pose, "head", 0.05 * sin(TAU * t / 3.0) - 0.08 * smooth((t - 2.8) / 0.3) * (1.0 - smooth((t - 3.3) / 0.3)));
+            turn(&mut pose, "cloak-lower", 0.03 * sin(TAU * t / 2.0));
+            turn(&mut pose, "satchel", 0.04 * sin(TAU * t / 2.4));
+        }
+        "peddler-round" => {
+            // A bouncy haggle: bobbing, both hands waving, the pack wobbling behind.
+            lift = 14.0 * sin(TAU * 2.0 * t).abs();
+            turn(&mut pose, "near-hand", 0.5 * sin(TAU * 1.5 * t));
+            turn(&mut pose, "far-hand", -0.5 * sin(TAU * 1.5 * t + 1.0));
+            turn(&mut pose, "pack", 0.06 * sin(TAU * 2.0 * t - 0.8));
+            turn(&mut pose, "body", 0.04 * sin(TAU * 1.0 * t));
+        }
+        "forest-mouse" => {
+            // Twitching its head and tail, shifting from foot to foot.
+            turn(&mut pose, "head", 0.08 * sin(TAU * 3.0 * t) * (sin(TAU * 0.4 * t)).max(0.0));
+            turn(&mut pose, "tail", 0.15 * sin(TAU * 0.8 * t));
+            turn(&mut pose, "near-leg", 0.1 * sin(TAU * 0.7 * t));
+            turn(&mut pose, "far-leg", -0.1 * sin(TAU * 0.7 * t));
+            turn(&mut pose, "twigs", 0.04 * sin(TAU * 0.7 * t + 0.5));
+        }
+        "forest-snail" => {
+            // Creeping: the head reaching and drawing in, the shell rocking.
+            turn(&mut pose, "head", 0.1 * sin(TAU * 0.5 * t));
+            turn(&mut pose, "shell", 0.04 * sin(TAU * 0.5 * t - 1.0));
+        }
+        "forest-bird" => {
+            // Hops at 0.5 and 1.0 s, a peck at 2 s, the tail flicking.
+            let hop = |a: f64| { let u = ((t - a) / 0.3).clamp(0.0, 1.0); if u > 0.0 && u < 1.0 { 4.0 * u * (1.0 - u) } else { 0.0 } };
+            lift = 70.0 * (hop(0.5) + hop(1.0));
+            turn(&mut pose, "head", 0.4 * smooth((t - 2.0) / 0.15) * (1.0 - smooth((t - 2.3) / 0.2)));
+            turn(&mut pose, "tail", 0.2 * sin(TAU * 3.0 * t) * (1.0 - smooth((t - 1.4) / 0.3)));
+            turn(&mut pose, "wing", -0.15 * (hop(0.5) + hop(1.0)));
+            turn(&mut pose, "near-leg", 0.25 * (hop(0.5) + hop(1.0)));
+            turn(&mut pose, "far-leg", 0.25 * (hop(0.5) + hop(1.0)));
         }
         _ => {
             lift = 40.0 * sin(TAU * 0.6 * t);
