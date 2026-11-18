@@ -123,25 +123,28 @@ fn walk_run() -> Vec<(u32, u64)> {
 /// step 1, when lights became world units and the game stopped dividing their radius and core by
 /// the rig's scale (only those values in the frame changed); the try-out run's again at track O
 /// step 3, when the folds and the flare began reading the lantern's drawn light (the walk, which
-/// never learns the paper power or flares, kept its hashes). Each `(step, hash)`.
+/// never learns the paper power or flares, kept its hashes); and both again on Nov 18 when the
+/// engine's track O step 5 gave every drawn item a `response` field, so the frame's Debug text grew
+/// (the play didn't change: a dump before and after track H step 5 matched line for line). Each
+/// `(step, hash)`.
 const TRYOUT: [(u32, u64); 9] = [
-    (100, 0x63c52b31e5f2e184),
-    (200, 0x7a1e5a8b53ae6c7d),
-    (300, 0x57bb42ab0d93106f),
-    (400, 0x85af6ad9ed79d7c2),
-    (500, 0xb8f93cbe6191cf2b),
-    (600, 0x8a5b4efa18ec6b94),
-    (700, 0x47dda42e2bd75b5f),
-    (800, 0xe50836437927030d),
-    (820, 0x508c3820ef8fa7e3),
+    (100, 0x955abf197730908f),
+    (200, 0xf481de4778826f59),
+    (300, 0x91b31e757e516fe1),
+    (400, 0x66f999c9597594fe),
+    (500, 0xe22b5d42a957d1a3),
+    (600, 0x1e029211a1c750d4),
+    (700, 0x8eae1b2b701ae481),
+    (800, 0xc94660a3ebca250c),
+    (820, 0x8e569f2b64b14eb7),
 ];
 const WALK: [(u32, u64); 6] = [
-    (100, 0x82ad75cd6a987bb0),
-    (200, 0xd4283d29400d30b6),
-    (300, 0x8d9f0b161cf7b6fa),
-    (400, 0x4b9567d2cc775c74),
-    (500, 0xf31a9114c63589b1),
-    (600, 0xb3faf10db7847c3b),
+    (100, 0xaf1e80de8758aa38),
+    (200, 0xa0ef05cf67ff54d7),
+    (300, 0x28c0f8376b9d8a46),
+    (400, 0xa9a75d311c6632e3),
+    (500, 0xba59bc009c6b5e69),
+    (600, 0xbf1d8177ea336d1e),
 ];
 
 #[test]

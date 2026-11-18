@@ -875,7 +875,7 @@ mod native {
             let now = (
                 game.folds().iter().map(|f| f.solid()).collect::<Vec<_>>(),
                 game.doors().iter().map(|d| d.opening).collect::<Vec<_>>(),
-                game.beetle().stun.stunned(),
+                game.beetle().vitals.stunned(),
             );
             if now != was {
                 println!(

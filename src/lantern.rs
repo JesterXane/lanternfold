@@ -125,37 +125,6 @@ impl Lantern {
     }
 }
 
-/// A creature's answer to the flare: seconds of stun left and the speed it is driven back at.
-#[derive(Clone, Copy, Debug, Default, PartialEq)]
-pub struct Stun {
-    pub left: f64,
-    pub push: f64,
-}
-
-impl Stun {
-    /// Struck by a flare from x `from`, the creature at x `x`: stunned, driven away from it.
-    pub fn strike(&mut self, t: &Tuning, from: f64, x: f64) {
-        self.left = t.stun;
-        self.push = if x >= from { t.push } else { -t.push };
-    }
-
-    pub fn stunned(&self) -> bool {
-        self.left > 0.0
-    }
-
-    /// Counts down and slows the push; how far it is driven this step.
-    pub fn step(&mut self, t: &Tuning, dt: f64) -> f64 {
-        if !self.stunned() {
-            self.push = 0.0;
-            return 0.0;
-        }
-        self.left = (self.left - dt).max(0.0);
-        let moved = self.push * dt;
-        self.push *= engine_core::math::exp(-t.push_drag * dt);
-        moved
-    }
-}
-
 /// How a piece of folded paper unfolds.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Kind {

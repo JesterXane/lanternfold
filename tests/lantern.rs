@@ -1,8 +1,8 @@
-//! The lantern (`src/lantern.rs`; `SPEC.md`, "The lantern"): the flare's cooldown, a
-//! creature's stun, the paper unfolding in the light and folding back out of it, and a sealed door
-//! opened for good by a flare.
+//! The lantern (`src/lantern.rs`; `SPEC.md`, "The lantern"): the flare's cooldown, the paper
+//! unfolding in the light and folding back out of it, and a sealed door opened for good by a flare. A
+//! creature's stun is the engine's combat kit's now (track H; its push is tested there).
 
-use lanternfold::lantern::{Door, Fold, Folding, Kind, Lantern, Rect, Stun, tuning};
+use lanternfold::lantern::{Door, Fold, Folding, Kind, Lantern, Rect, tuning};
 
 const DT: f64 = 1.0 / 60.0;
 
@@ -19,20 +19,6 @@ fn a_flare_spends_the_lantern_until_it_refills() {
     }
     assert!(came_full && lamp.ready());
     assert!(lamp.flare());
-}
-
-#[test]
-fn a_stun_drives_the_creature_away_and_wears_off() {
-    let t = tuning();
-    let mut stun = Stun::default();
-    stun.strike(&t, 0.0, 100.0);
-    let mut moved = 0.0;
-    let steps = (t.stun / DT).ceil() as usize + 2;
-    for _ in 0..steps {
-        moved += stun.step(&t, DT);
-    }
-    assert!(moved > 0.0, "driven away from the light");
-    assert!(!stun.stunned());
 }
 
 #[test]

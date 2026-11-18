@@ -211,12 +211,10 @@ fn step_beetle(
     mut sounds: ResMut<Sounds>,
     ground: Res<Ground>,
     mut beetles: Query<&mut ThornBeetle>,
-    mut parts: PartsQuery,
 ) {
     if let (Some((dt, _)), Some(_)) = (step.begun, &step.midway) {
-        let pieces = gather(&mut parts);
         let mut ctx = ctx!(stage, run, sounds, ground);
-        beetles.for_each(|tb| ctx.step_beetle(tb, &pieces, dt));
+        beetles.for_each(|tb| ctx.step_beetle(tb, dt));
     }
 }
 

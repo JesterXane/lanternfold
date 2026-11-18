@@ -1,0 +1,13 @@
+# The wanderer as a target (the engine's track H; AgenticEngine DECISIONS.md, 2026-11-18, "Track H
+# step 5, lanternfold's beetle on the kit"): three lanterns of health in quarters, a second safe
+# after a hit, and its box less 8 a side (vignette's TOUCH_INSET), so a brush at the edge is no
+# touch. World units from the box's top-left.
+
+[target]
+health = 12
+safe = 1.0
+
+[[hurt]]
+name = "body"
+layer = "wanderer"
+box = [8, 8, 40, 104]

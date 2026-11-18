@@ -36,4 +36,5 @@ engine-ecs = { path = "../AgenticEngine/engine/ecs" }
 # The level's solids as a resource and the pieces' boxes kept in it (port step P5; the dependency
 # approved with engine-ecs, `DECISIONS.md`, Nov 17).
 engine-glue = { path = "../AgenticEngine/engine/glue" }
+engine-combat = { path = "../AgenticEngine/engine/combat" }
 

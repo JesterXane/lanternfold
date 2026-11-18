@@ -1,0 +1,26 @@
+# A test-only second creature (AgenticEngine DECISIONS.md, 2026-11-18, "Track H step 5,
+# lanternfold's beetle on the kit"): the thorn-beetle's shapes on the same patrol code, differing
+# only in this data. It bites twice as hard, takes twice the beating, and a flare doesn't stun it.
+
+[defaults]
+damage = 8
+impulse = [0, 630]
+hitstop = [0.25, 0.1]
+
+[target]
+health = 8
+safe = 0.0
+
+[responses]
+harmless_while_stunned = true
+stunned_by = []
+
+[[hit]]
+name = "thorns"
+mask = ["wanderer"]
+box = [0, 0, 124, 66]
+
+[[hurt]]
+name = "shell"
+layer = "creature"
+box = [0, 0, 124, 66]

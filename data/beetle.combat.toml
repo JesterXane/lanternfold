@@ -1,0 +1,26 @@
+# The thorn-beetle's hit and hurt shapes, its bite and its responses (the engine's track H;
+# AgenticEngine DECISIONS.md, 2026-11-18, "Track H step 5, lanternfold's beetle on the kit"). World
+# units from its body's top-left: the box is the shell and belly (vignette's BEETLE_BOX), not the
+# thorns' tips or the legs.
+
+[defaults]
+damage = 4              # a whole lantern, in quarters
+impulse = [0, 630]      # the hurt hop: half a jump, straight up
+hitstop = [0.25, 0.1]   # [seconds, time scale]
+
+[target]
+health = 4
+safe = 0.0
+
+[responses]
+harmless_while_stunned = true   # a stunned beetle is harmless
+
+[[hit]]
+name = "thorns"
+mask = ["wanderer"]
+box = [0, 0, 124, 66]
+
+[[hurt]]
+name = "shell"
+layer = "creature"
+box = [0, 0, 124, 66]

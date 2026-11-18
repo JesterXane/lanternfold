@@ -430,6 +430,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "engine-combat"
+version = "0.1.0"
+dependencies = [
+ "engine-agent",
+ "engine-core",
+ "engine-physics",
+]
+
+[[package]]
 name = "engine-core"
 version = "0.1.0"
 dependencies = [
@@ -476,6 +485,7 @@ name = "engine-glue"
 version = "0.1.0"
 dependencies = [
  "engine-behavior",
+ "engine-combat",
  "engine-core",
  "engine-ecs",
  "engine-extract",
@@ -929,6 +939,7 @@ dependencies = [
  "engine-agent",
  "engine-audio",
  "engine-audio-decode",
+ "engine-combat",
  "engine-core",
  "engine-cutout",
  "engine-ecs",

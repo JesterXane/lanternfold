@@ -13,12 +13,12 @@ use crate::figure::{self, Clothes, Motion};
 use crate::sound::{self, Audio};
 use crate::thorn_beetle;
 use engine_audio::{Clock, Report, Sender};
+use engine_combat::{CombatShapes, HitEffect, Layers, Vitals, meets};
 use engine_core::bone_clip::BoneClip;
 use engine_core::camera::{AxisRig, Bounds, Camera, CameraRig, OneSided, Smoothing, Target};
 use engine_core::scaled_clock::ScaledClock;
 use engine_core::skeleton::{Pose, Skeleton};
 use engine_core::slots::Slot;
-use engine_core::timeline::Playhead;
 use engine_host::{AudioInfo, AudioSetup, Config, Game, Graphics, GraphicsConfig};
 use engine_platform::input::{ActionMap, Button, InputFrame, Key, PadButton, PadSlot};
 use engine_platform::viewport::{Fit, Viewport};
@@ -40,7 +40,7 @@ use engine_render::simulation::Simulation;
 use engine_render::spectacle::{Impact, Place, impact};
 use engine_render::transform::Transform;
 
-use crate::lantern::{self, Door, Fold, Folding, Kind, Lantern, Stun};
+use crate::lantern::{self, Door, Fold, Folding, Kind, Lantern};
 use crate::movement::{self, Body, Controls, Event, Powers, Tuning};
 use crate::paper;
 use engine_core::vec::IVec2;
@@ -274,11 +274,6 @@ impl Ground {
     }
 }
 
-/// Whether two boxes (top-left, size) overlap; touching doesn't count.
-fn overlaps(a: (f64, f64), a_size: (f64, f64), b: (f64, f64), b_size: (f64, f64)) -> bool {
-    a.0 < b.0 + b_size.0 && b.0 < a.0 + a_size.0 && a.1 < b.1 + b_size.1 && b.1 < a.1 + a_size.1
-}
-
 /// The wanderer: its box, velocity, footing, facing, and its rig's clip player.
 pub struct Hero {
     pub pos: (f64, f64),
@@ -336,18 +331,18 @@ pub struct Beetle {
     patrol: f64,
     /// Seconds into a turn, while it turns.
     turning: Option<f64>,
-    /// Its stun from a flare, while it lasts.
-    pub stun: Stun,
+    /// Its health, stun and push (the engine's combat kit, track H), its responses from its file.
+    pub vitals: Vitals,
 }
 
 impl Beetle {
-    fn new(ground: &Ground) -> Beetle {
+    fn new(ground: &Ground, vitals: Vitals) -> Beetle {
         Beetle {
             x: ground.top.0 + (ground.top.1 - ground.top.0) * 0.6,
             facing: -1.0,
             patrol: 0.0,
             turning: None,
-            stun: Stun::default(),
+            vitals,
         }
     }
 
@@ -374,16 +369,47 @@ const BEETLE_BOX: (f64, f64) = (124.0, 66.0);
 const BEETLE_LIFT: f64 = 14.0;
 const BEETLE_LAYER: i32 = 30;
 
-/// Lives, the hit-stop (seconds, time scale) and the safe time after a hit, and the hop a hit gives
-/// (half a jump): the sample game's, at this scale.
+/// Lives: the lanterns the HUD shows. The wanderer's health is quarter lanterns, its hurt box (drawn
+/// in 8 a side, so a graze isn't a hit) and safe time in `data/wanderer.combat.toml`; the beetle's
+/// bite (a lantern, the hurt hop, the hit-stop) in `data/beetle.combat.toml` (the engine's track H).
 pub const LIVES: u32 = 3;
-const HIT_STOP: (f64, f64) = (0.25, 0.1);
-const SAFE_TIME: f64 = 1.0;
-const HURT_HOP: f64 = 630.0;
 /// Seconds from losing the last life to the restart.
 const OVER_TIME: f64 = 1.2;
-/// How far the wanderer's box is drawn in for touching the beetle, so a graze isn't a hit.
-const TOUCH_INSET: f64 = 8.0;
+
+/// The game's combat layers.
+pub fn combat_layers() -> Layers {
+    Layers::new(&["wanderer", "creature"]).expect("two layers")
+}
+
+/// The beetle's and the wanderer's combat files, built in.
+pub const BEETLE_COMBAT: &str = include_str!("../data/beetle.combat.toml");
+pub const WANDERER_COMBAT: &str = include_str!("../data/wanderer.combat.toml");
+
+/// A figure's combat shapes from its file's `text`.
+pub fn combat_shapes(text: &str) -> CombatShapes {
+    CombatShapes::read(text, &combat_layers()).expect("a combat file reads")
+}
+
+/// A figure's vitals, whole, from its shapes' `[target]` and `[responses]`.
+pub fn fresh_vitals(shapes: &CombatShapes) -> Vitals {
+    Vitals::with_responses(
+        shapes.target().expect("a combat file with a [target]"),
+        shapes.responses().clone(),
+    )
+}
+
+/// Quarter lanterns in a lantern.
+const QUARTERS: u32 = 4;
+
+/// What a flare does to a creature it reaches: the lantern's stun and push (`data/lantern.toml`),
+/// no damage; a creature's responses decide what lands (the engine's track H).
+pub fn flare_hit(t: &lantern::Tuning) -> HitEffect {
+    HitEffect {
+        stun: t.stun,
+        push: (t.push, t.push_drag),
+        ..HitEffect::default()
+    }
+}
 
 /// The HUD's lantern icons: their size on screen and where the first sits.
 const ICON_SCALE: f64 = 0.28;
@@ -496,6 +522,10 @@ pub struct Wanderer {
     /// Its clothes in motion.
     pub clothes: Clothes,
     pub rig: RigNodes,
+    /// Its hurt box and safe time (`data/wanderer.combat.toml`), and its health in quarter lanterns
+    /// (the engine's track H).
+    pub combat: CombatShapes,
+    pub vitals: Vitals,
 }
 
 /// What the wanderer's movement gave this step (port step P2), for the rest of the step: its
@@ -513,6 +543,8 @@ pub struct ThornBeetle {
     pub skeleton: Skeleton,
     pub clips: [BoneClip; 3],
     pub rig: RigNodes,
+    /// Its hit and hurt shapes, bite and responses (`data/beetle.combat.toml`; the engine's track H).
+    pub combat: CombatShapes,
 }
 
 /// What the first part of the step's finish leaves for the part after the beetle's step (port
@@ -558,8 +590,6 @@ pub struct Run {
     pub lives: u32,
     /// The scaled clock: a hit's hit-stop slows the world.
     clock: ScaledClock,
-    /// The safe time after a hit, while it runs.
-    safe: Option<Playhead>,
     /// Seconds since the last life was lost, until the restart.
     over: Option<f64>,
     /// Seconds the wanderer has stood still near the end wall.
@@ -965,6 +995,7 @@ pub fn build(tryout: bool) -> Built {
             })
             .collect();
         let hero = hero_at_start(&w_skeleton);
+        let (w_combat, b_combat) = (combat_shapes(WANDERER_COMBAT), combat_shapes(BEETLE_COMBAT));
         let camera = new_camera(hero.center());
         let mut wanderer = Wanderer {
             hero,
@@ -977,12 +1008,18 @@ pub fn build(tryout: bool) -> Built {
             clothes: Clothes::new(&w_skeleton, HERO_SCALE),
             skeleton: w_skeleton,
             rig: w_rig,
+            vitals: fresh_vitals(&w_combat),
+            combat: w_combat,
         };
         let mut beetle = ThornBeetle {
-            beetle: Beetle::new(&Ground::new().expect("the mound's picture decodes")),
+            beetle: Beetle::new(
+                &Ground::new().expect("the mound's picture decodes"),
+                fresh_vitals(&b_combat),
+            ),
             clips: thorn_beetle::bone_clips(),
             skeleton: b_skeleton,
             rig: b_rig,
+            combat: b_combat,
         };
         let mut stage = Stage {
             scene,
@@ -1000,7 +1037,6 @@ pub fn build(tryout: bool) -> Built {
         let mut run = Run {
             lives: LIVES,
             clock: ScaledClock::new(),
-            safe: None,
             over: None,
             near: 0.0,
             ending: None,
@@ -1067,10 +1103,10 @@ impl Ctx<'_> {
     pub fn restart(&mut self, w: &mut Wanderer, tb: &mut ThornBeetle, pc: &mut Pieces) {
         w.hero = hero_at_start(&w.skeleton);
         w.clothes.reset();
-        tb.beetle = Beetle::new(self.ground);
+        tb.beetle = Beetle::new(self.ground, fresh_vitals(&tb.combat));
+        w.vitals = fresh_vitals(&w.combat);
         self.run.lives = LIVES;
         self.run.clock = ScaledClock::new();
-        self.run.safe = None;
         self.run.over = None;
         self.run.near = 0.0;
         self.run.ending = None;
@@ -1284,27 +1320,36 @@ impl Ctx<'_> {
             was_on_ground,
             fell,
         } = halfway;
-        // A touch of the beetle costs a life, outside the safe time; a stunned beetle is
-        // harmless.
-        if let Some(safe) = &mut self.run.safe {
-            safe.advance(dt);
-            if safe.total() >= SAFE_TIME {
-                self.run.safe = None;
-            }
-        }
+        // A touch of the beetle's thorns costs a lantern, outside the safe time; a stunned beetle
+        // is harmless (the engine's combat kit, track H: the two figures' combat files).
+        w.vitals.step(dt);
         let (body, size) = tb.beetle.body(self.ground);
-        let inset = (w.hero.pos.0 + TOUCH_INSET, w.hero.pos.1 + TOUCH_INSET);
-        let inset_size = (
-            HERO_SIZE.0 - 2.0 * TOUCH_INSET,
-            HERO_SIZE.1 - 2.0 * TOUCH_INSET,
-        );
-        if playing
-            && self.run.safe.is_none()
-            && !tb.beetle.stun.stunned()
-            && overlaps(inset, inset_size, body, size)
-        {
-            self.run.lives -= 1;
-            self.run.clock.hit_stop(HIT_STOP.0, HIT_STOP.1);
+        let at = |x: f64, y: f64| Transform::at(x, y).matrix();
+        let no_bones = |_: &str| None;
+        let thorns = tb
+            .combat
+            .pose(at(body.0, body.1), no_bones, None)
+            .expect("the beetle's shapes need no bones");
+        let hurt = w
+            .combat
+            .pose(at(w.hero.pos.0, w.hero.pos.1), no_bones, None)
+            .expect("the wanderer's shapes need no bones");
+        let bite = thorns
+            .iter()
+            .find(|hit| hurt.iter().any(|h| meets(hit, h)))
+            .filter(|_| playing && !tb.beetle.vitals.harmless());
+        let landed = bite.and_then(|hit| {
+            let effect = hit.effect.unwrap_or_default();
+            w.vitals
+                .take_hit(&hit.name, &effect, tb.beetle.x, w.hero.center().0)
+        });
+        if let Some(outcome) = landed {
+            self.run.lives = w.vitals.health().div_ceil(QUARTERS);
+            if outcome.hitstop.0 > 0.0 {
+                self.run
+                    .clock
+                    .hit_stop(outcome.hitstop.0, outcome.hitstop.1);
+            }
             let x = w.hero.center().0;
             self.heard.push(Heard {
                 sound: Sound::Hurt,
@@ -1339,9 +1384,9 @@ impl Ctx<'_> {
             if let Some(ends) = burst.ends {
                 self.stage.sparks.push((burst.nodes[0], ends));
             }
-            self.run.safe = Some(Playhead::once());
-            w.hero.vel.1 = -HURT_HOP;
-            w.hero.body.vel.1 = -HURT_HOP;
+            // The hurt hop: the bite's impulse (up is −y).
+            w.hero.vel.1 = outcome.impulse.1;
+            w.hero.body.vel.1 = outcome.impulse.1;
             w.hero.on_ground = false;
             if self.run.lives == 0 {
                 self.run.over = Some(0.0);
@@ -1528,8 +1573,14 @@ impl Ctx<'_> {
                 height: size.1,
             };
             if reached(BEETLE_LAYER, LightArea::Box(body)) {
-                tb.beetle.stun.strike(&t, at.0, tb.beetle.x);
-                tb.beetle.turning = None;
+                // The flare's stun and push, by the beetle's responses (the engine's track H).
+                let landed = tb
+                    .beetle
+                    .vitals
+                    .take_hit("flare", &flare_hit(&t), at.0, tb.beetle.x);
+                if landed.is_some() && tb.beetle.vitals.stunned() {
+                    tb.beetle.turning = None;
+                }
             }
             let seals: Vec<bool> = pc
                 .doors
@@ -1627,14 +1678,16 @@ impl Ctx<'_> {
 
     /// The beetle's step: along the ledge at its patrol speed, turning (in place, by its turn
     /// clip) at either end, then on the other way.
-    pub fn step_beetle(&mut self, tb: &mut ThornBeetle, pc: &Pieces, dt: f64) {
+    pub fn step_beetle(&mut self, tb: &mut ThornBeetle, dt: f64) {
         let beetle = &mut tb.beetle;
-        if beetle.stun.stunned() {
+        let was_stunned = beetle.vitals.stunned();
+        let pushed = beetle.vitals.step(dt);
+        if was_stunned {
             let (low, high) = (
                 self.ground.top.0 + BEETLE_MARGIN,
                 self.ground.top.1 - BEETLE_MARGIN,
             );
-            beetle.x = (beetle.x + beetle.stun.step(&pc.lamp.tuning, dt)).clamp(low, high);
+            beetle.x = (beetle.x + pushed).clamp(low, high);
             return;
         }
         let turn = thorn_beetle::CLIPS[thorn_beetle::TURN.0 as usize].1;
@@ -1707,11 +1760,10 @@ impl Ctx<'_> {
         set(scene, pc.lamp.embers, Transform::at(glass.0, glass.1));
         pc.lamp.glass = glass;
         // Blinks five times a second of scaled time while safe.
-        let shown = self
-            .run
-            .safe
-            .as_ref()
-            .is_none_or(|safe| (safe.total() * 10.0).floor() as i64 % 2 == 0);
+        let shown = !w.vitals.safe() || {
+            let safe = w.combat.target().map_or(0.0, |t| t.safe);
+            ((safe - w.vitals.safe_left()) * 10.0).floor() as i64 % 2 == 0
+        };
         scene.set_visible(w.rig.root, shown);
         scene.set_visible(self.stage.rims[0].root, shown);
         scene.set_visible(self.stage.shadows[0].root, shown);
@@ -1724,11 +1776,11 @@ impl Ctx<'_> {
             BEETLE_SCALE * beetle.facing,
             BEETLE_SCALE * standing(beetle.x, BEETLE_HALF, cx),
         );
-        if beetle.stun.stunned() {
+        if beetle.vitals.stunned() {
             // Reeling: tipped up on the side the light came from, trembling, settling as the stun wears off.
-            let k = (beetle.stun.left / pc.lamp.tuning.stun).clamp(0.0, 1.0);
+            let k = (beetle.vitals.stun_left() / pc.lamp.tuning.stun).clamp(0.0, 1.0);
             let tremble = engine_core::math::sin(self.run.time * 47.0) * 0.04 * k;
-            root.rotation = beetle.stun.push.signum() * 0.3 * k + tremble;
+            root.rotation = beetle.vitals.push().signum() * 0.3 * k + tremble;
         }
         let pose = match beetle.turning {
             Some(t) => thorn_beetle::pose_at(&tb.skeleton, &tb.clips, thorn_beetle::TURN, t),
