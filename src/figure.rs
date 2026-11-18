@@ -841,7 +841,7 @@ pub fn pose(skeleton: &Skeleton, motion: &Motion) -> Pose {
         }
     }
     if tallow() {
-        walking_stick(skeleton, &mut pose, phase, g, w * (1.0 - tuck));
+        walking_stick(skeleton, &mut pose, phase, g, w, tuck);
     }
     pose
 }
@@ -852,11 +852,12 @@ const STAFF_FOOT: (f64, f64) = (630.0, 948.0);
 /// Tallow's staff as a walking stick (`DECISIONS.md`, 2026-11-18, the art session, round 12):
 /// its foot aimed at a point on the ground that, like a planted foot, stays put while the body
 /// passes over half a stride, then swings forward and a little up to plant again, once a stride,
-/// with the near foot. `amount` blends it in from the staff's rest angle in the hand: 0 standing
-/// or in the air, 1 walking. The staff keeps its length, so its foot only points at the ground
-/// where it can't reach.
-fn walking_stick(skeleton: &Skeleton, pose: &mut Pose, phase: f64, g: Gait, amount: f64) {
-    if amount <= 0.0 {
+/// with the near foot. `walking` blends it in from the staff's rest angle in the hand (0
+/// standing, 1 walking); in the air (`tuck`, 0 to 1) it hangs upright below the hand instead, as
+/// the arm's jump pose would otherwise swing it back. The staff keeps its length, so its foot only
+/// points at the ground where it can't reach.
+fn walking_stick(skeleton: &Skeleton, pose: &mut Pose, phase: f64, g: Gait, walking: f64, tuck: f64) {
+    if walking <= 0.0 && tuck <= 0.0 {
         return;
     }
     let staff = RIG.index("staff");
@@ -878,7 +879,21 @@ fn walking_stick(skeleton: &Skeleton, pose: &mut Pose, phase: f64, g: Gait, amou
         (STAFF_FOOT.0 - grip.0, STAFF_FOOT.1 - grip.1),
         target,
     );
-    pose.local[staff].rotation *= amount;
+    let stepping = pose.local[staff].rotation * walking;
+    // Upright: the foot straight below the grip, wherever the hand is.
+    let world = skeleton.world(pose, Affine::IDENTITY);
+    let hand = origin(&world[staff]);
+    let length = sqrt((STAFF_FOOT.0 - grip.0).powi(2) + (STAFF_FOOT.1 - grip.1).powi(2));
+    aim(
+        skeleton,
+        pose,
+        Affine::IDENTITY,
+        staff,
+        (STAFF_FOOT.0 - grip.0, STAFF_FOOT.1 - grip.1),
+        (hand.0, hand.1 + length),
+    );
+    let upright = pose.local[staff].rotation;
+    pose.local[staff].rotation = mix(stepping, upright, tuck);
 }
 
 /// Gravity on the clothes in the master's pixels a second squared (the vignette's 3300 at its scale
