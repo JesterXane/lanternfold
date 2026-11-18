@@ -6,6 +6,7 @@
 //! their characters cut-out bone rigs. Comments that cite
 //! `DECISIONS.md` or the bar test's design without a path mean the engine's.
 
+pub mod creatures;
 pub mod cutout;
 pub mod figure;
 pub mod lantern;

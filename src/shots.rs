@@ -114,6 +114,7 @@ mod native {
             Some("probe") => return probe(),
             Some("breach") => return breach(),
             Some("figure") => return figure(&gpu, &folder),
+            Some("creatures") => return creatures(&gpu, &folder),
             _ => {}
         }
         let mut renderer = Renderer::with_samples(&gpu, 4)?;
@@ -1130,6 +1131,44 @@ mod native {
             save(&format!("{frames}/figure-{i:03}.png"), size, rgba)?;
         }
         println!("{frames}/figure-*");
+        Ok(())
+    }
+
+    /// The art session's kept creatures in motion (the art preview; `lanternfold::creatures`):
+    /// each rig through its sketched motion, four seconds at 30 frames a second, into
+    /// `frames/<creature>-<n>.png`.
+    fn creatures(gpu: &Gpu, folder: &str) -> Result<(), String> {
+        use lanternfold::creatures;
+        const TILE: (f64, f64) = (420.0, 420.0);
+        const SCALE: f64 = 0.36;
+        let size = (TILE.0 as u32, TILE.1 as u32);
+        let mut renderer = Renderer::with_samples(gpu, 4)?;
+        renderer.set_hdr(gpu, false)?;
+        let frames = format!("{folder}/frames");
+        for creature in creatures::all() {
+            let rig: &lanternfold::cutout::Rig = creature.rig;
+            rig.load(gpu, &mut renderer)?;
+            let skeleton = rig.skeleton();
+            let mut scene = Scene::new();
+            let mut at = Transform::at(TILE.0 * 0.5, TILE.1 - 60.0);
+            at.scale = (SCALE, SCALE);
+            let nodes = add_rig(&mut scene, Pass::World, None, 1, at, &skeleton);
+            add_slots(&mut scene, &nodes, &rig.slots(), &[&rig.skin()]);
+            scene.teleport_view(View::new((TILE.0 * 0.5, TILE.1 * 0.5), 1.0));
+            for i in 0..120u32 {
+                let t = f64::from(i) / 30.0;
+                let (pose, lift) = creatures::pose(&creature, &skeleton, t);
+                for (node, local) in nodes.bones.iter().zip(&pose.local) {
+                    scene.teleport(*node, *local);
+                }
+                let mut root = at;
+                root.translation.1 -= lift * SCALE;
+                scene.teleport(nodes.root, root);
+                let rgba = shoot(gpu, &mut renderer, &mut scene, size)?;
+                save(&format!("{frames}/{}-{i:03}.png", creature.id), size, rgba)?;
+            }
+            println!("{frames}/{}-*", creature.id);
+        }
         Ok(())
     }
 
