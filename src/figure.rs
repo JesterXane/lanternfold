@@ -302,7 +302,9 @@ pub static RIG: LazyLock<Rig> = LazyLock::new(|| {
 
 /// Tallow's rig ([`tallow`]): the parts of his body and clothes rig files, each with its picture,
 /// parent before child. The parts with hidden areas use the builder's fills, painted whole on the
-/// grey ground (keyed out); the near forearm, near foot, lantern and near hand needed none.
+/// grey ground (keyed out); the near forearm, near foot, lantern and near hand needed none. The
+/// head, the hood and the far forearm aren't keyed: keying takes out paper-pale paint at an edge,
+/// and their face and hand are that pale (2026-11-18, the owner saw his face black).
 fn tallow_rig() -> Rig {
     Rig::read(
         "figure",
@@ -322,8 +324,7 @@ fn tallow_rig() -> Rig {
                         "tallow-body",
                         "head",
                         "masters/character/lf-tallow-body-head-fill-1.png"
-                    )
-                    .keying_ground(),
+                    ),
                     part_art!(
                         "tallow-body",
                         "near-thigh",
@@ -380,8 +381,7 @@ fn tallow_rig() -> Rig {
                         "tallow-body",
                         "far-forearm",
                         "masters/character/lf-tallow-body-far-forearm-fill-1.png"
-                    )
-                    .keying_ground(),
+                    ),
                     part_art!(
                         "tallow-body",
                         "staff",
@@ -402,8 +402,7 @@ fn tallow_rig() -> Rig {
                         "tallow-clothes",
                         "hood",
                         "masters/character/lf-tallow-clothes-hood-fill-1.png"
-                    )
-                    .keying_ground(),
+                    ),
                     part_art!(
                         "tallow-clothes",
                         "cape-upper",
@@ -802,6 +801,12 @@ pub fn pose(skeleton: &Skeleton, motion: &Motion) -> Pose {
         ),
     ] {
         let swing = g.swing * w * cos(TAU * phase) * sign * vary;
+        // Tallow's far hand holds his staff, so that arm swings little (art round 12).
+        let swing = if tallow() && upper == "far-upper-arm" {
+            0.3 * swing
+        } else {
+            swing
+        };
         let swing = if swing < 0.0 { swing * reach } else { swing };
         let follow = 0.12 * w * cos(TAU * phase - 0.9) * sign;
         let idle_hang = idle * 0.03 * sin(TAU * t / 4.1 + sign);
@@ -841,7 +846,45 @@ pub fn pose(skeleton: &Skeleton, motion: &Motion) -> Pose {
             *r += (pick(cling) - *r) * motion.cling;
         }
     }
+    if tallow() {
+        walking_stick(skeleton, &mut pose, phase, g, w * (1.0 - tuck));
+    }
     pose
+}
+
+/// Where the foot of Tallow's staff stands at rest in the master's pixels.
+const STAFF_FOOT: (f64, f64) = (630.0, 948.0);
+
+/// Tallow's staff as a walking stick (`DECISIONS.md`, 2026-11-18, the art session, round 12):
+/// its foot aimed at a point on the ground that, like a planted foot, stays put while the body
+/// passes over half a stride, then swings forward and a little up to plant again, once a stride,
+/// with the near foot. `amount` blends it in from the staff's rest angle in the hand: 0 standing
+/// or in the air, 1 walking. The staff keeps its length, so its foot only points at the ground
+/// where it can't reach.
+fn walking_stick(skeleton: &Skeleton, pose: &mut Pose, phase: f64, g: Gait, amount: f64) {
+    if amount <= 0.0 {
+        return;
+    }
+    let staff = RIG.index("staff");
+    let grip = RIG.part("staff").1.pivot;
+    let ground = root_point();
+    let reach = g.step;
+    let (x, lift) = if phase < 0.5 {
+        (reach * 0.5 - reach * phase / 0.5, 0.0)
+    } else {
+        let u = (phase - 0.5) / 0.5;
+        (-reach * 0.5 + reach * smooth(u), 40.0 * sin(PI * u))
+    };
+    let target = (STAFF_FOOT.0 - ground.0 + x, STAFF_FOOT.1 - ground.1 - lift);
+    aim(
+        skeleton,
+        pose,
+        Affine::IDENTITY,
+        staff,
+        (STAFF_FOOT.0 - grip.0, STAFF_FOOT.1 - grip.1),
+        target,
+    );
+    pose.local[staff].rotation *= amount;
 }
 
 /// Gravity on the clothes in the master's pixels a second squared (the vignette's 3300 at its scale
