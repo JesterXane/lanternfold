@@ -1,0 +1,26 @@
+# A lamp memory (DECISIONS.md, 2026-11-18, "The art session", round 18): scholar's lamp, one of six old
+# Lamplighters' lamps hidden in the rooms, unlit; the lit state is the game's light. The owner keeps.
+format = 1
+id = "lf-lamp-scholar"
+kind = "image"
+class = "prop"
+place = "dusk-forest"
+route = "model"
+brief = "A lamp memory: a scholar's lamp: a slender candle-lamp of tarnished silver on a small round dish, a glass chimney, a folded paper note tucked under its foot; small, unlit, whole, side-on; each take a different lamp."
+seed = 10301
+gpu_seconds = 60
+
+[model]
+workflow = "templates/flux2-klein-base-4b-cutout.api.json"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, soft loose watercolour washes, side-on 2D game art, a small old unlit lamp standing alone, side-on, the whole lamp in frame with its base on a flat base line, the glass dark with a cold wick, a scholar's lamp: a slender candle-lamp of tarnished silver on a small round dish, a glass chimney, a folded paper note tucked under its foot, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, animals, ground, grass, puddle, drop shadow, paper border, white border, multiple lamps, lit flame, glow, light rays, lamp post, table"
+width = 1024
+height = 1024
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }

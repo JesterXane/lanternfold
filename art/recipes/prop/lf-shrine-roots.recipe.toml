@@ -1,0 +1,29 @@
+# The Roots Below's save shrine (DECISIONS.md, 2026-11-18, "The art session", rounds 17 and 18): klein's
+# edit of the kept shrine (lf-shrine-1), the same great lamp, its plinth gripped and half-swallowed
+# by pale roots, its glass dim and teal. Unlit; the lit state is the game's light. The owner keeps.
+format = 1
+id = "lf-shrine-roots"
+kind = "image"
+class = "prop"
+place = "roots-below"
+route = "model"
+brief = "The Roots Below shrine: the kept shrine's same great lamp, its plinth and steps gripped and half-swallowed by pale knotted roots, its glass dim and teal; unlit, whole."
+seed = 10701
+gpu_seconds = 100
+
+[model]
+workflow = "templates/flux2-klein-base-4b-edit-cutout.api.json"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+reference = "bd1e9b6ac64a04b56a66eb2e39ce7ea4c4925f3a8ac34be53e0f884a5a4a161f"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, soft loose watercolour washes; the same great shrine lamp in exactly the same place and size, the same lantern and plinth shape, but now gripped and half-swallowed by pale knotted roots that climb over the steps and wrap the plinth and coil up around the lantern's collar, the stone darker and damp, the glass dim with a faint teal tint, eerie and old, side-on, on a plain flat light grey background"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, animals, ground, grass, puddle, drop shadow, paper border, white border, moved, different lamp, lit flame, glow, light rays, moss carpet"
+width = 1024
+height = 1024
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }
+reference = { node = "90", input = "image" }

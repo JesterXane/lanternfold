@@ -1,0 +1,8 @@
+# The art session's round 19 (DECISIONS.md, 2026-11-18, "The art session", rounds 17 and 18): the six
+# lamp memories, the Roots Below shrine, the ember's painted core and the paper folds unfolded. The
+# owner keeps looks.
+format = 1
+id = "round-19"
+title = "lanternfold: lamp memories, the Roots Below shrine, the ember, the paper folds"
+per_recipe = 4
+recipes = ["lf-lamp-miner", "lf-lamp-sailor", "lf-lamp-scholar", "lf-lamp-child", "lf-lamp-pilgrim", "lf-lamp-watchman", "lf-shrine-roots", "lf-ember", "lf-fold-steps-short", "lf-fold-steps-long", "lf-fold-bridge-short", "lf-fold-bridge-long", "lf-fold-platform-short", "lf-fold-platform-long"]

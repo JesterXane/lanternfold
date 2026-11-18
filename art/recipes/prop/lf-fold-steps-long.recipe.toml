@@ -1,0 +1,27 @@
+# A paper fold, unfolded (DECISIONS.md, 2026-11-18, "The art session", rounds 17 and 18: whole painted
+# pieces, 3 kinds by 2 sizes). The folded state is an edit of the owner's keep, made next. The
+# rooms are laid out to these sizes. The owner keeps.
+format = 1
+id = "lf-fold-steps-long"
+kind = "image"
+class = "prop"
+place = "dusk-forest"
+route = "model"
+brief = "A paper fold, unfolded: a long flight of six low steps made entirely of folded and creased paper, standing up like a pop-up stair, crisp paper edges, pale cream and blue-grey paper with faint ink patterns; whole, side-on; each take a different piece."
+seed = 11001
+gpu_seconds = 60
+
+[model]
+workflow = "templates/flux2-klein-base-4b-cutout.api.json"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, soft loose watercolour washes, side-on 2D game art, a long flight of six low steps made entirely of folded and creased paper, standing up like a pop-up stair, crisp paper edges, pale cream and blue-grey paper with faint ink patterns, the whole piece in frame, seen from the side, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, animals, ground, grass, puddle, drop shadow, paper border, white border, book, table, multiple pieces, stone, wood, metal, glow"
+width = 1344
+height = 768
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }
