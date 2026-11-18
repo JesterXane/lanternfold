@@ -4531,3 +4531,11 @@ date = "2026-11-18"
 variant = 31
 master = "lf-tallow-clothes-sleeve-lower-fill-1.png"
 why = "Builder's pick (owner: the builder picks fills): the sleeve's amber-stained cloth continues past the cuff."
+
+[[event]]
+kind = "picked"
+actor = "agent"
+date = "2026-11-18"
+variant = 33
+master = "lf-tallow-clothes-sleeve-lower-fill-2.png"
+why = "Builder's pick, replacing the first: drawn without keying (it took out his pale cloak and face), so the take with the least unpainted ground grey in its silhouette, measured, and as good to look at."

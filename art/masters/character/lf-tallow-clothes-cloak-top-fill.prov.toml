@@ -2778,3 +2778,11 @@ date = "2026-11-18"
 variant = 19
 master = "lf-tallow-clothes-cloak-top-fill-1.png"
 why = "Builder's pick (owner: the builder picks fills): the cloak cloth fills the area under the cape and sleeve to the outline."
+
+[[event]]
+kind = "picked"
+actor = "agent"
+date = "2026-11-18"
+variant = 21
+master = "lf-tallow-clothes-cloak-top-fill-2.png"
+why = "Builder's pick, replacing the first: drawn without keying (it took out his pale cloak and face), so the take with the least unpainted ground grey in its silhouette, measured, and as good to look at."
