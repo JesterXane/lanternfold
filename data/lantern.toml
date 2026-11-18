@@ -1,8 +1,9 @@
 # The lantern (SPEC.md, "The lantern"; DECISIONS.md, Nov 17). World units are pixels at 1080p.
 # Every number here is the builder's first tuning, to be set by the owner in play.
 
-# The flare: a tap throws a ring of light flare_radius out from the lantern (to the nearest edge of
-# what it reaches); creatures reached are stunned for stun seconds and driven back at push units a
+# The flare: a tap throws a ring of light flare_radius out from the lantern; it reaches what the
+# peak flash's drawn light lights at least as brightly as it lights flare_radius out (the nearest
+# edge of a box). Creatures reached are stunned for stun seconds and driven back at push units a
 # second, slowing by push_drag a second. The lantern then refills over cooldown seconds.
 flare_radius = 130.0
 stun = 1.5
@@ -10,7 +11,8 @@ push = 720.0
 push_drag = 6.0
 cooldown = 1.2
 
-# The paper power: folded paper within glow_radius of the lantern unfolds over unfold_time; out of
+# The paper power: folded paper the lantern's drawn light lights at least as brightly as a full
+# lantern lights glow_radius out (a spent lantern reaches less) unfolds over unfold_time; out of
 # the light it waits fold_delay, then folds back over fold_time.
 glow_radius = 300.0
 unfold_time = 0.35

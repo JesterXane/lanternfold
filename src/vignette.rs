@@ -29,8 +29,9 @@ use engine_render::fog::Fog;
 use engine_render::gpu::Gpu;
 use engine_render::groups::{DepthBlur, LayerGroup};
 use engine_render::image::Image;
-use engine_render::light::{Light, PointLight};
+use engine_render::light::{Light, PointLight, point_light_sample};
 use engine_render::particles::{Emitter, FireLights, Spawn};
+use engine_render::probe::{self, LightArea, LightProbe, LightReading};
 use engine_render::ramp::LayerRamp;
 use engine_render::renderer::Renderer;
 use engine_render::rig::{RigNodes, Skin, add_rig, add_slots};
@@ -584,6 +585,11 @@ impl Run {
         let d = (dx * dx + dy * dy).sqrt();
         let near = (1.0 - (d - DANGER_NEAR) / (DANGER_FAR - DANGER_NEAR)).clamp(0.0, 1.0);
         near as f32
+    }
+
+    /// How far the lantern has brightened in the ending, 0 to 1, over `BOW_TIME`.
+    pub fn bow(&self) -> f64 {
+        self.ending.map_or(0.0, |e| ramp(e / BOW_TIME))
     }
 
     /// How far night has fallen in the ending, 0 to 1.
@@ -1468,17 +1474,7 @@ impl Ctx<'_> {
             }
             !spent
         });
-        let bow = self.run.ending.map_or(0.0, |e| ramp(e / BOW_TIME));
-        let flash = pc
-            .lamp
-            .lamp
-            .since
-            .map_or(0.0, |s| (1.0 - s / FLARE_FLASH).max(0.0));
-        let burn = SPENT_LIGHT + (1.0 - SPENT_LIGHT) * ramp(pc.lamp.lamp.charge);
-        let mut point = lantern_light(bow);
-        let k = (burn + FLARE_BRIGHT * flash) as f32;
-        point.color = Color::linear(point.color.r * k, point.color.g * k, point.color.b * k, 1.0);
-        point.radius *= (0.75 + 0.25 * burn) * (1.0 + FLARE_WIDE * flash);
+        let point = drawn_lantern(self.run.bow(), &pc.lamp.lamp);
         self.stage
             .scene
             .set_visual(pc.lamp.light, Visual::Light(Light::Point(point)));
@@ -1486,9 +1482,9 @@ impl Ctx<'_> {
     }
 
     /// The lantern's step: a flare if pressed and full (stunning the beetle and opening a seal it
-    /// reaches), its refill, the paper unfolding where the glow reaches (once the paper power is
-    /// learned), the doors swinging open; and the solids built again when what blocks the way
-    /// has changed.
+    /// reaches, read from the peak flash's drawn light), its refill, the paper unfolding where the
+    /// lantern's drawn light reaches (once the paper power is learned), the doors swinging open;
+    /// and what blocks the way.
     fn step_lantern(
         &mut self,
         w: &mut Wanderer,
@@ -1514,15 +1510,35 @@ impl Ctx<'_> {
                 x: at.0,
                 strength: 0.7,
             });
+            // What the flare reaches is read from the drawn flash at its peak (the engine's track
+            // O step 3): the lantern's light set to it now, as this step draws it.
+            let peak = drawn_lantern(self.run.bow(), &pc.lamp.lamp);
+            self.stage
+                .scene
+                .set_visual(pc.lamp.light, Visual::Light(Light::Point(peak)));
+            let probe = LightProbe::new(&self.stage.scene.frame(1.0, VIEW), &groups());
+            let threshold = flare_threshold(&t);
+            let reached =
+                |layer, area| lantern_share(&probe.at(layer, area), pc.lamp.light) >= threshold;
             let (body, size) = tb.beetle.body(self.ground);
-            let body = lantern::Rect::new(body.0, body.1, size.0, size.1);
-            if Lantern::reaches(&t, at, &body) {
+            let body = Rect {
+                x: body.0,
+                y: body.1,
+                width: size.0,
+                height: size.1,
+            };
+            if reached(BEETLE_LAYER, LightArea::Box(body)) {
                 tb.beetle.stun.strike(&t, at.0, tb.beetle.x);
                 tb.beetle.turning = None;
             }
-            for piece in &mut pc.doors {
+            let seals: Vec<bool> = pc
+                .doors
+                .iter()
+                .map(|d| reached(DOOR_LAYER, LightArea::Point(seal_point(d.door.seal, at))))
+                .collect();
+            for (piece, reached) in pc.doors.iter_mut().zip(seals) {
                 let (door, nodes) = (&mut piece.door, &mut piece.nodes);
-                if door.flared(&t, at) {
+                if door.flared(reached) {
                     if let Some(glow) = nodes.glow.take() {
                         self.stage.scene.remove(glow);
                     }
@@ -1548,10 +1564,30 @@ impl Ctx<'_> {
             self.stage.sparks.push((node, ends));
         }
         let hero = lantern::Rect::new(w.hero.pos.0, w.hero.pos.1, HERO_SIZE.0, HERO_SIZE.1);
-        let paper_power = pc.lamp.paper;
-        for piece in &mut pc.folds {
+        // Paper unfolds where the lantern's own drawn light on it is at least the glow's
+        // threshold (the engine's track O step 3), once the paper power is learned.
+        let lit: Vec<bool> = if pc.lamp.paper {
+            let probe = LightProbe::new(&self.stage.scene.frame(1.0, VIEW), &groups());
+            let threshold = glow_threshold(&t);
+            pc.folds
+                .iter()
+                .map(|piece| {
+                    let r = piece.fold.rect;
+                    let fold = Rect {
+                        x: r.x,
+                        y: r.y,
+                        width: r.w,
+                        height: r.h,
+                    };
+                    let reading = probe.at(FOLD_LAYER, LightArea::Box(fold));
+                    lantern_share(&reading, pc.lamp.light) >= threshold
+                })
+                .collect()
+        } else {
+            vec![false; pc.folds.len()]
+        };
+        for (piece, lit) in pc.folds.iter_mut().zip(lit) {
             let fold = &mut piece.fold;
-            let lit = paper_power && fold.lit(&t, at);
             match fold.step(&t, lit, dt) {
                 Folding::Opened => {
                     let top = (fold.rect.x + fold.rect.w * 0.5, fold.rect.y);
@@ -1859,6 +1895,64 @@ fn lantern_light(rise: f64) -> PointLight {
         LANTERN_RADIUS * (1.0 + 0.4 * rise),
         LANTERN_CORE,
     )
+}
+
+/// The lantern's light as drawn: its light `bow` of the way to its ending's brightest, burning
+/// by its charge (dim when spent) and flashing wider and brighter for a moment after a flare.
+pub fn drawn_lantern(bow: f64, lamp: &Lantern) -> PointLight {
+    let flash = lamp.since.map_or(0.0, |s| (1.0 - s / FLARE_FLASH).max(0.0));
+    let burn = SPENT_LIGHT + (1.0 - SPENT_LIGHT) * ramp(lamp.charge);
+    let mut point = lantern_light(bow);
+    let k = (burn + FLARE_BRIGHT * flash) as f32;
+    point.color = Color::linear(point.color.r * k, point.color.g * k, point.color.b * k, 1.0);
+    point.radius *= (0.75 + 0.25 * burn) * (1.0 + FLARE_WIDE * flash);
+    point
+}
+
+/// The luminance of `lamp`'s drawn light `distance` from it (the engine's light query reads the
+/// same).
+fn reach_of(lamp: &Lantern, distance: f64) -> f32 {
+    let light = drawn_lantern(0.0, lamp);
+    probe::luminance(point_light_sample(&light, (0.0, 0.0), 0.0, (distance, 0.0)).color)
+}
+
+/// The light that unfolds paper (the engine's track O step 3; `DECISIONS.md`, 2026-11-17): a
+/// full lantern's at `glow_radius`, so a full lantern reaches as far as the radius and a spent
+/// one less.
+pub fn glow_threshold(t: &lantern::Tuning) -> f32 {
+    reach_of(&Lantern::default(), t.glow_radius)
+}
+
+/// The light a flare reaches with (`DECISIONS.md`, 2026-11-17, "the flare's own threshold"): the
+/// peak flash's at `flare_radius`.
+pub fn flare_threshold(t: &lantern::Tuning) -> f32 {
+    let peak = Lantern {
+        charge: 0.0,
+        since: Some(0.0),
+    };
+    reach_of(&peak, t.flare_radius)
+}
+
+/// The luminance of the lantern's own light (its light's `node`) in `reading`; none from other
+/// lights.
+pub fn lantern_share(reading: &LightReading, node: NodeId) -> f32 {
+    reading
+        .lights
+        .iter()
+        .find(|l| l.node == node)
+        .map_or(0.0, |l| l.luminance)
+}
+
+/// The point of a seal (its centre `seal`, `SEAL_RADIUS` round) nearest `at`: where a flare from
+/// `at` lights it most.
+pub fn seal_point(seal: (f64, f64), at: (f64, f64)) -> (f64, f64) {
+    let (dx, dy) = (at.0 - seal.0, at.1 - seal.1);
+    let d = engine_core::math::sqrt(dx * dx + dy * dy);
+    if d <= lantern::SEAL_RADIUS {
+        return at;
+    }
+    let k = lantern::SEAL_RADIUS / d;
+    (seal.0 + dx * k, seal.1 + dy * k)
 }
 
 /// A point light under `bone` of a rig, on `layer`, at `at` in the bone's frame;

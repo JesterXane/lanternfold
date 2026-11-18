@@ -2,7 +2,8 @@
 //! flare, a tap burst of light on a cooldown that stuns what it reaches and drives it back; the
 //! paper power, folded paper that unfolds where the lantern's glow reaches and folds back a moment
 //! after it leaves; and light-sealed doors, opened for good by a flare that reaches the seal. Its
-//! numbers are `data/lantern.toml`. Only state and rules here; the vignette draws them.
+//! numbers are `data/lantern.toml`. Only state and rules here; the vignette draws them, and reads
+//! what the glow and a flare reach from their drawn light (the engine's track O step 3).
 
 use engine_agent::doc::{self, Item};
 
@@ -122,11 +123,6 @@ impl Lantern {
         self.charge = (self.charge + dt / t.cooldown).min(1.0);
         was < 1.0 && self.charge >= 1.0
     }
-
-    /// Whether a flare from `at` reaches the box `target`.
-    pub fn reaches(t: &Tuning, at: (f64, f64), target: &Rect) -> bool {
-        target.distance(at) <= t.flare_radius
-    }
 }
 
 /// A creature's answer to the flare: seconds of stun left and the speed it is driven back at.
@@ -201,11 +197,6 @@ impl Fold {
         }
     }
 
-    /// Whether the lantern's glow at `at` reaches it.
-    pub fn lit(&self, t: &Tuning, at: (f64, f64)) -> bool {
-        self.rect.distance(at) <= t.glow_radius
-    }
-
     /// One step, `lit` if the glow reaches it and the paper power is learned.
     pub fn step(&mut self, t: &Tuning, lit: bool, dt: f64) -> Folding {
         let was = self.up;
@@ -262,11 +253,10 @@ impl Door {
         }
     }
 
-    /// A flare from `at`: opens the door if it reaches the seal; whether it began to open.
-    pub fn flared(&mut self, t: &Tuning, at: (f64, f64)) -> bool {
-        let (dx, dy) = (self.seal.0 - at.0, self.seal.1 - at.1);
-        if self.opening || engine_core::math::sqrt(dx * dx + dy * dy) > t.flare_radius + SEAL_RADIUS
-        {
+    /// A flare: opens the door if it `reached` the seal (the flash's drawn light on the seal, read
+    /// by the game: the engine's track O step 3); whether it began to open.
+    pub fn flared(&mut self, reached: bool) -> bool {
+        if self.opening || !reached {
             return false;
         }
         self.opening = true;

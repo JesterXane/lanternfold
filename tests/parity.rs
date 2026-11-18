@@ -121,17 +121,19 @@ fn walk_run() -> Vec<(u32, u64)> {
 /// Recorded from the `Vignette` struct before the port (P0), and again at P4 when the forest
 /// giant was removed (`DECISIONS.md`, Nov 17, "The ECS port, P4"), and at the engine's track O
 /// step 1, when lights became world units and the game stopped dividing their radius and core by
-/// the rig's scale (only those values in the frame changed). Each `(step, hash)`.
+/// the rig's scale (only those values in the frame changed); the try-out run's again at track O
+/// step 3, when the folds and the flare began reading the lantern's drawn light (the walk, which
+/// never learns the paper power or flares, kept its hashes). Each `(step, hash)`.
 const TRYOUT: [(u32, u64); 9] = [
     (100, 0x63c52b31e5f2e184),
     (200, 0x7a1e5a8b53ae6c7d),
-    (300, 0xe09e3fa96fb248e9),
-    (400, 0x8974615fb7a80d08),
-    (500, 0xcbb34e603071ae80),
-    (600, 0x04ff40c6f557b30a),
-    (700, 0xa84520e19c14d359),
-    (800, 0x749bba38c951695e),
-    (820, 0x0668c7f1f37c7fcf),
+    (300, 0x57bb42ab0d93106f),
+    (400, 0x85af6ad9ed79d7c2),
+    (500, 0xb8f93cbe6191cf2b),
+    (600, 0x8a5b4efa18ec6b94),
+    (700, 0x47dda42e2bd75b5f),
+    (800, 0xe50836437927030d),
+    (820, 0x508c3820ef8fa7e3),
 ];
 const WALK: [(u32, u64); 6] = [
     (100, 0x82ad75cd6a987bb0),
