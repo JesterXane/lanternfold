@@ -271,7 +271,7 @@ depth = 0
 pivot = [0.5, 1.0]
 states = ["unlit", "lit"]
 status = "kept"
-notes = "Take 16 (art round 6), unlit; 230 tall. The lit state is the game's light (art round 1). ASK: one shrine for both chapters or one each."
+notes = "Take 16 (art round 6), unlit; 230 tall. The lit state is the game's light (art round 1). One each (round 17): the Roots Below's is lf-shrine-roots-1, the same lamp grown into roots (rounds 18 and 19)."
 
 [[asset]]
 id = "lamp-memory"
@@ -282,8 +282,10 @@ layer = "playfield"
 depth = 0
 pivot = [0.5, 1.0]
 states = ["unlit", "lit"]
-status = "planned"
-notes = "ASK: one look or six; size."
+recipes = ["lf-lamp-miner", "lf-lamp-sailor", "lf-lamp-scholar", "lf-lamp-child", "lf-lamp-pilgrim", "lf-lamp-watchman"]
+masters = ["masters/prop/lf-lamp-miner-1.png", "masters/prop/lf-lamp-sailor-1.png", "masters/prop/lf-lamp-scholar-1.png", "masters/prop/lf-lamp-child-1.png", "masters/prop/lf-lamp-pilgrim-1.png", "masters/prop/lf-lamp-watchman-1.png"]
+status = "kept"
+notes = "Six old Lamplighters' lamps (art round 18), all kept (rounds 19 and 21); the lit state is the game's light. ASK: size; their stories (written later)."
 
 [[asset]]
 id = "lost-page"
@@ -305,7 +307,7 @@ layer = "playfield"
 depth = 0
 pivot = [0.5, 0.5]
 status = "planned"
-notes = "Six pieces, one entry each once their looks are answered. ASK: each look; whether embers are painted or particles."
+notes = "Six pieces, one entry each once their looks are answered. Embers are both (round 17): the painted core lf-ember-1 (round 21) with code sparks and glow. ASK: the other pieces' looks."
 
 [[asset]]
 id = "dropped-remains"

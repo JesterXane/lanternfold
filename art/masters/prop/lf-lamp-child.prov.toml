@@ -1,0 +1,917 @@
+format = 1
+asset = "lf-lamp-child"
+recipe_hash = "0d4141609da234b4"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "678b906a3d0fb49eee0cbadd687b047010b6b47ccd0d13de70581294968f4d19"
+seed = "1314930576834304307"
+gpu_seconds = 21.85
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, soft loose watercolour washes, side-on 2D game art, a small old unlit lamp standing alone, side-on, the whole lamp in frame with its base on a flat base line, the glass dark with a cold wick, a child's lamp: a small round paper lantern of pale folded paper on a short stick, painted with a little star, slightly crumpled, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, animals, ground, grass, puddle, drop shadow, paper border, white border, multiple lamps, lit flame, glow, light rays, lamp post, table"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "f0db3d86b98eaf6285dd7b00dc8d7541cd339ad457efe6114fd1c8c596aa1327"
+seed = "10222894697169188842"
+gpu_seconds = 21.679
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, soft loose watercolour washes, side-on 2D game art, a small old unlit lamp standing alone, side-on, the whole lamp in frame with its base on a flat base line, the glass dark with a cold wick, a child's lamp: a small round paper lantern of pale folded paper on a short stick, painted with a little star, slightly crumpled, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, animals, ground, grass, puddle, drop shadow, paper border, white border, multiple lamps, lit flame, glow, light rays, lamp post, table"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "dbb258890514ef4db12e3c11673d63c718ff01138ca3dd9a5b12126fbfcf7885"
+seed = "4971884187511723299"
+gpu_seconds = 19.625
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, soft loose watercolour washes, side-on 2D game art, a small old unlit lamp standing alone, side-on, the whole lamp in frame with its base on a flat base line, the glass dark with a cold wick, a child's lamp: a small round paper lantern of pale folded paper on a short stick, painted with a little star, slightly crumpled, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, animals, ground, grass, puddle, drop shadow, paper border, white border, multiple lamps, lit flame, glow, light rays, lamp post, table"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "678b906a3d0fb49eee0cbadd687b047010b6b47ccd0d13de70581294968f4d19"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 31438586.0
+lightness_low = 0.14496452843996757
+lightness_high = 0.9567485930748413
+chroma_high = 0.08879197674715245
+pure_black = 1.6126679488702196e-5
+pure_white = 0.0
+share_within = 0.9723090917638598
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "678b906a3d0fb49eee0cbadd687b047010b6b47ccd0d13de70581294968f4d19"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.33061408976554424
+masters_hash = "e0a28e1f8ac893c6"
+nearest = "lf-root-crawler-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "678b906a3d0fb49eee0cbadd687b047010b6b47ccd0d13de70581294968f4d19"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.011810645682347165
+compared = 0.9993671056529585
+lightness = 0.21463373096116317
+distance = 0.2564103678801547
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "678b906a3d0fb49eee0cbadd687b047010b6b47ccd0d13de70581294968f4d19"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 123772.0
+box_width = 391.0
+box_height = 654.0
+fill = 0.48402512181577856
+feet_line = 832.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "678b906a3d0fb49eee0cbadd687b047010b6b47ccd0d13de70581294968f4d19"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.596987951807229
+cast_hash = "b46019ff0dc6aa11"
+nearest = "lf-guardian-body-far-thigh-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "678b906a3d0fb49eee0cbadd687b047010b6b47ccd0d13de70581294968f4d19"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6991510133889349
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "f0db3d86b98eaf6285dd7b00dc8d7541cd339ad457efe6114fd1c8c596aa1327"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 22640187.0
+lightness_low = 0.08471239434890412
+lightness_high = 0.9584990693279806
+chroma_high = 0.10047440322880064
+pure_black = 0.001891017949630893
+pure_white = 0.0
+share_within = 0.9572515898389001
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "f0db3d86b98eaf6285dd7b00dc8d7541cd339ad457efe6114fd1c8c596aa1327"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.3337231165370095
+masters_hash = "e0a28e1f8ac893c6"
+nearest = "lf-root-crawler-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "f0db3d86b98eaf6285dd7b00dc8d7541cd339ad457efe6114fd1c8c596aa1327"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.010579859609816828
+compared = 1.0
+lightness = 0.25858703459311
+distance = 0.3308515032273842
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "f0db3d86b98eaf6285dd7b00dc8d7541cd339ad457efe6114fd1c8c596aa1327"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 89101.0
+box_width = 335.0
+box_height = 549.0
+fill = 0.48446836853981456
+feet_line = 758.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "f0db3d86b98eaf6285dd7b00dc8d7541cd339ad457efe6114fd1c8c596aa1327"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.6246973365617433
+cast_hash = "b46019ff0dc6aa11"
+nearest = "lf-guardian-body-far-thigh-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "f0db3d86b98eaf6285dd7b00dc8d7541cd339ad457efe6114fd1c8c596aa1327"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.7286185277260594
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "dbb258890514ef4db12e3c11673d63c718ff01138ca3dd9a5b12126fbfcf7885"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 45100756.0
+lightness_low = 0.1086963308751567
+lightness_high = 0.9564263820347264
+chroma_high = 0.10758021874952114
+pure_black = 0.0006328053569656349
+pure_white = 0.0
+share_within = 0.964812940164462
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "dbb258890514ef4db12e3c11673d63c718ff01138ca3dd9a5b12126fbfcf7885"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.3346163515076012
+masters_hash = "e0a28e1f8ac893c6"
+nearest = "lf-root-crawler-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "dbb258890514ef4db12e3c11673d63c718ff01138ca3dd9a5b12126fbfcf7885"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.013473343994499782
+compared = 0.9973208614055933
+lightness = 0.21364786218481338
+distance = 0.35530788611978426
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "dbb258890514ef4db12e3c11673d63c718ff01138ca3dd9a5b12126fbfcf7885"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 177538.0
+box_width = 562.0
+box_height = 706.0
+fill = 0.4474559696752795
+feet_line = 875.0
+edge_touch = 0.0
+stray = 5.632596965156755e-6
+pieces = 2.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "dbb258890514ef4db12e3c11673d63c718ff01138ca3dd9a5b12126fbfcf7885"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.6522380718150517
+cast_hash = "b46019ff0dc6aa11"
+nearest = "guardian-body-near-upper-arm-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "dbb258890514ef4db12e3c11673d63c718ff01138ca3dd9a5b12126fbfcf7885"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.7031317696885719
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 0
+tile = 9
+sheet = "round-19"
+
+[[event]]
+kind = "rejected"
+actor = "owner"
+date = "2026-11-18"
+variant = 0
+sheet = "round-19"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 1
+tile = 10
+sheet = "round-19"
+
+[[event]]
+kind = "rejected"
+actor = "owner"
+date = "2026-11-18"
+variant = 1
+sheet = "round-19"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 2
+tile = 11
+sheet = "round-19"
+
+[[event]]
+kind = "rejected"
+actor = "owner"
+date = "2026-11-18"
+variant = 2
+sheet = "round-19"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "12486ce862c25cfc13a0debcdb3ce80341c1c8b65cb0b85097cab7b42025251d"
+seed = "7600352407793684635"
+gpu_seconds = 23.863
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, soft loose watercolour washes, side-on 2D game art, a small old unlit lamp standing alone, side-on, the whole lamp in frame with its base on a flat base line, the glass dark with a cold wick, a child's lamp: a small round paper lantern of pale folded paper on a short stick, painted with a little star, slightly crumpled, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, animals, ground, grass, puddle, drop shadow, paper border, white border, multiple lamps, round paper ball, balloon, lantern on a stick, lit flame, glow, light rays, lamp post, table"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "fb7ca4052b09b250d9219cd24c0b41900829b62b801c8ccd6638474b645d7ba8"
+seed = "1459782920783621851"
+gpu_seconds = 19.636
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, soft loose watercolour washes, side-on 2D game art, a small old unlit lamp standing alone, side-on, the whole lamp in frame with its base on a flat base line, the glass dark with a cold wick, a child's lamp: a small round paper lantern of pale folded paper on a short stick, painted with a little star, slightly crumpled, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, animals, ground, grass, puddle, drop shadow, paper border, white border, multiple lamps, round paper ball, balloon, lantern on a stick, lit flame, glow, light rays, lamp post, table"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 5
+file = "v005.png"
+sha256 = "f44ba18082403416c5f43bfe2d874e88ceef81b345be46808d9aa2fc458c7d9f"
+seed = "2534781182269885473"
+gpu_seconds = 19.657
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, soft loose watercolour washes, side-on 2D game art, a small old unlit lamp standing alone, side-on, the whole lamp in frame with its base on a flat base line, the glass dark with a cold wick, a child's lamp: a small round paper lantern of pale folded paper on a short stick, painted with a little star, slightly crumpled, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, animals, ground, grass, puddle, drop shadow, paper border, white border, multiple lamps, round paper ball, balloon, lantern on a stick, lit flame, glow, light rays, lamp post, table"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "12486ce862c25cfc13a0debcdb3ce80341c1c8b65cb0b85097cab7b42025251d"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 32387621.0
+lightness_low = 0.05194463740263675
+lightness_high = 0.9496960810209447
+chroma_high = 0.09733618550416713
+pure_black = 0.005347166437448431
+pure_white = 7.718998564297144e-6
+share_within = 0.9635003139007956
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "12486ce862c25cfc13a0debcdb3ce80341c1c8b65cb0b85097cab7b42025251d"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.32326066629526695
+masters_hash = "a9e52932ab1d67eb"
+nearest = "lf-root-crawler-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "12486ce862c25cfc13a0debcdb3ce80341c1c8b65cb0b85097cab7b42025251d"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.010650056699132054
+compared = 0.9998666396080365
+lightness = 0.3506219996947008
+distance = 0.39410027843306805
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "12486ce862c25cfc13a0debcdb3ce80341c1c8b65cb0b85097cab7b42025251d"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 127453.0
+box_width = 390.0
+box_height = 598.0
+fill = 0.5464925821113112
+feet_line = 793.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "12486ce862c25cfc13a0debcdb3ce80341c1c8b65cb0b85097cab7b42025251d"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.636316606311433
+cast_hash = "60659f99883bf1c1"
+nearest = "lf-tallow-body-near-upper-arm-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "12486ce862c25cfc13a0debcdb3ce80341c1c8b65cb0b85097cab7b42025251d"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6668237294023274
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "fb7ca4052b09b250d9219cd24c0b41900829b62b801c8ccd6638474b645d7ba8"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 28620447.0
+lightness_low = 0.04381180397263885
+lightness_high = 0.9520799857165423
+chroma_high = 0.1106450206846426
+pure_black = 0.004729590701361163
+pure_white = 0.0
+share_within = 0.915971787582493
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "fb7ca4052b09b250d9219cd24c0b41900829b62b801c8ccd6638474b645d7ba8"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.3162668024727517
+masters_hash = "a9e52932ab1d67eb"
+nearest = "lf-root-crawler-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "fb7ca4052b09b250d9219cd24c0b41900829b62b801c8ccd6638474b645d7ba8"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.010243550703453374
+compared = 0.9804962906114095
+lightness = 0.4695882920234444
+distance = 0.4724180110912181
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "fb7ca4052b09b250d9219cd24c0b41900829b62b801c8ccd6638474b645d7ba8"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 112606.0
+box_width = 368.0
+box_height = 689.0
+fill = 0.4441140278917145
+feet_line = 862.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "fb7ca4052b09b250d9219cd24c0b41900829b62b801c8ccd6638474b645d7ba8"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.6088390501319261
+cast_hash = "60659f99883bf1c1"
+nearest = "lf-guardian-body-far-thigh-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "fb7ca4052b09b250d9219cd24c0b41900829b62b801c8ccd6638474b645d7ba8"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.626690220027465
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 5
+file = "v005.png"
+sha256 = "f44ba18082403416c5f43bfe2d874e88ceef81b345be46808d9aa2fc458c7d9f"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 28517414.0
+lightness_low = 0.0
+lightness_high = 0.9682661620170914
+chroma_high = 0.0996560855237345
+pure_black = 0.011059558205382859
+pure_white = 8.906838467190609e-6
+share_within = 0.9395465170860163
+findings = ["fail palette.no_pure_black: 1.11% of the image is pure black (#000000), above the 1.02% `palette.no_pure_black` allows"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 5
+file = "v005.png"
+sha256 = "f44ba18082403416c5f43bfe2d874e88ceef81b345be46808d9aa2fc458c7d9f"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.32811952695999747
+masters_hash = "a9e52932ab1d67eb"
+nearest = "lf-root-crawler-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 5
+file = "v005.png"
+sha256 = "f44ba18082403416c5f43bfe2d874e88ceef81b345be46808d9aa2fc458c7d9f"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.013645416796908724
+compared = 0.9999974301779345
+lightness = 0.36866516458112164
+distance = 0.4011389516852343
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 5
+file = "v005.png"
+sha256 = "f44ba18082403416c5f43bfe2d874e88ceef81b345be46808d9aa2fc458c7d9f"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 112211.0
+box_width = 330.0
+box_height = 661.0
+fill = 0.5144225920322744
+feet_line = 894.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 5
+file = "v005.png"
+sha256 = "f44ba18082403416c5f43bfe2d874e88ceef81b345be46808d9aa2fc458c7d9f"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.5907407407407408
+cast_hash = "60659f99883bf1c1"
+nearest = "lf-tallow-body-far-thigh-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 5
+file = "v005.png"
+sha256 = "f44ba18082403416c5f43bfe2d874e88ceef81b345be46808d9aa2fc458c7d9f"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6376700016908206
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "678b906a3d0fb49eee0cbadd687b047010b6b47ccd0d13de70581294968f4d19"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.33061408976554424
+masters_hash = "a9e52932ab1d67eb"
+nearest = "lf-root-crawler-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "678b906a3d0fb49eee0cbadd687b047010b6b47ccd0d13de70581294968f4d19"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.596987951807229
+cast_hash = "60659f99883bf1c1"
+nearest = "lf-guardian-body-far-thigh-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "f0db3d86b98eaf6285dd7b00dc8d7541cd339ad457efe6114fd1c8c596aa1327"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.3337231165370095
+masters_hash = "a9e52932ab1d67eb"
+nearest = "lf-root-crawler-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "f0db3d86b98eaf6285dd7b00dc8d7541cd339ad457efe6114fd1c8c596aa1327"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.6246973365617433
+cast_hash = "60659f99883bf1c1"
+nearest = "lf-guardian-body-far-thigh-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "dbb258890514ef4db12e3c11673d63c718ff01138ca3dd9a5b12126fbfcf7885"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.3346163515076012
+masters_hash = "a9e52932ab1d67eb"
+nearest = "lf-root-crawler-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "dbb258890514ef4db12e3c11673d63c718ff01138ca3dd9a5b12126fbfcf7885"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.6522380718150517
+cast_hash = "60659f99883bf1c1"
+nearest = "guardian-body-near-upper-arm-1.png"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 0
+tile = 6
+sheet = "round-20"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 1
+tile = 7
+sheet = "round-20"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 2
+tile = 8
+sheet = "round-20"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 3
+tile = 9
+sheet = "round-20"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 4
+tile = 10
+sheet = "round-20"
+
+[[event]]
+kind = "selected"
+actor = "owner"
+date = "2026-11-18"
+variant = 4
+sheet = "round-20"
+master = "lf-lamp-child-1.png"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 5
+tile = 11
+sheet = "round-20"
