@@ -1,0 +1,26 @@
+format = 1
+asset = "guardian-body-head"
+recipe_hash = "637575b4563ffc07"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "guardian-body-head-1.png"
+sha256 = "9f3987e54c9a1a3d6401d5b50759acde334f7ed6a5c882f37e8566bafbb7da38"
+from = "masters/character/lf-guardian-body-1.png"
+from_sha256 = "2f141a9473adbae04274c7af4c0085728fef75af960b269a17b613bb0cedf198"
+rig = "guardian-body"
+part = "head"
+crop = [491, 271, 122, 207]
+scale = 4
+outline = [[503, 272], [607, 272], [614, 330], [602, 377], [577, 397], [562, 462], [523, 462], [503, 422], [498, 350]]
+extend = []

@@ -1,0 +1,546 @@
+format = 1
+asset = "lf-guardian-dressed"
+recipe_hash = "64379d961eeee957"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "85a9a1ae8d3aa6dcf1100448389dfe04157457074fd56518323cd99652fcfb3f"
+seed = "8954513371721484756"
+gpu_seconds = 43.952
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents; the same old hooded man in exactly the same place and size, the same pale green hooded robe, long white beard, boots, the near hand gripping the tall iron lantern pole in front of him, the same unlit lantern, but his far arm is no longer stretched out: it now hangs straight down at his side inside its wide robe sleeve, the hand relaxed by his hip, side-on, on a plain flat light grey background"
+negative = "photograph, 3d render, digital painting, airbrush, smooth gradients, lettering, watermark, frame, signature, moved, cropped, background scenery, arm stretched out, outstretched arm, raised hand, open palm, lit flame, glow, ground, shadow"
+reference = "64f5f9ba0be62a27d4db8cac4153d12b02c86269cbee1c7adf001924cd98ab3b"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "79672ca4441effd46d5a51af0a329d5a43b633d89678695fff9745d9a4f78305"
+seed = "16013192951544064743"
+gpu_seconds = 41.684
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents; the same old hooded man in exactly the same place and size, the same pale green hooded robe, long white beard, boots, the near hand gripping the tall iron lantern pole in front of him, the same unlit lantern, but his far arm is no longer stretched out: it now hangs straight down at his side inside its wide robe sleeve, the hand relaxed by his hip, side-on, on a plain flat light grey background"
+negative = "photograph, 3d render, digital painting, airbrush, smooth gradients, lettering, watermark, frame, signature, moved, cropped, background scenery, arm stretched out, outstretched arm, raised hand, open palm, lit flame, glow, ground, shadow"
+reference = "64f5f9ba0be62a27d4db8cac4153d12b02c86269cbee1c7adf001924cd98ab3b"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "620e8aaa63a31a24463cff6399404fe3973787f35c92536ba194f4d8dc8fae04"
+seed = "1068038261520463044"
+gpu_seconds = 41.778
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents; the same old hooded man in exactly the same place and size, the same pale green hooded robe, long white beard, boots, the near hand gripping the tall iron lantern pole in front of him, the same unlit lantern, but his far arm is no longer stretched out: it now hangs straight down at his side inside its wide robe sleeve, the hand relaxed by his hip, side-on, on a plain flat light grey background"
+negative = "photograph, 3d render, digital painting, airbrush, smooth gradients, lettering, watermark, frame, signature, moved, cropped, background scenery, arm stretched out, outstretched arm, raised hand, open palm, lit flame, glow, ground, shadow"
+reference = "64f5f9ba0be62a27d4db8cac4153d12b02c86269cbee1c7adf001924cd98ab3b"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "04d60368c5e26f7002b64f7b2760f15c4cc1d4ae78e4aae554d38f6cdaf1cde1"
+seed = "5822468441466670199"
+gpu_seconds = 41.476
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents; the same old hooded man in exactly the same place and size, the same pale green hooded robe, long white beard, boots, the near hand gripping the tall iron lantern pole in front of him, the same unlit lantern, but his far arm is no longer stretched out: it now hangs straight down at his side inside its wide robe sleeve, the hand relaxed by his hip, side-on, on a plain flat light grey background"
+negative = "photograph, 3d render, digital painting, airbrush, smooth gradients, lettering, watermark, frame, signature, moved, cropped, background scenery, arm stretched out, outstretched arm, raised hand, open palm, lit flame, glow, ground, shadow"
+reference = "64f5f9ba0be62a27d4db8cac4153d12b02c86269cbee1c7adf001924cd98ab3b"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "85a9a1ae8d3aa6dcf1100448389dfe04157457074fd56518323cd99652fcfb3f"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 44420854.0
+lightness_low = 0.0
+lightness_high = 0.955246196554925
+chroma_high = 0.09603844865655765
+pure_black = 0.013443235467737744
+pure_white = 0.0
+share_within = 0.9343258911681437
+findings = ["fail palette.no_pure_black: 1.34% of the image is pure black (#000000), above the 1.02% `palette.no_pure_black` allows"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "85a9a1ae8d3aa6dcf1100448389dfe04157457074fd56518323cd99652fcfb3f"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.8235434769631127
+masters_hash = "4c43a841884ea483"
+nearest = "lf-guardian-robed-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "85a9a1ae8d3aa6dcf1100448389dfe04157457074fd56518323cd99652fcfb3f"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.021602781432342566
+compared = 0.9929138174307586
+lightness = 0.3081071755490611
+distance = 0.3395505316997758
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "85a9a1ae8d3aa6dcf1100448389dfe04157457074fd56518323cd99652fcfb3f"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 174938.0
+box_width = 408.0
+box_height = 919.0
+fill = 0.4665610531481363
+feet_line = 968.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "85a9a1ae8d3aa6dcf1100448389dfe04157457074fd56518323cd99652fcfb3f"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.6034334763948498
+cast_hash = "32b3e2c296fb8b7e"
+nearest = "bt-wanderer-body-far-upper-arm-fill-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "85a9a1ae8d3aa6dcf1100448389dfe04157457074fd56518323cd99652fcfb3f"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6014920386684921
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "79672ca4441effd46d5a51af0a329d5a43b633d89678695fff9745d9a4f78305"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 45368248.0
+lightness_low = 0.030377408234069075
+lightness_high = 0.9361676885920203
+chroma_high = 0.0871367026545381
+pure_black = 0.00733164745528635
+pure_white = 0.0
+share_within = 0.9456803798110079
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "79672ca4441effd46d5a51af0a329d5a43b633d89678695fff9745d9a4f78305"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.8069183012107914
+masters_hash = "4c43a841884ea483"
+nearest = "lf-guardian-robed-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "79672ca4441effd46d5a51af0a329d5a43b633d89678695fff9745d9a4f78305"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.021388086222769723
+compared = 0.9942484077745944
+lightness = 0.3056583107165085
+distance = 0.3304827264095515
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "79672ca4441effd46d5a51af0a329d5a43b633d89678695fff9745d9a4f78305"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 178641.0
+box_width = 416.0
+box_height = 919.0
+fill = 0.46727473424290616
+feet_line = 968.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "79672ca4441effd46d5a51af0a329d5a43b633d89678695fff9745d9a4f78305"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.6093220338983051
+cast_hash = "32b3e2c296fb8b7e"
+nearest = "bt-wanderer-body-far-upper-arm-fill-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "79672ca4441effd46d5a51af0a329d5a43b633d89678695fff9745d9a4f78305"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.5730030879588556
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "620e8aaa63a31a24463cff6399404fe3973787f35c92536ba194f4d8dc8fae04"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 44337672.0
+lightness_low = 0.04381180397263885
+lightness_high = 0.9478072046123922
+chroma_high = 0.10082985710493
+pure_black = 0.003757166140793319
+pure_white = 0.0
+share_within = 0.9562826167327865
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "620e8aaa63a31a24463cff6399404fe3973787f35c92536ba194f4d8dc8fae04"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.8391991026043192
+masters_hash = "4c43a841884ea483"
+nearest = "lf-guardian-robed-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "620e8aaa63a31a24463cff6399404fe3973787f35c92536ba194f4d8dc8fae04"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.02118277657879737
+compared = 0.9935434068537418
+lightness = 0.2813203468322955
+distance = 0.31434158611352625
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "620e8aaa63a31a24463cff6399404fe3973787f35c92536ba194f4d8dc8fae04"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 174579.0
+box_width = 407.0
+box_height = 919.0
+fill = 0.4667475864429074
+feet_line = 968.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "620e8aaa63a31a24463cff6399404fe3973787f35c92536ba194f4d8dc8fae04"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.6024489795918367
+cast_hash = "32b3e2c296fb8b7e"
+nearest = "lf-tallow-body-far-upper-arm-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "620e8aaa63a31a24463cff6399404fe3973787f35c92536ba194f4d8dc8fae04"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6251776514636791
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "04d60368c5e26f7002b64f7b2760f15c4cc1d4ae78e4aae554d38f6cdaf1cde1"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 43898970.0
+lightness_low = 0.04822112978682869
+lightness_high = 0.9432486115721241
+chroma_high = 0.09674257294966501
+pure_black = 0.002939841185339884
+pure_white = 0.0
+share_within = 0.9519354554332368
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "04d60368c5e26f7002b64f7b2760f15c4cc1d4ae78e4aae554d38f6cdaf1cde1"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.8474564811579391
+masters_hash = "4c43a841884ea483"
+nearest = "lf-guardian-robed-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "04d60368c5e26f7002b64f7b2760f15c4cc1d4ae78e4aae554d38f6cdaf1cde1"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.021718322776138027
+compared = 0.9953566768616297
+lightness = 0.2819041352154949
+distance = 0.3074923768369992
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "04d60368c5e26f7002b64f7b2760f15c4cc1d4ae78e4aae554d38f6cdaf1cde1"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 172883.0
+box_width = 408.0
+box_height = 919.0
+fill = 0.4610803516183405
+feet_line = 968.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "04d60368c5e26f7002b64f7b2760f15c4cc1d4ae78e4aae554d38f6cdaf1cde1"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.6062176165803109
+cast_hash = "32b3e2c296fb8b7e"
+nearest = "bt-wanderer-body-far-upper-arm-fill-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "04d60368c5e26f7002b64f7b2760f15c4cc1d4ae78e4aae554d38f6cdaf1cde1"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.5937272166707609
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 1
+tile = 0
+sheet = "guardian-dressed"
+
+[[event]]
+kind = "selected"
+actor = "owner"
+date = "2026-11-18"
+variant = 1
+sheet = "guardian-dressed"
+master = "lf-guardian-dressed-1.png"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 2
+tile = 1
+sheet = "guardian-dressed"
+
+[[event]]
+kind = "rejected"
+actor = "owner"
+date = "2026-11-18"
+variant = 2
+sheet = "guardian-dressed"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 3
+tile = 2
+sheet = "guardian-dressed"
+
+[[event]]
+kind = "rejected"
+actor = "owner"
+date = "2026-11-18"
+variant = 3
+sheet = "guardian-dressed"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 0
+tile = 3
+sheet = "guardian-dressed"

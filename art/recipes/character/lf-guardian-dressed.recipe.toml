@@ -1,0 +1,29 @@
+# The robed guardian with his far arm down (DECISIONS.md, 2026-11-18, "The art session", round 14):
+# klein's edit of his kept picture (lf-guardian-robed-1, take 3) so the outstretched arm hangs at
+# his side like his kept base body (lf-guardian-body-1); his robe and hood are cut from the keep and
+# hung on that body as cloth. The owner keeps.
+format = 1
+id = "lf-guardian-dressed"
+kind = "image"
+class = "character"
+place = "roots-below"
+route = "model"
+brief = "The robed guardian exactly as kept (take 3), the same hood, robe, beard, boots, lantern pole and lantern, the near hand on the pole, but his far arm now hanging down at his side in its wide sleeve, the hand relaxed."
+seed = 9201
+
+[model]
+workflow = "templates/flux2-klein-base-4b-edit-cutout.api.json"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+reference = "64f5f9ba0be62a27d4db8cac4153d12b02c86269cbee1c7adf001924cd98ab3b"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents; the same old hooded man in exactly the same place and size, the same pale green hooded robe, long white beard, boots, the near hand gripping the tall iron lantern pole in front of him, the same unlit lantern, but his far arm is no longer stretched out: it now hangs straight down at his side inside its wide robe sleeve, the hand relaxed by his hip, side-on, on a plain flat light grey background"
+negative = "photograph, 3d render, digital painting, airbrush, smooth gradients, lettering, watermark, frame, signature, moved, cropped, background scenery, arm stretched out, outstretched arm, raised hand, open palm, lit flame, glow, ground, shadow"
+width = 1024
+height = 1024
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }
+reference = { node = "90", input = "image" }

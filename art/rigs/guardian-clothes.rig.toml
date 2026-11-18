@@ -1,0 +1,66 @@
+# The robed guardian's clothes (DECISIONS.md, 2026-11-18, "The art session", rounds 13 to 15): cut
+# from the owner's keep of his robed picture with the far arm down, painted over his base body in
+# the same pose, and hung on bones of the body's rig (parents named here are guardian-body's: head,
+# torso, near-upper-arm, near-forearm, far-forearm). The robe is three bands on a bone chain, and
+# the blue lining at his back a band of its own, that the engine's secondary motion swings; each
+# lower band runs up under the one above. The hood holds his face and beard as painted. Outlines and
+# pivots are in the master's pixels (1024 by 1024); parts are listed front to back.
+format = 1
+id = "guardian-clothes"
+master = "masters/character/lf-guardian-dressed-1.png"
+master_sha256 = "79672ca4441effd46d5a51af0a329d5a43b633d89678695fff9745d9a4f78305"
+class = "character"
+
+[[part]]
+id = "near-hand"
+parent = "near-forearm"
+pivot = [637, 685]
+outline = [[612, 678], [662, 678], [664, 742], [616, 742]]
+
+[[part]]
+id = "sleeve-lower"
+parent = "near-forearm"
+pivot = [640, 560]
+outline = [[590, 552], [710, 552], [719, 692], [694, 714], [650, 709], [598, 684]]
+
+[[part]]
+id = "sleeve-upper"
+parent = "near-upper-arm"
+pivot = [630, 445]
+outline = [[588, 430], [684, 428], [707, 540], [707, 580], [593, 580]]
+
+[[part]]
+id = "hood"
+parent = "head"
+pivot = [560, 400]
+outline = [[503, 268], [648, 260], [676, 274], [682, 360], [695, 447], [600, 457], [528, 454], [508, 412], [498, 340]]
+
+[[part]]
+id = "robe-top"
+parent = "torso"
+pivot = [570, 440]
+outline = [[507, 433], [682, 433], [687, 602], [500, 602]]
+
+[[part]]
+id = "robe-mid"
+parent = "robe-top"
+pivot = [575, 585]
+outline = [[456, 578], [692, 578], [697, 762], [463, 762]]
+
+[[part]]
+id = "robe-hem"
+parent = "robe-mid"
+pivot = [580, 745]
+outline = [[463, 738], [700, 738], [733, 900], [723, 935], [468, 935], [462, 900]]
+
+[[part]]
+id = "lining"
+parent = "torso"
+pivot = [700, 605]
+outline = [[668, 598], [750, 598], [750, 780], [693, 777], [673, 732]]
+
+[[part]]
+id = "far-sleeve"
+parent = "far-forearm"
+pivot = [500, 470]
+outline = [[422, 436], [517, 432], [522, 512], [507, 572], [428, 572], [418, 512]]

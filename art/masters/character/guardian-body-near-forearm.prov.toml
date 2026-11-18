@@ -1,0 +1,26 @@
+format = 1
+asset = "guardian-body-near-forearm"
+recipe_hash = "637575b4563ffc07"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "guardian-body-near-forearm-1.png"
+sha256 = "fd6b996146ae9ee97564e6559b747ac7ba89079da6a7231a7d166d8abc9cf758"
+from = "masters/character/lf-guardian-body-1.png"
+from_sha256 = "2f141a9473adbae04274c7af4c0085728fef75af960b269a17b613bb0cedf198"
+rig = "guardian-body"
+part = "near-forearm"
+crop = [566, 512, 107, 212]
+scale = 4
+outline = [[588, 528], [662, 528], [658, 640], [632, 708], [582, 708], [582, 630]]
+extend = []

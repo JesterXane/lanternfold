@@ -1,0 +1,26 @@
+format = 1
+asset = "guardian-body-far-upper-arm"
+recipe_hash = "637575b4563ffc07"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "guardian-body-far-upper-arm-1.png"
+sha256 = "6ccdb87e26d62371f8c1f681e61e7fd9d6af6b68f5e79bd9bfeed9dab8b68949"
+from = "masters/character/lf-guardian-body-1.png"
+from_sha256 = "2f141a9473adbae04274c7af4c0085728fef75af960b269a17b613bb0cedf198"
+rig = "guardian-body"
+part = "far-upper-arm"
+crop = [437, 382, 146, 161]
+scale = 6
+outline = [[503, 396], [567, 403], [562, 452], [507, 522], [460, 530], [453, 493], [493, 438]]
+extend = []

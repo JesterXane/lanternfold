@@ -1,0 +1,41 @@
+format = 1
+asset = "guardian-clothes-sleeve-lower"
+recipe_hash = "dedcb8027bcfebc2"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "guardian-clothes-sleeve-lower-1.png"
+sha256 = "9b701fc2d8e33f97deb6db60eee64d7172faf6873e79ff853cae01fc42335adc"
+from = "masters/character/lf-guardian-dressed-1.png"
+from_sha256 = "79672ca4441effd46d5a51af0a329d5a43b633d89678695fff9745d9a4f78305"
+rig = "guardian-clothes"
+part = "sleeve-lower"
+crop = [574, 536, 161, 194]
+scale = 5
+outline = [[590, 552], [710, 552], [719, 692], [694, 714], [650, 709], [598, 684]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "guardian-clothes-sleeve-lower-1.png"
+sha256 = "9b701fc2d8e33f97deb6db60eee64d7172faf6873e79ff853cae01fc42335adc"
+from = "masters/character/lf-guardian-dressed-1.png"
+from_sha256 = "79672ca4441effd46d5a51af0a329d5a43b633d89678695fff9745d9a4f78305"
+rig = "guardian-clothes"
+part = "sleeve-lower"
+crop = [574, 536, 161, 194]
+scale = 5
+outline = [[590, 552], [710, 552], [719, 692], [694, 714], [650, 709], [598, 684]]
+extend = []

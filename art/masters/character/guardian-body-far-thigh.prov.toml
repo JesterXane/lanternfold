@@ -1,0 +1,26 @@
+format = 1
+asset = "guardian-body-far-thigh"
+recipe_hash = "637575b4563ffc07"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "guardian-body-far-thigh-1.png"
+sha256 = "ae456d0253a0445fb8057a71c7bccb0322b2cef715d9835dd3887aed968f5130"
+from = "masters/character/lf-guardian-body-1.png"
+from_sha256 = "2f141a9473adbae04274c7af4c0085728fef75af960b269a17b613bb0cedf198"
+rig = "guardian-body"
+part = "far-thigh"
+crop = [483, 596, 105, 208]
+scale = 4
+outline = [[496, 612], [572, 612], [572, 785], [500, 790]]
+extend = []

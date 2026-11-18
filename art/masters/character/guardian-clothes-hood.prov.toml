@@ -1,0 +1,41 @@
+format = 1
+asset = "guardian-clothes-hood"
+recipe_hash = "dedcb8027bcfebc2"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "guardian-clothes-hood-1.png"
+sha256 = "fee32b1456f664cd4f833a00a188b46f375ae52fdd7e24c7af0ce41e7ecdec8b"
+from = "masters/character/lf-guardian-dressed-1.png"
+from_sha256 = "79672ca4441effd46d5a51af0a329d5a43b633d89678695fff9745d9a4f78305"
+rig = "guardian-clothes"
+part = "hood"
+crop = [496, 252, 202, 221]
+scale = 4
+outline = [[503, 268], [645, 264], [666, 278], [670, 360], [687, 447], [600, 457], [528, 454], [508, 412], [498, 340]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "guardian-clothes-hood-2.png"
+sha256 = "3f82d366b6732239a9af519ede18d8103177dc23ed878609e710e34ff563a59d"
+from = "masters/character/lf-guardian-dressed-1.png"
+from_sha256 = "79672ca4441effd46d5a51af0a329d5a43b633d89678695fff9745d9a4f78305"
+rig = "guardian-clothes"
+part = "hood"
+crop = [496, 251, 202, 222]
+scale = 4
+outline = [[503, 268], [648, 260], [676, 274], [682, 360], [695, 447], [600, 457], [528, 454], [508, 412], [498, 340]]
+extend = []

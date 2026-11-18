@@ -1,0 +1,26 @@
+format = 1
+asset = "guardian-body-far-forearm"
+recipe_hash = "637575b4563ffc07"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "guardian-body-far-forearm-1.png"
+sha256 = "fea70f5ab0b1124fb112420f277c0d16ab805c9ec0ecd6f630c247f357f8a281"
+from = "masters/character/lf-guardian-body-1.png"
+from_sha256 = "2f141a9473adbae04274c7af4c0085728fef75af960b269a17b613bb0cedf198"
+rig = "guardian-body"
+part = "far-forearm"
+crop = [383, 392, 140, 152]
+scale = 6
+outline = [[393, 408], [447, 408], [472, 458], [507, 503], [492, 537], [453, 537], [428, 482], [396, 472]]
+extend = []

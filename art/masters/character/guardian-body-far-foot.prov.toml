@@ -1,0 +1,26 @@
+format = 1
+asset = "guardian-body-far-foot"
+recipe_hash = "637575b4563ffc07"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "guardian-body-far-foot-1.png"
+sha256 = "e60133f2d83278953a864174289754b3624578706b8cb3b4bfc776e762ba6ddc"
+from = "masters/character/lf-guardian-body-1.png"
+from_sha256 = "2f141a9473adbae04274c7af4c0085728fef75af960b269a17b613bb0cedf198"
+rig = "guardian-body"
+part = "far-foot"
+crop = [475, 864, 117, 102]
+scale = 8
+outline = [[486, 880], [572, 880], [576, 950], [486, 950]]
+extend = []
