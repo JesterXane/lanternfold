@@ -1,0 +1,71 @@
+format = 1
+asset = "root-crawler-segment-2"
+recipe_hash = "1c918f07adf4a5d9"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "root-crawler-segment-2-1.png"
+sha256 = "961c8eb1da90ba51f2b7743e29d32569c1806c0ca3e730ab82c9043762e7f65e"
+from = "masters/creature/lf-root-crawler-1.png"
+from_sha256 = "49bc9771884baebd2c0a468567c9ad688e23ce48ac8baa4d93f747880d4fa995"
+rig = "root-crawler"
+part = "segment-2"
+crop = [225, 353, 229, 362]
+scale = 2
+outline = [[241, 369], [358, 369], [438, 407], [438, 745], [241, 745]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "root-crawler-segment-2-2.png"
+sha256 = "0cc2e0c42112a0800a84ce5b991ee69ebf427b30909da37ef0190c873f55edef"
+from = "masters/creature/lf-root-crawler-1.png"
+from_sha256 = "49bc9771884baebd2c0a468567c9ad688e23ce48ac8baa4d93f747880d4fa995"
+rig = "root-crawler"
+part = "segment-2"
+crop = [220, 353, 238, 362]
+scale = 2
+outline = [[236, 361], [359, 361], [442, 401], [442, 756], [236, 756]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "root-crawler-segment-2-3.png"
+sha256 = "c5a32b47958365ebcf90169d0a3577ec43f2968eeb8b53a8bc5bae02ebaad8d2"
+from = "masters/creature/lf-root-crawler-1.png"
+from_sha256 = "49bc9771884baebd2c0a468567c9ad688e23ce48ac8baa4d93f747880d4fa995"
+rig = "root-crawler"
+part = "segment-2"
+crop = [214, 353, 249, 362]
+scale = 2
+outline = [[230, 353], [360, 353], [447, 395], [447, 767], [230, 767]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "root-crawler-segment-2-3.png"
+sha256 = "c5a32b47958365ebcf90169d0a3577ec43f2968eeb8b53a8bc5bae02ebaad8d2"
+from = "masters/creature/lf-root-crawler-1.png"
+from_sha256 = "49bc9771884baebd2c0a468567c9ad688e23ce48ac8baa4d93f747880d4fa995"
+rig = "root-crawler"
+part = "segment-2"
+crop = [214, 353, 249, 362]
+scale = 2
+outline = [[230, 353], [360, 353], [447, 395], [447, 767], [230, 767]]
+extend = []

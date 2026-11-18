@@ -1,0 +1,499 @@
+format = 1
+asset = "lf-inkcap-toad-far-front-leg-fill"
+recipe_hash = "8cfd5b0fff707c9c"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "aef5a39ec12cf68a5be030915e90c5e3b0ed89e49ee9a79132ad84f5e3a6ec15"
+seed = "17695891107535950449"
+gpu_seconds = 12.775
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same mottled blue-grey toad leg skin continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "9b53b74dfc0628aafb8065413f5e0db7190db95bf17ce1063a63a7a6f4da2539"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 928
+height = 592
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "d9d112a8ac4360e31d91d0f6fc6f1d8632bb265c7757a2f9a99c795810dceb4f"
+seed = "10843411731760883059"
+gpu_seconds = 10.48
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same mottled blue-grey toad leg skin continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "9b53b74dfc0628aafb8065413f5e0db7190db95bf17ce1063a63a7a6f4da2539"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 928
+height = 592
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "6fa2d20da8653f200a7487b7b427effd442052f35ff7ade0a7e1583eee17fad4"
+seed = "7286040325376744685"
+gpu_seconds = 10.574
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same mottled blue-grey toad leg skin continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "9b53b74dfc0628aafb8065413f5e0db7190db95bf17ce1063a63a7a6f4da2539"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 928
+height = 592
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "d13cc5a4f9674417ca8397c9612c71d771da6937aac85a30eae24b13919514f6"
+seed = "13722918705159442816"
+gpu_seconds = 10.433
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same mottled blue-grey toad leg skin continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "9b53b74dfc0628aafb8065413f5e0db7190db95bf17ce1063a63a7a6f4da2539"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 928
+height = 592
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "aef5a39ec12cf68a5be030915e90c5e3b0ed89e49ee9a79132ad84f5e3a6ec15"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 43864335.0
+lightness_low = 0.06720461525885703
+lightness_high = 0.8688332938290896
+chroma_high = 0.07229088551209159
+pure_black = 0.00212769668114198
+pure_white = 0.0
+share_within = 0.9877570240150683
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "aef5a39ec12cf68a5be030915e90c5e3b0ed89e49ee9a79132ad84f5e3a6ec15"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.8757898204643235
+masters_hash = "c862208e0216ae9c"
+nearest = "inkcap-toad-far-front-leg-3.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "aef5a39ec12cf68a5be030915e90c5e3b0ed89e49ee9a79132ad84f5e3a6ec15"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.018463291418871392
+compared = 1.0
+lightness = 0.045701608717046184
+distance = 0.09284633064744739
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "aef5a39ec12cf68a5be030915e90c5e3b0ed89e49ee9a79132ad84f5e3a6ec15"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 172017.0
+box_width = 825.0
+box_height = 495.0
+fill = 0.4212231404958678
+feet_line = 543.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 928 by 592", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "aef5a39ec12cf68a5be030915e90c5e3b0ed89e49ee9a79132ad84f5e3a6ec15"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.544355875546413
+cast_hash = "2e301be4dee87556"
+nearest = "bt-wanderer-body-far-foot-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "aef5a39ec12cf68a5be030915e90c5e3b0ed89e49ee9a79132ad84f5e3a6ec15"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.5443807282849907
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "d9d112a8ac4360e31d91d0f6fc6f1d8632bb265c7757a2f9a99c795810dceb4f"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 43864335.0
+lightness_low = 0.07265805199668093
+lightness_high = 0.8637035333529481
+chroma_high = 0.07229088551209159
+pure_black = 0.0013952109384537574
+pure_white = 0.0
+share_within = 0.990268403704285
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "d9d112a8ac4360e31d91d0f6fc6f1d8632bb265c7757a2f9a99c795810dceb4f"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.8948203977597607
+masters_hash = "c862208e0216ae9c"
+nearest = "inkcap-toad-far-front-leg-3.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "d9d112a8ac4360e31d91d0f6fc6f1d8632bb265c7757a2f9a99c795810dceb4f"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.018463291418871392
+compared = 1.0
+lightness = 0.05628407756152152
+distance = 0.09025701392419398
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "d9d112a8ac4360e31d91d0f6fc6f1d8632bb265c7757a2f9a99c795810dceb4f"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 172017.0
+box_width = 825.0
+box_height = 495.0
+fill = 0.4212231404958678
+feet_line = 543.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 928 by 592", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "d9d112a8ac4360e31d91d0f6fc6f1d8632bb265c7757a2f9a99c795810dceb4f"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.544355875546413
+cast_hash = "2e301be4dee87556"
+nearest = "bt-wanderer-body-far-foot-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "d9d112a8ac4360e31d91d0f6fc6f1d8632bb265c7757a2f9a99c795810dceb4f"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.5164940238219667
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "6fa2d20da8653f200a7487b7b427effd442052f35ff7ade0a7e1583eee17fad4"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 43864335.0
+lightness_low = 0.06764677983734288
+lightness_high = 0.8753840359448966
+chroma_high = 0.07302484224921496
+pure_black = 0.001645186231593389
+pure_white = 0.0
+share_within = 0.987594249405582
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "6fa2d20da8653f200a7487b7b427effd442052f35ff7ade0a7e1583eee17fad4"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.8676294029023571
+masters_hash = "c862208e0216ae9c"
+nearest = "inkcap-toad-far-front-leg-3.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "6fa2d20da8653f200a7487b7b427effd442052f35ff7ade0a7e1583eee17fad4"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.018463291418871392
+compared = 1.0
+lightness = 0.05256901013952962
+distance = 0.09726148546294977
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "6fa2d20da8653f200a7487b7b427effd442052f35ff7ade0a7e1583eee17fad4"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 172017.0
+box_width = 825.0
+box_height = 495.0
+fill = 0.4212231404958678
+feet_line = 543.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 928 by 592", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "6fa2d20da8653f200a7487b7b427effd442052f35ff7ade0a7e1583eee17fad4"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.544355875546413
+cast_hash = "2e301be4dee87556"
+nearest = "bt-wanderer-body-far-foot-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "6fa2d20da8653f200a7487b7b427effd442052f35ff7ade0a7e1583eee17fad4"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.5246945052175163
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "d13cc5a4f9674417ca8397c9612c71d771da6937aac85a30eae24b13919514f6"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 43864335.0
+lightness_low = 0.06923949790124433
+lightness_high = 0.869099402880686
+chroma_high = 0.07229088551209159
+pure_black = 0.001604492579221821
+pure_white = 0.0
+share_within = 0.9890010871018562
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "d13cc5a4f9674417ca8397c9612c71d771da6937aac85a30eae24b13919514f6"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.8688171242193704
+masters_hash = "c862208e0216ae9c"
+nearest = "inkcap-toad-far-front-leg-3.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "d13cc5a4f9674417ca8397c9612c71d771da6937aac85a30eae24b13919514f6"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.018463291418871392
+compared = 1.0
+lightness = 0.053318991495240366
+distance = 0.08996282892797203
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "d13cc5a4f9674417ca8397c9612c71d771da6937aac85a30eae24b13919514f6"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 172017.0
+box_width = 825.0
+box_height = 495.0
+fill = 0.4212231404958678
+feet_line = 543.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 928 by 592", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "d13cc5a4f9674417ca8397c9612c71d771da6937aac85a30eae24b13919514f6"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.544355875546413
+cast_hash = "2e301be4dee87556"
+nearest = "bt-wanderer-body-far-foot-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "d13cc5a4f9674417ca8397c9612c71d771da6937aac85a30eae24b13919514f6"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.5725401445014404
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "picked"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+master = "lf-inkcap-toad-far-front-leg-fill-1.png"
+why = "Builder's pick (owner: the builder picks fills): the leg's mottled skin continues behind the body; least grey left."

@@ -1,0 +1,56 @@
+format = 1
+asset = "spore-puffer-body"
+recipe_hash = "204bffe28ef8db76"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "spore-puffer-body-1.png"
+sha256 = "a628627bee52b0f124b2f0607dba83461c15a5ae2dc88262ecdbe38630feea92"
+from = "masters/creature/lf-spore-puffer-1.png"
+from_sha256 = "19f9022d6e8ab2796b517ed641b4381ba0160cd2ac2746213045307b3de6fe6c"
+rig = "spore-puffer"
+part = "body"
+crop = [280, 391, 494, 470]
+scale = 2
+outline = [[294, 602], [311, 512], [371, 433], [448, 407], [576, 420], [719, 484], [758, 563], [751, 678], [719, 742], [678, 787], [602, 804], [570, 838], [435, 845], [416, 819], [358, 806], [301, 801], [292, 768], [305, 717]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "spore-puffer-body-2.png"
+sha256 = "29a2f9ed9789a60771e0b33fc69bb2849cb676bdcfd30585380015afa9d87078"
+from = "masters/creature/lf-spore-puffer-1.png"
+from_sha256 = "19f9022d6e8ab2796b517ed641b4381ba0160cd2ac2746213045307b3de6fe6c"
+rig = "spore-puffer"
+part = "body"
+crop = [280, 391, 494, 470]
+scale = 2
+outline = [[294, 602], [311, 512], [371, 433], [448, 407], [576, 420], [719, 484], [758, 563], [751, 678], [719, 742], [678, 787], [602, 804], [570, 838], [435, 845], [416, 819], [358, 806], [301, 801], [292, 768], [305, 717]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "spore-puffer-body-3.png"
+sha256 = "04eb5a67881e869034037f9d3b23e8a0e36749b683ff7ca5b7700ece3ca2e82f"
+from = "masters/creature/lf-spore-puffer-1.png"
+from_sha256 = "19f9022d6e8ab2796b517ed641b4381ba0160cd2ac2746213045307b3de6fe6c"
+rig = "spore-puffer"
+part = "body"
+crop = [280, 391, 494, 470]
+scale = 2
+outline = [[294, 602], [311, 512], [371, 433], [448, 407], [576, 420], [719, 484], [758, 563], [751, 678], [719, 742], [678, 787], [602, 804], [570, 838], [435, 845], [416, 819], [358, 806], [301, 801], [292, 768], [305, 717]]
+extend = []

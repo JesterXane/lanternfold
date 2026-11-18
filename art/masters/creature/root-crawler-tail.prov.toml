@@ -1,0 +1,71 @@
+format = 1
+asset = "root-crawler-tail"
+recipe_hash = "1c918f07adf4a5d9"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "root-crawler-tail-1.png"
+sha256 = "3e39c2723f87544dfc7e0a155c141fafe603423f0875d480a37e429b83647901"
+from = "masters/creature/lf-root-crawler-1.png"
+from_sha256 = "49bc9771884baebd2c0a468567c9ad688e23ce48ac8baa4d93f747880d4fa995"
+rig = "root-crawler"
+part = "tail"
+crop = [37, 361, 250, 365]
+scale = 2
+outline = [[49, 422], [154, 381], [271, 369], [271, 719], [49, 719]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "root-crawler-tail-2.png"
+sha256 = "d03828bb54a87cc86cf34596b0e5823ac1787d3f4afb14310f3dc48bc21a4bbe"
+from = "masters/creature/lf-root-crawler-1.png"
+from_sha256 = "49bc9771884baebd2c0a468567c9ad688e23ce48ac8baa4d93f747880d4fa995"
+rig = "root-crawler"
+part = "tail"
+crop = [37, 361, 256, 365]
+scale = 2
+outline = [[43, 417], [153, 374], [277, 361], [277, 729], [43, 729]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "root-crawler-tail-3.png"
+sha256 = "1c2fe4b6313d8a86d938a035c30371a7c623d72d634400654014cb3fd2b6a7d6"
+from = "masters/creature/lf-root-crawler-1.png"
+from_sha256 = "49bc9771884baebd2c0a468567c9ad688e23ce48ac8baa4d93f747880d4fa995"
+rig = "root-crawler"
+part = "tail"
+crop = [37, 360, 262, 366]
+scale = 2
+outline = [[38, 412], [153, 367], [283, 353], [283, 739], [38, 739]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "root-crawler-tail-3.png"
+sha256 = "1c2fe4b6313d8a86d938a035c30371a7c623d72d634400654014cb3fd2b6a7d6"
+from = "masters/creature/lf-root-crawler-1.png"
+from_sha256 = "49bc9771884baebd2c0a468567c9ad688e23ce48ac8baa4d93f747880d4fa995"
+rig = "root-crawler"
+part = "tail"
+crop = [37, 360, 262, 366]
+scale = 2
+outline = [[38, 412], [153, 367], [283, 353], [283, 739], [38, 739]]
+extend = []

@@ -1,0 +1,382 @@
+format = 1
+asset = "lf-spore-puffer-body-fill"
+recipe_hash = "b979aa35663f9f59"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "dc437581af9d5808b319c820bae9fa0b98236a7d5ba9047d745b28b896c6a3b6"
+seed = "913596530513441454"
+gpu_seconds = 20.047
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same pale blue-white spotted fungus skin continuing, soft round body, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "04eb5a67881e869034037f9d3b23e8a0e36749b683ff7ca5b7700ece3ca2e82f"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 992
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "fe4ba3c5d376038606d8c09d8f02a55adf21b5c36841c13da649fd247989f7b6"
+seed = "17971201124898478419"
+gpu_seconds = 17.339
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same pale blue-white spotted fungus skin continuing, soft round body, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "04eb5a67881e869034037f9d3b23e8a0e36749b683ff7ca5b7700ece3ca2e82f"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 992
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "8ac6bf458297b715462a3e8af9878c0b3e9028c970905a4df3436fce25f7aa70"
+seed = "2233815693282627176"
+gpu_seconds = 17.5
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same pale blue-white spotted fungus skin continuing, soft round body, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "04eb5a67881e869034037f9d3b23e8a0e36749b683ff7ca5b7700ece3ca2e82f"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 992
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "dc437581af9d5808b319c820bae9fa0b98236a7d5ba9047d745b28b896c6a3b6"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 162505380.0
+lightness_low = 0.12639771428289334
+lightness_high = 0.9553087387952398
+chroma_high = 0.06617578785768656
+pure_black = 8.78740137711133e-5
+pure_white = 0.0
+share_within = 0.9961194207847149
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "dc437581af9d5808b319c820bae9fa0b98236a7d5ba9047d745b28b896c6a3b6"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.9914060411906302
+masters_hash = "c862208e0216ae9c"
+nearest = "spore-puffer-body-3.png"
+findings = ["report near_duplicate: nearly the same as `spore-puffer-body-3.png`: similarity 0.991, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "dc437581af9d5808b319c820bae9fa0b98236a7d5ba9047d745b28b896c6a3b6"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.005292840150892235
+compared = 1.0
+lightness = 0.05359999724397352
+distance = 0.07727340147780709
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "dc437581af9d5808b319c820bae9fa0b98236a7d5ba9047d745b28b896c6a3b6"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 637276.0
+box_width = 924.0
+box_height = 876.0
+fill = 0.7873203660874893
+feet_line = 908.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 992 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "dc437581af9d5808b319c820bae9fa0b98236a7d5ba9047d745b28b896c6a3b6"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.8988980716253444
+cast_hash = "2e301be4dee87556"
+nearest = "bt-wanderer-near-hand-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "dc437581af9d5808b319c820bae9fa0b98236a7d5ba9047d745b28b896c6a3b6"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.7038417983547233
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "fe4ba3c5d376038606d8c09d8f02a55adf21b5c36841c13da649fd247989f7b6"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 162505380.0
+lightness_low = 0.12560230006520837
+lightness_high = 0.9553087387952398
+chroma_high = 0.06617102582009592
+pure_black = 0.00011298087484857425
+pure_white = 0.0
+share_within = 0.9960472385591173
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "fe4ba3c5d376038606d8c09d8f02a55adf21b5c36841c13da649fd247989f7b6"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.966304567296751
+masters_hash = "c862208e0216ae9c"
+nearest = "spore-puffer-body-3.png"
+findings = ["report near_duplicate: nearly the same as `spore-puffer-body-3.png`: similarity 0.966, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "fe4ba3c5d376038606d8c09d8f02a55adf21b5c36841c13da649fd247989f7b6"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.005292840150892235
+compared = 1.0
+lightness = 0.054745277123410506
+distance = 0.09148872076977915
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "fe4ba3c5d376038606d8c09d8f02a55adf21b5c36841c13da649fd247989f7b6"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 637276.0
+box_width = 924.0
+box_height = 876.0
+fill = 0.7873203660874893
+feet_line = 908.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 992 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "fe4ba3c5d376038606d8c09d8f02a55adf21b5c36841c13da649fd247989f7b6"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.8988980716253444
+cast_hash = "2e301be4dee87556"
+nearest = "bt-wanderer-near-hand-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "fe4ba3c5d376038606d8c09d8f02a55adf21b5c36841c13da649fd247989f7b6"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.7094478000286445
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "8ac6bf458297b715462a3e8af9878c0b3e9028c970905a4df3436fce25f7aa70"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 162505380.0
+lightness_low = 0.12312105218390791
+lightness_high = 0.9553087387952398
+chroma_high = 0.06617578785768656
+pure_black = 0.0002651912201306812
+pure_white = 0.0
+share_within = 0.9956831890734941
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "8ac6bf458297b715462a3e8af9878c0b3e9028c970905a4df3436fce25f7aa70"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.9659882336274468
+masters_hash = "c862208e0216ae9c"
+nearest = "spore-puffer-body-3.png"
+findings = ["report near_duplicate: nearly the same as `spore-puffer-body-3.png`: similarity 0.966, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "8ac6bf458297b715462a3e8af9878c0b3e9028c970905a4df3436fce25f7aa70"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.005292840150892235
+compared = 1.0
+lightness = 0.05703289174805787
+distance = 0.08081362975445676
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "8ac6bf458297b715462a3e8af9878c0b3e9028c970905a4df3436fce25f7aa70"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 637276.0
+box_width = 924.0
+box_height = 876.0
+fill = 0.7873203660874893
+feet_line = 908.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 992 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "8ac6bf458297b715462a3e8af9878c0b3e9028c970905a4df3436fce25f7aa70"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.8988980716253444
+cast_hash = "2e301be4dee87556"
+nearest = "bt-wanderer-near-hand-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "8ac6bf458297b715462a3e8af9878c0b3e9028c970905a4df3436fce25f7aa70"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.7045708906354237
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "picked"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+master = "lf-spore-puffer-body-fill-1.png"
+why = "Builder's pick (owner: the builder picks fills): the spotted skin continues under the cap; least grey left."

@@ -1,0 +1,56 @@
+format = 1
+asset = "paper-moth-body"
+recipe_hash = "6859bf89ae07b6b8"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "paper-moth-body-1.png"
+sha256 = "47f7d1e60b303a29f2039139c3f527ee52447baa8cad4abe9e2222033b004aea"
+from = "masters/creature/lf-paper-moth-1.png"
+from_sha256 = "eacecd964ece97c5eb0df1d467e11036e5de6df97b6217d398c0f7725524180c"
+rig = "paper-moth"
+part = "body"
+crop = [514, 373, 404, 431]
+scale = 2
+outline = [[602, 538], [614, 484], [666, 458], [717, 468], [749, 490], [819, 420], [881, 381], [892, 407], [822, 463], [781, 507], [896, 502], [906, 527], [786, 535], [777, 576], [809, 655], [786, 684], [773, 748], [750, 745], [714, 671], [678, 668], [604, 794], [580, 786], [612, 722], [550, 773], [525, 760], [599, 666], [609, 602]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "paper-moth-body-2.png"
+sha256 = "e5059cd854dea7dd5dd49a520b4fb2d8d3359c8d00835a3a21c9752a59c66f55"
+from = "masters/creature/lf-paper-moth-1.png"
+from_sha256 = "eacecd964ece97c5eb0df1d467e11036e5de6df97b6217d398c0f7725524180c"
+rig = "paper-moth"
+part = "body"
+crop = [513, 373, 406, 434]
+scale = 2
+outline = [[596, 535], [609, 478], [663, 451], [717, 462], [750, 485], [824, 411], [889, 371], [901, 398], [827, 457], [784, 503], [905, 497], [915, 524], [789, 532], [780, 575], [813, 658], [789, 688], [776, 755], [751, 753], [714, 675], [676, 672], [598, 804], [573, 796], [606, 728], [542, 782], [515, 769], [593, 669], [604, 602]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "paper-moth-body-3.png"
+sha256 = "13ce0cc7255f33be8aadf1a63e84e0b0893d94e6269a7203c9a07e634475aaf5"
+from = "masters/creature/lf-paper-moth-1.png"
+from_sha256 = "eacecd964ece97c5eb0df1d467e11036e5de6df97b6217d398c0f7725524180c"
+rig = "paper-moth"
+part = "body"
+crop = [513, 373, 406, 434]
+scale = 2
+outline = [[590, 532], [604, 473], [660, 445], [716, 456], [751, 480], [829, 402], [896, 360], [909, 388], [832, 450], [787, 498], [913, 493], [925, 521], [792, 529], [782, 574], [818, 662], [792, 693], [778, 763], [753, 760], [713, 678], [674, 676], [592, 814], [566, 805], [601, 735], [533, 791], [505, 777], [587, 673], [598, 602]]
+extend = []

@@ -1,0 +1,619 @@
+format = 1
+asset = "lf-shade-wisp-tail-far-fill"
+recipe_hash = "111100ec47615021"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "c1f3b2ae6f7d79fe657b0878eaaed8da74e72e0ea3e51aaee7de8c83152dc14c"
+seed = "16336190469088297788"
+gpu_seconds = 9.768
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same ragged dark teal-black ink wash continuing, torn wisps of ink, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "e6b1df39aad68a9e88edb0a7410d634a40302da92d65e03f7f8ff98ed6937e1b"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 592
+height = 832
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "7c515e68e3d99c7b7135abbc678ce7d5a38dbca5cb0d83afb56a2709756d850f"
+seed = "2167159484734981290"
+gpu_seconds = 9.787
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same ragged dark teal-black ink wash continuing, torn wisps of ink, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "e6b1df39aad68a9e88edb0a7410d634a40302da92d65e03f7f8ff98ed6937e1b"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 592
+height = 832
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "42499d5117b0b16d0e5e42e5c6b1c16ff1a1e4059e7d18d12916f8d2b8f9fc36"
+seed = "14153839377901769036"
+gpu_seconds = 9.719
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same ragged dark teal-black ink wash continuing, torn wisps of ink, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "e6b1df39aad68a9e88edb0a7410d634a40302da92d65e03f7f8ff98ed6937e1b"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 592
+height = 832
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "61561c3d45cd37760ef50da9d61728c681fabd55ff098c08a25291704e9b45c4"
+seed = "17016249925260530596"
+gpu_seconds = 9.585
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same ragged dark teal-black ink wash continuing, torn wisps of ink, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "e6b1df39aad68a9e88edb0a7410d634a40302da92d65e03f7f8ff98ed6937e1b"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 592
+height = 832
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "055084c0da924d94f9adc9687fb8c996bee3396e40ef43b15eb84a1c1d14eba2"
+seed = "17084979525211837389"
+gpu_seconds = 9.769
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same ragged dark teal-black ink wash continuing, torn wisps of ink, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "e6b1df39aad68a9e88edb0a7410d634a40302da92d65e03f7f8ff98ed6937e1b"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 592
+height = 832
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "c1f3b2ae6f7d79fe657b0878eaaed8da74e72e0ea3e51aaee7de8c83152dc14c"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 46699680.0
+lightness_low = 0.1182020681742935
+lightness_high = 0.9413581545593415
+chroma_high = 0.04551266405627009
+pure_black = 0.0013814869823519133
+pure_white = 0.0
+share_within = 0.9954405469159532
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "c1f3b2ae6f7d79fe657b0878eaaed8da74e72e0ea3e51aaee7de8c83152dc14c"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.9025384900062041
+masters_hash = "c862208e0216ae9c"
+nearest = "shade-wisp-tail-far-3.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "c1f3b2ae6f7d79fe657b0878eaaed8da74e72e0ea3e51aaee7de8c83152dc14c"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.02209287087192032
+compared = 0.9817103311913
+lightness = 0.09107157216800353
+distance = 0.11183498019188962
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "c1f3b2ae6f7d79fe657b0878eaaed8da74e72e0ea3e51aaee7de8c83152dc14c"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 183136.0
+box_width = 524.0
+box_height = 768.0
+fill = 0.455073155216285
+feet_line = 800.0
+edge_touch = 0.0
+stray = 0.005613314695089988
+pieces = 19.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 592 by 832", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "c1f3b2ae6f7d79fe657b0878eaaed8da74e72e0ea3e51aaee7de8c83152dc14c"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.5189411227749886
+cast_hash = "2e301be4dee87556"
+nearest = "lf-peddler-round-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "c1f3b2ae6f7d79fe657b0878eaaed8da74e72e0ea3e51aaee7de8c83152dc14c"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.5525849554812351
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "7c515e68e3d99c7b7135abbc678ce7d5a38dbca5cb0d83afb56a2709756d850f"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 46699680.0
+lightness_low = 0.12275013920459642
+lightness_high = 0.9413581545593415
+chroma_high = 0.046594866028859115
+pure_black = 0.0012668181023938493
+pure_white = 0.0
+share_within = 0.9958719203215097
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "7c515e68e3d99c7b7135abbc678ce7d5a38dbca5cb0d83afb56a2709756d850f"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.9411839459696825
+masters_hash = "c862208e0216ae9c"
+nearest = "shade-wisp-tail-far-3.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "7c515e68e3d99c7b7135abbc678ce7d5a38dbca5cb0d83afb56a2709756d850f"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.02209287087192032
+compared = 0.9817103311913
+lightness = 0.09091634604698176
+distance = 0.11030057032673245
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "7c515e68e3d99c7b7135abbc678ce7d5a38dbca5cb0d83afb56a2709756d850f"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 183136.0
+box_width = 524.0
+box_height = 768.0
+fill = 0.455073155216285
+feet_line = 800.0
+edge_touch = 0.0
+stray = 0.005613314695089988
+pieces = 19.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 592 by 832", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "7c515e68e3d99c7b7135abbc678ce7d5a38dbca5cb0d83afb56a2709756d850f"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.5189411227749886
+cast_hash = "2e301be4dee87556"
+nearest = "lf-peddler-round-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "7c515e68e3d99c7b7135abbc678ce7d5a38dbca5cb0d83afb56a2709756d850f"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.5515478380159874
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "42499d5117b0b16d0e5e42e5c6b1c16ff1a1e4059e7d18d12916f8d2b8f9fc36"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 46699680.0
+lightness_low = 0.11358569014024332
+lightness_high = 0.9413581545593415
+chroma_high = 0.0431565006591042
+pure_black = 0.0014852350165996855
+pure_white = 0.0
+share_within = 0.9952931154988642
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "42499d5117b0b16d0e5e42e5c6b1c16ff1a1e4059e7d18d12916f8d2b8f9fc36"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.9204769910761802
+masters_hash = "c862208e0216ae9c"
+nearest = "shade-wisp-tail-far-3.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "42499d5117b0b16d0e5e42e5c6b1c16ff1a1e4059e7d18d12916f8d2b8f9fc36"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.02209287087192032
+compared = 0.9817103311913
+lightness = 0.09055825724510651
+distance = 0.1109041666390056
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "42499d5117b0b16d0e5e42e5c6b1c16ff1a1e4059e7d18d12916f8d2b8f9fc36"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 183136.0
+box_width = 524.0
+box_height = 768.0
+fill = 0.455073155216285
+feet_line = 800.0
+edge_touch = 0.0
+stray = 0.005613314695089988
+pieces = 19.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 592 by 832", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "42499d5117b0b16d0e5e42e5c6b1c16ff1a1e4059e7d18d12916f8d2b8f9fc36"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.5189411227749886
+cast_hash = "2e301be4dee87556"
+nearest = "lf-peddler-round-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "42499d5117b0b16d0e5e42e5c6b1c16ff1a1e4059e7d18d12916f8d2b8f9fc36"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.5427049647097204
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "61561c3d45cd37760ef50da9d61728c681fabd55ff098c08a25291704e9b45c4"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 46699680.0
+lightness_low = 0.12305516896556033
+lightness_high = 0.9413581545593415
+chroma_high = 0.05168411706443579
+pure_black = 0.0012668181023938493
+pure_white = 0.0
+share_within = 0.9958609994757994
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "61561c3d45cd37760ef50da9d61728c681fabd55ff098c08a25291704e9b45c4"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.9204391732574158
+masters_hash = "c862208e0216ae9c"
+nearest = "shade-wisp-tail-far-3.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "61561c3d45cd37760ef50da9d61728c681fabd55ff098c08a25291704e9b45c4"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.02209287087192032
+compared = 0.9817103311913
+lightness = 0.09127669512433437
+distance = 0.11080604254144844
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "61561c3d45cd37760ef50da9d61728c681fabd55ff098c08a25291704e9b45c4"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 183136.0
+box_width = 524.0
+box_height = 768.0
+fill = 0.455073155216285
+feet_line = 800.0
+edge_touch = 0.0
+stray = 0.005613314695089988
+pieces = 19.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 592 by 832", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "61561c3d45cd37760ef50da9d61728c681fabd55ff098c08a25291704e9b45c4"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.5189411227749886
+cast_hash = "2e301be4dee87556"
+nearest = "lf-peddler-round-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "61561c3d45cd37760ef50da9d61728c681fabd55ff098c08a25291704e9b45c4"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.5335434548158725
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "055084c0da924d94f9adc9687fb8c996bee3396e40ef43b15eb84a1c1d14eba2"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 46699680.0
+lightness_low = 0.12021121367891931
+lightness_high = 0.9413581545593415
+chroma_high = 0.0590715064313154
+pure_black = 0.0013214223309453083
+pure_white = 0.0
+share_within = 0.9956262012930281
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "055084c0da924d94f9adc9687fb8c996bee3396e40ef43b15eb84a1c1d14eba2"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.8915038846245531
+masters_hash = "c862208e0216ae9c"
+nearest = "shade-wisp-tail-far-3.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "055084c0da924d94f9adc9687fb8c996bee3396e40ef43b15eb84a1c1d14eba2"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.02209287087192032
+compared = 0.9817103311913
+lightness = 0.09298726121144936
+distance = 0.11354533156943349
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "055084c0da924d94f9adc9687fb8c996bee3396e40ef43b15eb84a1c1d14eba2"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 183136.0
+box_width = 524.0
+box_height = 768.0
+fill = 0.455073155216285
+feet_line = 800.0
+edge_touch = 0.0
+stray = 0.005613314695089988
+pieces = 19.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 592 by 832", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "055084c0da924d94f9adc9687fb8c996bee3396e40ef43b15eb84a1c1d14eba2"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.5189411227749886
+cast_hash = "2e301be4dee87556"
+nearest = "lf-peddler-round-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "055084c0da924d94f9adc9687fb8c996bee3396e40ef43b15eb84a1c1d14eba2"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.5212273950367166
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "picked"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+master = "lf-shade-wisp-tail-far-fill-1.png"
+why = "Builder's pick (owner: the builder picks fills): the ink wash continues under the near tail; least grey left."

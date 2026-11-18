@@ -1,0 +1,71 @@
+format = 1
+asset = "root-crawler-segment-4"
+recipe_hash = "1c918f07adf4a5d9"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "root-crawler-segment-4-1.png"
+sha256 = "3956cecc743664cd5c42c3be4278cb236eef0b9c5b3e1a277d0ad4d268a97b6a"
+from = "masters/creature/lf-root-crawler-1.png"
+from_sha256 = "49bc9771884baebd2c0a468567c9ad688e23ce48ac8baa4d93f747880d4fa995"
+rig = "root-crawler"
+part = "segment-4"
+crop = [557, 470, 242, 286]
+scale = 3
+outline = [[573, 484], [666, 503], [755, 484], [771, 509], [783, 614], [771, 745], [599, 745], [573, 602]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "root-crawler-segment-4-2.png"
+sha256 = "049583836b0b6aae4d42508943a0146fc82be92fc12f806c5d4d6c9b5ebb055a"
+from = "masters/creature/lf-root-crawler-1.png"
+from_sha256 = "49bc9771884baebd2c0a468567c9ad688e23ce48ac8baa4d93f747880d4fa995"
+rig = "root-crawler"
+part = "segment-4"
+crop = [552, 467, 252, 289]
+scale = 3
+outline = [[568, 479], [665, 499], [759, 479], [775, 506], [788, 616], [775, 753], [595, 753], [568, 602]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "root-crawler-segment-4-3.png"
+sha256 = "2d1c2f1c36e3c1850200c993116f363fba9faecc79bec989c0a76ad7e4bbbeff"
+from = "masters/creature/lf-root-crawler-1.png"
+from_sha256 = "49bc9771884baebd2c0a468567c9ad688e23ce48ac8baa4d93f747880d4fa995"
+rig = "root-crawler"
+part = "segment-4"
+crop = [546, 463, 263, 293]
+scale = 3
+outline = [[562, 474], [664, 495], [762, 474], [779, 502], [793, 617], [779, 761], [590, 761], [562, 603]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "root-crawler-segment-4-4.png"
+sha256 = "c0b70c254bc33655eb494bfc945542e02283683ab8caf13f06e91348709482de"
+from = "masters/creature/lf-root-crawler-1.png"
+from_sha256 = "49bc9771884baebd2c0a468567c9ad688e23ce48ac8baa4d93f747880d4fa995"
+rig = "root-crawler"
+part = "segment-4"
+crop = [546, 463, 263, 293]
+scale = 3
+outline = [[562, 474], [664, 495], [762, 474], [779, 502], [793, 617], [779, 761], [590, 761], [562, 603]]
+extend = []

@@ -1,0 +1,27 @@
+# The shade wisp (DECISIONS.md, 2026-11-17, "The art session", round 8: take 2): its head and its
+# ragged ink tail as a chain of two, for drifting. Facing right. The pale paper between its tail's
+# strokes is painted, not a hole.
+# Outlines and pivots are in the master's pixels (1024 by 1024), drawn by the builder; parts are
+# listed front to back.
+format = 1
+id = "shade-wisp"
+master = "masters/creature/lf-shade-wisp-1.png"
+master_sha256 = "0fc4ac3e6857d9ab60660edd177d24cba34cd60cd8a5718b645e232cf5a2451d"
+class = "creature"
+
+[[part]]
+id = "head"
+pivot = [691, 486]
+outline = [[590, 319], [675, 280], [759, 284], [811, 326], [839, 421], [832, 522], [790, 578], [717, 593], [661, 564], [615, 519], [587, 421]]
+
+[[part]]
+id = "tail-near"
+parent = "head"
+pivot = [640, 512]
+outline = [[462, 366], [577, 338], [679, 352], [693, 538], [651, 611], [594, 682], [493, 738], [448, 651], [462, 538]]
+
+[[part]]
+id = "tail-far"
+parent = "tail-near"
+pivot = [499, 563]
+outline = [[243, 475], [330, 402], [443, 387], [530, 373], [530, 731], [414, 759], [316, 787], [250, 815], [285, 728], [271, 573]]

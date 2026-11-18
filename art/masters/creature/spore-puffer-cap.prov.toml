@@ -1,0 +1,56 @@
+format = 1
+asset = "spore-puffer-cap"
+recipe_hash = "204bffe28ef8db76"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "spore-puffer-cap-1.png"
+sha256 = "0b89d02abaa24a710de1912e3fa55619ba07f6dff8f71e2de0fbf9724a0e906a"
+from = "masters/creature/lf-spore-puffer-1.png"
+from_sha256 = "19f9022d6e8ab2796b517ed641b4381ba0160cd2ac2746213045307b3de6fe6c"
+rig = "spore-puffer"
+part = "cap"
+crop = [285, 167, 505, 342]
+scale = 2
+outline = [[301, 346], [346, 273], [435, 215], [512, 183], [579, 183], [630, 215], [694, 279], [751, 343], [777, 422], [771, 495], [717, 489], [640, 457], [538, 444], [422, 425], [346, 412], [305, 387]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "spore-puffer-cap-2.png"
+sha256 = "5cef58e1ef0b5f1461be8258af7aecf5338c2ad3037698b8e39bef2ac181fe0e"
+from = "masters/creature/lf-spore-puffer-1.png"
+from_sha256 = "19f9022d6e8ab2796b517ed641b4381ba0160cd2ac2746213045307b3de6fe6c"
+rig = "spore-puffer"
+part = "cap"
+crop = [282, 165, 509, 349]
+scale = 2
+outline = [[288, 345], [336, 269], [430, 208], [510, 175], [580, 175], [634, 208], [701, 276], [762, 343], [788, 426], [782, 503], [725, 496], [645, 462], [537, 449], [416, 429], [336, 415], [292, 388]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "spore-puffer-cap-3.png"
+sha256 = "24104bb207559935dad31ae2973f4586b73dc86bfbfd3975575d5d17a8b49948"
+from = "masters/creature/lf-spore-puffer-1.png"
+from_sha256 = "19f9022d6e8ab2796b517ed641b4381ba0160cd2ac2746213045307b3de6fe6c"
+rig = "spore-puffer"
+part = "cap"
+crop = [282, 165, 509, 354]
+scale = 2
+outline = [[276, 345], [325, 265], [424, 202], [508, 167], [582, 167], [638, 202], [708, 272], [772, 343], [800, 430], [793, 510], [734, 503], [649, 468], [537, 454], [410, 433], [325, 419], [280, 390]]
+extend = []

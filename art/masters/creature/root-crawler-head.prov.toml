@@ -1,0 +1,71 @@
+format = 1
+asset = "root-crawler-head"
+recipe_hash = "1c918f07adf4a5d9"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "root-crawler-head-1.png"
+sha256 = "0e5abd82fd6ece04b176689c231fc82a431f822e5fe33428f9a6a2aa159768f8"
+from = "masters/creature/lf-root-crawler-1.png"
+from_sha256 = "49bc9771884baebd2c0a468567c9ad688e23ce48ac8baa4d93f747880d4fa995"
+rig = "root-crawler"
+part = "head"
+crop = [730, 357, 288, 394]
+scale = 2
+outline = [[749, 381], [896, 369], [1001, 371], [1004, 393], [969, 399], [963, 486], [924, 550], [899, 563], [956, 640], [950, 739], [896, 668], [819, 604], [765, 579], [746, 512]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "root-crawler-head-2.png"
+sha256 = "5ac68a27ef413d515dded340aaab52849ccb6b907667a13461f56d8fbbb42eee"
+from = "masters/creature/lf-root-crawler-1.png"
+from_sha256 = "49bc9771884baebd2c0a468567c9ad688e23ce48ac8baa4d93f747880d4fa995"
+rig = "root-crawler"
+part = "head"
+crop = [723, 357, 296, 394]
+scale = 2
+outline = [[741, 375], [896, 361], [1006, 364], [1009, 387], [973, 393], [966, 485], [926, 552], [899, 565], [959, 646], [952, 750], [896, 676], [815, 608], [759, 582], [739, 512]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "root-crawler-head-3.png"
+sha256 = "253db569a16c752570d8f41bf7924499ed514020e917c44c754b8870c44d94d0"
+from = "masters/creature/lf-root-crawler-1.png"
+from_sha256 = "49bc9771884baebd2c0a468567c9ad688e23ce48ac8baa4d93f747880d4fa995"
+rig = "root-crawler"
+part = "head"
+crop = [715, 357, 304, 394]
+scale = 2
+outline = [[734, 368], [896, 354], [1012, 356], [1014, 380], [976, 387], [969, 483], [927, 554], [899, 568], [962, 652], [955, 761], [896, 683], [812, 613], [752, 585], [731, 511]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "root-crawler-head-4.png"
+sha256 = "4341898e20ab46d3dd5c3743ee8cdb4542cf8c1aaa60ddbcc43c0de861f61612"
+from = "masters/creature/lf-root-crawler-1.png"
+from_sha256 = "49bc9771884baebd2c0a468567c9ad688e23ce48ac8baa4d93f747880d4fa995"
+rig = "root-crawler"
+part = "head"
+crop = [715, 357, 304, 394]
+scale = 2
+outline = [[734, 365], [896, 351], [1012, 354], [1014, 378], [976, 385], [969, 480], [927, 551], [899, 565], [962, 649], [955, 758], [896, 782], [812, 782], [752, 734], [731, 509]]
+extend = []

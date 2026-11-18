@@ -1,0 +1,30 @@
+# Paints the hidden region of the root crawler's segment 3, the area another part covers in
+# the kept picture (DECISIONS.md, 2026-11-17, "The art session"). The reference is the cut part
+# (root-crawler-segment-3-3.png); the full repaint keeps its own pixels and paints only its transparent area. The
+# builder picks the fill.
+format = 1
+id = "lf-root-crawler-segment-3-fill"
+kind = "image"
+class = "creature"
+place = "roots-below"
+route = "model"
+brief = "The root crawler's segment 3, where other parts cover it filled as itself."
+seed = 8109
+gpu_seconds = 40
+
+[model]
+workflow = "templates/flux2-klein-base-4b-inpaint-full.api.json"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+reference = "3d8b0251fe9126a0e111414a085cf0428a3c176c9effb4463076ec8a3ebf75d2"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same pale segmented root-bark body continuing, wrapped grey-teal and ochre bands, thin pale rootlet legs below, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+width = 496
+height = 704
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }
+reference = { node = "90", input = "image" }

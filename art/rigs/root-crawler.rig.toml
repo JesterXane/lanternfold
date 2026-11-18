@@ -1,0 +1,39 @@
+# The root crawler (DECISIONS.md, 2026-11-17, "The art session", round 8: take 3): cut as a chain of
+# body segments from its head back, each with the rootlet legs under it, so it can ripple as it
+# crawls. Facing right; each segment runs under the one ahead of it.
+# Outlines and pivots are in the master's pixels (1024 by 1024), drawn by the builder; parts are
+# listed front to back.
+format = 1
+id = "root-crawler"
+master = "masters/creature/lf-root-crawler-1.png"
+master_sha256 = "49bc9771884baebd2c0a468567c9ad688e23ce48ac8baa4d93f747880d4fa995"
+class = "creature"
+
+[[part]]
+id = "head"
+pivot = [768, 538]
+outline = [[734, 365], [896, 351], [1012, 354], [1014, 378], [976, 385], [969, 480], [927, 551], [899, 565], [962, 649], [955, 758], [896, 782], [812, 782], [752, 734], [731, 509]]
+
+[[part]]
+id = "segment-4"
+parent = "head"
+pivot = [768, 538]
+outline = [[562, 474], [664, 495], [762, 474], [779, 502], [793, 617], [779, 761], [590, 761], [562, 603]]
+
+[[part]]
+id = "segment-3"
+parent = "segment-4"
+pivot = [589, 512]
+outline = [[399, 405], [514, 433], [615, 475], [615, 762], [413, 762], [399, 591]]
+
+[[part]]
+id = "segment-2"
+parent = "segment-3"
+pivot = [422, 461]
+outline = [[230, 353], [360, 353], [447, 395], [447, 767], [230, 767]]
+
+[[part]]
+id = "tail"
+parent = "segment-2"
+pivot = [256, 448]
+outline = [[38, 412], [153, 367], [283, 353], [283, 739], [38, 739]]
