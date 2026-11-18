@@ -39,3 +39,18 @@ crop = [303, 522, 170, 287]
 scale = 3
 outline = [[358, 538], [457, 538], [452, 788], [314, 795], [333, 660]]
 extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "tallow-clothes-cape-lower-1.png"
+sha256 = "543465fb1214a1a01b621af79dfafb122240834b94f969f3767dc6fffd02bb82"
+from = "masters/character/lf-tallow-dressed-1.png"
+from_sha256 = "0592f50ba35373691889ebe41319ac802ade7578e1b1967900b6efbe6860dcad"
+rig = "tallow-clothes"
+part = "cape-lower"
+crop = [303, 522, 170, 287]
+scale = 3
+outline = [[358, 538], [457, 538], [452, 788], [314, 795], [333, 660]]
+extend = []

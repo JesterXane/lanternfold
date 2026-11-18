@@ -3,7 +3,11 @@
 # on bones of the body's rig (parents named here are tallow-body's: head, torso, near-upper-arm,
 # near-forearm, far-forearm). The cape and the cloak are bands on bone chains that the engine's
 # secondary motion swings; each lower band runs up under the one above, so a bend shows painted
-# cloth. The cape drapes over the cloak's back. Outlines and pivots are in the master's pixels
+# cloth. The cloak's top band and the lower sleeve feather 10 pixels over the band behind (the
+# 24-pixel overlap holds paint under it), so those joins show no line when they bend apart
+# (2026-11-18). The cape's upper band and the cloak's middle band would need paint behind them
+# that no part has yet (an extend, and so new fills), so they stay hard. The cape drapes over the
+# cloak's back. Outlines and pivots are in the master's pixels
 # (1024 by 1024); parts are listed front to back. The staff and lantern are the body's.
 format = 1
 id = "tallow-clothes"
@@ -22,6 +26,7 @@ id = "sleeve-lower"
 parent = "near-forearm"
 pivot = [480, 550]
 outline = [[446, 538], [514, 538], [518, 732], [448, 732]]
+feather = 10
 
 [[part]]
 id = "sleeve-upper"
@@ -52,6 +57,7 @@ id = "cloak-top"
 parent = "torso"
 pivot = [490, 380]
 outline = [[443, 356], [542, 356], [557, 400], [572, 490], [582, 562], [438, 562]]
+feather = 10
 
 [[part]]
 id = "cloak-mid"
