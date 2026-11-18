@@ -231,8 +231,10 @@ source = "Design doc, Abilities; src/paper.rs draws them in code today"
 layer = "playfield"
 depth = 0
 states = ["folded", "unfolded"]
-status = "planned"
-notes = "ASK: how many kinds and sizes; painted faces on the code's cards or whole painted pieces."
+recipes = ["lf-fold-steps-short", "lf-fold-steps-long", "lf-fold-bridge-short", "lf-fold-bridge-long", "lf-fold-platform-short", "lf-fold-platform-long"]
+masters = ["masters/prop/lf-fold-steps-short-1.png", "masters/prop/lf-fold-steps-long-1.png", "masters/prop/lf-fold-bridge-short-1.png", "masters/prop/lf-fold-bridge-long-1.png", "masters/prop/lf-fold-platform-short-1.png", "masters/prop/lf-fold-platform-long-1.png"]
+status = "kept"
+notes = "Whole painted pieces, 3 kinds by 2 sizes (art rounds 17 to 19), unfolded; the folded state is the game's code hinging the kept picture (round 20). Rooms are laid out to these sizes."
 
 [[asset]]
 id = "sealed-door"

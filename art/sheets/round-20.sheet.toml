@@ -1,0 +1,8 @@
+# The art session's round 20 (DECISIONS.md, 2026-11-18, "The art session", round 19): new takes for
+# the sailor's, child's and pilgrim's lamps and the ember. Unmarked earlier takes show again. The
+# owner keeps.
+format = 1
+id = "round-20"
+title = "lanternfold: the sailor's, child's and pilgrim's lamps, and the ember, again"
+per_recipe = 6
+recipes = ["lf-lamp-sailor", "lf-lamp-child", "lf-lamp-pilgrim", "lf-ember"]

@@ -6,7 +6,8 @@ kind = "image"
 class = "prop"
 place = "dusk-forest"
 route = "model"
-brief = "A lamp memory: a sailor's lamp: a round brass ship's lantern with thick ribbed glass, a ring handle and a little rope knot tied to it, a touch of verdigris; small, unlit, whole, side-on; each take a different lamp."
+brief = "A lamp memory: a sailor's lamp: a heavy round brass ship's masthead lantern, squat and barrel-shaped, a thick ribbed glass lens all the way round it like a lighthouse, a big brass ring on top with a coil of tarred rope through it, green verdigris on the brass; small, unlit, whole, side-on; each take a different lamp."
+# Round 20: the first takes were ordinary hurricane lanterns, too like the miner's.
 seed = 10201
 gpu_seconds = 60
 
@@ -14,7 +15,7 @@ gpu_seconds = 60
 workflow = "templates/flux2-klein-base-4b-cutout.api.json"
 workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
 prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, soft loose watercolour washes, side-on 2D game art, a small old unlit lamp standing alone, side-on, the whole lamp in frame with its base on a flat base line, the glass dark with a cold wick, a sailor's lamp: a round brass ship's lantern with thick ribbed glass, a ring handle and a little rope knot tied to it, a touch of verdigris, isolated on a plain flat light grey background, no ground, no shadow"
-negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, animals, ground, grass, puddle, drop shadow, paper border, white border, multiple lamps, lit flame, glow, light rays, lamp post, table"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, animals, ground, grass, puddle, drop shadow, paper border, white border, multiple lamps, hurricane lantern, kerosene lantern, wire guard, lit flame, glow, light rays, lamp post, table"
 width = 1024
 height = 1024
 
