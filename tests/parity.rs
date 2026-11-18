@@ -119,25 +119,27 @@ fn walk_run() -> Vec<(u32, u64)> {
 }
 
 /// Recorded from the `Vignette` struct before the port (P0), and again at P4 when the forest
-/// giant was removed (`DECISIONS.md`, Nov 17, "The ECS port, P4"). Each `(step, hash)`.
+/// giant was removed (`DECISIONS.md`, Nov 17, "The ECS port, P4"), and at the engine's track O
+/// step 1, when lights became world units and the game stopped dividing their radius and core by
+/// the rig's scale (only those values in the frame changed). Each `(step, hash)`.
 const TRYOUT: [(u32, u64); 9] = [
-    (100, 0x08e2a16fc2a5baf2),
-    (200, 0x31c10ff8b833fabe),
-    (300, 0x67a7b0bf31dee55e),
-    (400, 0xb8042c8ea6741f7a),
-    (500, 0x557510662fb43cc2),
-    (600, 0xa7ef90d4dc770b54),
-    (700, 0x2219f79b5fd0e577),
-    (800, 0x0ad66fa2f2a31366),
-    (820, 0x9b5b9f4fa34d0bfb),
+    (100, 0x63c52b31e5f2e184),
+    (200, 0x7a1e5a8b53ae6c7d),
+    (300, 0xe09e3fa96fb248e9),
+    (400, 0x8974615fb7a80d08),
+    (500, 0xcbb34e603071ae80),
+    (600, 0x04ff40c6f557b30a),
+    (700, 0xa84520e19c14d359),
+    (800, 0x749bba38c951695e),
+    (820, 0x0668c7f1f37c7fcf),
 ];
 const WALK: [(u32, u64); 6] = [
-    (100, 0xccce16386551db36),
-    (200, 0xeae9127af89e9206),
-    (300, 0x9821727fd4563048),
-    (400, 0xf710f2c4b906225b),
-    (500, 0x198dd60400a8733a),
-    (600, 0x10f114a2df0b8c53),
+    (100, 0x82ad75cd6a987bb0),
+    (200, 0xd4283d29400d30b6),
+    (300, 0x8d9f0b161cf7b6fa),
+    (400, 0x4b9567d2cc775c74),
+    (500, 0xf31a9114c63589b1),
+    (600, 0xb3faf10db7847c3b),
 ];
 
 #[test]

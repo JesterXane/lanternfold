@@ -872,7 +872,7 @@ pub fn build(tryout: bool) -> Built {
         let lantern = light(
             &mut scene,
             lantern_bone,
-            (HERO_LAYER, HERO_SCALE * LANTERN_SIZE),
+            HERO_LAYER,
             LANTERN_GLASS,
             lantern_light(0.0),
         );
@@ -900,7 +900,7 @@ pub fn build(tryout: bool) -> Built {
         light(
             &mut scene,
             b_rig.bones[thorn_beetle::RIG.index("body")],
-            (BEETLE_LAYER, BEETLE_SCALE),
+            BEETLE_LAYER,
             THORNS,
             PointLight::new(Color::linear(1.0, 0.5, 0.15, 1.0), 140.0, 50.0),
         );
@@ -1479,11 +1479,6 @@ impl Ctx<'_> {
         let k = (burn + FLARE_BRIGHT * flash) as f32;
         point.color = Color::linear(point.color.r * k, point.color.g * k, point.color.b * k, 1.0);
         point.radius *= (0.75 + 0.25 * burn) * (1.0 + FLARE_WIDE * flash);
-        // The light sits under the lantern's bone, so it is scaled by the rig: its reach is given
-        // in world units here, as `light` gives it when it is added.
-        let scale = HERO_SCALE * LANTERN_SIZE;
-        point.radius /= scale;
-        point.core /= scale;
         self.stage
             .scene
             .set_visual(pc.lamp.light, Visual::Light(Light::Point(point)));
@@ -1866,18 +1861,9 @@ fn lantern_light(rise: f64) -> PointLight {
     )
 }
 
-/// A point light under `bone` of a rig drawn at `scale`, on `layer`, at `at` in the bone's frame;
-/// its radius and core in world units (the renderer scales a light by its node, so they are
-/// divided by the rig's scale here).
-fn light(
-    scene: &mut Scene,
-    bone: NodeId,
-    (layer, scale): (i32, f64),
-    at: (f64, f64),
-    mut light: PointLight,
-) -> NodeId {
-    light.radius /= scale;
-    light.core /= scale;
+/// A point light under `bone` of a rig, on `layer`, at `at` in the bone's frame;
+/// its radius and core in world units, whatever the rig's scale (the engine's track O step 1).
+fn light(scene: &mut Scene, bone: NodeId, layer: i32, at: (f64, f64), light: PointLight) -> NodeId {
     scene.add(
         Pass::World,
         Some(bone),
@@ -1911,7 +1897,7 @@ fn lantern_flame() -> Emitter {
     flame.lights = Some(FireLights {
         count: 1,
         strength: FLAME_LIGHT,
-        radius: FLAME_RADIUS * k,
+        radius: FLAME_RADIUS,
     });
     flame
 }
