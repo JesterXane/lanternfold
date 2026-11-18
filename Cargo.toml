@@ -6,6 +6,11 @@ edition = "2024"
 rust-version = "1.99"
 publish = false
 
+[features]
+# The dev build's tuning reload: `cargo run --bin lanternfold-window --features dev-reload` watches
+# data/movement.toml and plays each good save at once (AgenticEngine track C step 4).
+dev-reload = ["engine-platformer/dev-reload"]
+
 # Named apart from the library: on Windows both would otherwise write lanternfold.pdb.
 [[bin]]
 name = "lanternfold-window"

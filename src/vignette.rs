@@ -3161,6 +3161,12 @@ pub struct VignetteGame {
     fps: Option<(u32, std::time::Instant)>,
     /// With `LANTERNFOLD_FPS` set, the GPU's timings since the last report.
     gpu_times: Vec<engine_render::renderer::GpuTimings>,
+    /// With `dev-reload`, `data/movement.toml` watched while playing (AgenticEngine track C step 4),
+    /// opened on the first step; and whether that was tried.
+    #[cfg(all(feature = "dev-reload", not(target_arch = "wasm32")))]
+    tuning_file: Option<engine_platformer::TuningFile>,
+    #[cfg(all(feature = "dev-reload", not(target_arch = "wasm32")))]
+    tuning_tried: bool,
 }
 
 impl Game for VignetteGame {
@@ -3196,6 +3202,8 @@ impl Game for VignetteGame {
     }
 
     fn step(&mut self, input: &InputFrame<Action>) {
+        #[cfg(all(feature = "dev-reload", not(target_arch = "wasm32")))]
+        self.reload_tuning();
         self.play.step(input);
         self.steps += 1;
         if let Some(audio) = &mut self.audio {
@@ -3297,6 +3305,39 @@ impl Game for VignetteGame {
         }
         if let Err(error) = load(graphics.gpu, graphics.renderer) {
             eprintln!("lanternfold: could not load the vignette's pictures: {error}");
+        }
+    }
+}
+
+#[cfg(all(feature = "dev-reload", not(target_arch = "wasm32")))]
+impl VignetteGame {
+    /// The dev build's tuning reload (AgenticEngine `DECISIONS.md`, 2026-11-18, "Track C step 4"
+    /// and "Track C's demo, and lanternfold's reload"): `data/movement.toml` is opened on the first
+    /// step and polled a few times a second; a good save becomes the wanderer's tuning at once, a
+    /// bad one is reported and the last good tuning kept.
+    fn reload_tuning(&mut self) {
+        if !self.tuning_tried {
+            self.tuning_tried = true;
+            let path = concat!(env!("CARGO_MANIFEST_DIR"), "/data/movement.toml");
+            match engine_platformer::TuningFile::open(path, std::time::Duration::from_millis(250)) {
+                Ok((file, t)) => {
+                    self.play.set_tuning(t);
+                    self.tuning_file = Some(file);
+                }
+                Err(e) => eprintln!("lanternfold: the tuning isn't watched: {e}"),
+            }
+        }
+        if let Some(file) = &mut self.tuning_file {
+            match file.poll(std::time::Instant::now()) {
+                Some(Ok(t)) => {
+                    eprintln!("lanternfold: data/movement.toml reloaded");
+                    self.play.set_tuning(t);
+                }
+                Some(Err(e)) => {
+                    eprintln!("lanternfold: the tuning kept, the save has an error: {e}")
+                }
+                None => {}
+            }
         }
     }
 }

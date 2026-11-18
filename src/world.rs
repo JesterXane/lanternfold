@@ -425,6 +425,15 @@ impl Play {
             .expect("the wanderer is never despawned")
     }
 
+    /// Sets the wanderer's movement tuning: the dev build's reload of `data/movement.toml` hands
+    /// each good save here (AgenticEngine track C step 4), and play changes at once.
+    pub fn set_tuning(&mut self, t: crate::movement::Tuning) {
+        self.world
+            .get_mut::<Wanderer>(self.wanderer)
+            .expect("the wanderer is never despawned")
+            .tuning = t;
+    }
+
     /// The wanderer's state.
     pub fn hero(&self) -> &Hero {
         &self.wanderer().hero
