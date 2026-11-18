@@ -1,0 +1,537 @@
+format = 1
+asset = "lf-tallow-body"
+recipe_hash = "8d24f27c07e0f18e"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+seed = "1784650539379207080"
+gpu_seconds = 45.093
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents; the same small young wanderer in exactly the same pose, the same size and the same place in the picture, the same hands, boots, wooden staff, chain and unlit lantern, but with the hood, the long cloak and the short cape taken off, now wearing only a plain snug long-sleeved dark tunic and fitted leggings that follow the body closely, the head bare showing short hair, the arms, shoulders and legs clearly visible and separate, side-on, on a plain flat light grey background"
+negative = "photograph, 3d render, digital painting, airbrush, smooth gradients, lettering, watermark, frame, signature, different pose, moved, cropped, background scenery, hood, cloak, cape, robe, coat, scarf, loose clothing, lit flame, glow, ground, shadow"
+reference = "0592f50ba35373691889ebe41319ac802ade7578e1b1967900b6efbe6860dcad"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "78c3af2af69128c95c3dab1f18db42e765a0b60ae32c3c0bc00a549ed830badd"
+seed = "6841880306737529577"
+gpu_seconds = 38.027
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents; the same small young wanderer in exactly the same pose, the same size and the same place in the picture, the same hands, boots, wooden staff, chain and unlit lantern, but with the hood, the long cloak and the short cape taken off, now wearing only a plain snug long-sleeved dark tunic and fitted leggings that follow the body closely, the head bare showing short hair, the arms, shoulders and legs clearly visible and separate, side-on, on a plain flat light grey background"
+negative = "photograph, 3d render, digital painting, airbrush, smooth gradients, lettering, watermark, frame, signature, different pose, moved, cropped, background scenery, hood, cloak, cape, robe, coat, scarf, loose clothing, lit flame, glow, ground, shadow"
+reference = "0592f50ba35373691889ebe41319ac802ade7578e1b1967900b6efbe6860dcad"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "264a09188825ed69aab1c750d8e1ab4a175b20401628c4fa88ae8cedd1228f8f"
+seed = "1751574589042533472"
+gpu_seconds = 38.009
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents; the same small young wanderer in exactly the same pose, the same size and the same place in the picture, the same hands, boots, wooden staff, chain and unlit lantern, but with the hood, the long cloak and the short cape taken off, now wearing only a plain snug long-sleeved dark tunic and fitted leggings that follow the body closely, the head bare showing short hair, the arms, shoulders and legs clearly visible and separate, side-on, on a plain flat light grey background"
+negative = "photograph, 3d render, digital painting, airbrush, smooth gradients, lettering, watermark, frame, signature, different pose, moved, cropped, background scenery, hood, cloak, cape, robe, coat, scarf, loose clothing, lit flame, glow, ground, shadow"
+reference = "0592f50ba35373691889ebe41319ac802ade7578e1b1967900b6efbe6860dcad"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "fe7aca56822c89253de7de34f8d13cb7ec70ad69f92f87f7383d298b1c7a7f8f"
+seed = "1491782019119236181"
+gpu_seconds = 37.954
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents; the same small young wanderer in exactly the same pose, the same size and the same place in the picture, the same hands, boots, wooden staff, chain and unlit lantern, but with the hood, the long cloak and the short cape taken off, now wearing only a plain snug long-sleeved dark tunic and fitted leggings that follow the body closely, the head bare showing short hair, the arms, shoulders and legs clearly visible and separate, side-on, on a plain flat light grey background"
+negative = "photograph, 3d render, digital painting, airbrush, smooth gradients, lettering, watermark, frame, signature, different pose, moved, cropped, background scenery, hood, cloak, cape, robe, coat, scarf, loose clothing, lit flame, glow, ground, shadow"
+reference = "0592f50ba35373691889ebe41319ac802ade7578e1b1967900b6efbe6860dcad"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 31242583.0
+lightness_low = 0.0
+lightness_high = 0.9903038700615399
+chroma_high = 0.11048049950400211
+pure_black = 0.01572802095140469
+pure_white = 6.401519362211504e-8
+share_within = 0.8507607709644238
+findings = ["fail palette.lightness_range: lightness goes up to 0.990, above `palette.lightness_range`, 0.000 to 0.984", "fail palette.no_pure_black: 1.57% of the image is pure black (#000000), above the 1.02% `palette.no_pure_black` allows"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.46320791834917413
+masters_hash = "f538f4f3e11ad86b"
+nearest = "lf-tallow-dressed-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.027267303730936717
+compared = 0.9889916786105428
+lightness = 0.3775547276320524
+distance = 0.40407280607952306
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 122920.0
+box_width = 277.0
+box_height = 911.0
+fill = 0.4871070391167717
+feet_line = 969.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.5386875612144956
+cast_hash = "6ba1a1bd2d5dc010"
+nearest = "wanderer-clothes-cape-lower-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.4504964985326657
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "78c3af2af69128c95c3dab1f18db42e765a0b60ae32c3c0bc00a549ed830badd"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 31036802.0
+lightness_low = 0.0
+lightness_high = 0.9848209361491314
+chroma_high = 0.09805589753589687
+pure_black = 0.03046666985857628
+pure_white = 1.4660015551860015e-5
+share_within = 0.8932042676304086
+findings = ["fail palette.lightness_range: lightness goes up to 0.985, above `palette.lightness_range`, 0.000 to 0.984", "fail palette.no_pure_black: 3.05% of the image is pure black (#000000), above the 1.02% `palette.no_pure_black` allows"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "78c3af2af69128c95c3dab1f18db42e765a0b60ae32c3c0bc00a549ed830badd"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.458228157971753
+masters_hash = "f538f4f3e11ad86b"
+nearest = "lf-tallow-dressed-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "78c3af2af69128c95c3dab1f18db42e765a0b60ae32c3c0bc00a549ed830badd"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.028235351051954388
+compared = 0.9972008421437007
+lightness = 0.35998345192510406
+distance = 0.4060925130279599
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "78c3af2af69128c95c3dab1f18db42e765a0b60ae32c3c0bc00a549ed830badd"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 122193.0
+box_width = 282.0
+box_height = 911.0
+fill = 0.47564051661723145
+feet_line = 969.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "78c3af2af69128c95c3dab1f18db42e765a0b60ae32c3c0bc00a549ed830badd"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.5139664804469274
+cast_hash = "6ba1a1bd2d5dc010"
+nearest = "bt-wanderer-body-far-thigh-fill-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "78c3af2af69128c95c3dab1f18db42e765a0b60ae32c3c0bc00a549ed830badd"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.47318151117490403
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "264a09188825ed69aab1c750d8e1ab4a175b20401628c4fa88ae8cedd1228f8f"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 29761288.0
+lightness_low = 0.0
+lightness_high = 0.9855939876168278
+chroma_high = 0.1037687828421866
+pure_black = 0.019193826557506517
+pure_white = 6.484934388592322e-6
+share_within = 0.8851457638526935
+findings = ["fail palette.lightness_range: lightness goes up to 0.986, above `palette.lightness_range`, 0.000 to 0.984", "fail palette.no_pure_black: 1.92% of the image is pure black (#000000), above the 1.02% `palette.no_pure_black` allows"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "264a09188825ed69aab1c750d8e1ab4a175b20401628c4fa88ae8cedd1228f8f"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.4684084081417217
+masters_hash = "f538f4f3e11ad86b"
+nearest = "lf-tallow-dressed-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "264a09188825ed69aab1c750d8e1ab4a175b20401628c4fa88ae8cedd1228f8f"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.030409470181532467
+compared = 0.9917261954089666
+lightness = 0.358716393445085
+distance = 0.396793586014208
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "264a09188825ed69aab1c750d8e1ab4a175b20401628c4fa88ae8cedd1228f8f"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 117141.0
+box_width = 276.0
+box_height = 912.0
+fill = 0.4653770976353928
+feet_line = 969.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "264a09188825ed69aab1c750d8e1ab4a175b20401628c4fa88ae8cedd1228f8f"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.49706457925636005
+cast_hash = "6ba1a1bd2d5dc010"
+nearest = "wanderer-clothes-cape-lower-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "264a09188825ed69aab1c750d8e1ab4a175b20401628c4fa88ae8cedd1228f8f"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.4680768226850101
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "fe7aca56822c89253de7de34f8d13cb7ec70ad69f92f87f7383d298b1c7a7f8f"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 29987841.0
+lightness_low = 0.0
+lightness_high = 0.9815819424351597
+chroma_high = 0.11053208668017683
+pure_black = 0.020695888043424
+pure_white = 0.0
+share_within = 0.8931836740097429
+findings = ["fail palette.no_pure_black: 2.07% of the image is pure black (#000000), above the 1.02% `palette.no_pure_black` allows"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "fe7aca56822c89253de7de34f8d13cb7ec70ad69f92f87f7383d298b1c7a7f8f"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.48638788466907423
+masters_hash = "f538f4f3e11ad86b"
+nearest = "lf-tallow-dressed-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "fe7aca56822c89253de7de34f8d13cb7ec70ad69f92f87f7383d298b1c7a7f8f"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.03040072141238844
+compared = 0.9902978329450273
+lightness = 0.3396215211572451
+distance = 0.3804330393949762
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "fe7aca56822c89253de7de34f8d13cb7ec70ad69f92f87f7383d298b1c7a7f8f"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 118066.0
+box_width = 278.0
+box_height = 911.0
+fill = 0.4661886297767494
+feet_line = 969.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "fe7aca56822c89253de7de34f8d13cb7ec70ad69f92f87f7383d298b1c7a7f8f"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.48966165413533835
+cast_hash = "6ba1a1bd2d5dc010"
+nearest = "wanderer-clothes-cape-lower-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "fe7aca56822c89253de7de34f8d13cb7ec70ad69f92f87f7383d298b1c7a7f8f"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.4421857231021599
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 0
+tile = 0
+sheet = "tallow-body"
+
+[[event]]
+kind = "selected"
+actor = "owner"
+date = "2026-11-18"
+variant = 0
+sheet = "tallow-body"
+master = "lf-tallow-body-1.png"
+over_critics = ["pixel"]
+overrode = ["fail palette.lightness_range: lightness goes up to 0.990, above `palette.lightness_range`, 0.000 to 0.984", "fail palette.no_pure_black: 1.57% of the image is pure black (#000000), above the 1.02% `palette.no_pure_black` allows"]
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 1
+tile = 1
+sheet = "tallow-body"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 2
+tile = 2
+sheet = "tallow-body"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-18"
+variant = 3
+tile = 3
+sheet = "tallow-body"
