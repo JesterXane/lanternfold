@@ -37,4 +37,6 @@ engine-ecs = { path = "../AgenticEngine/engine/ecs" }
 # approved with engine-ecs, `DECISIONS.md`, Nov 17).
 engine-glue = { path = "../AgenticEngine/engine/glue" }
 engine-combat = { path = "../AgenticEngine/engine/combat" }
+# The platformer controller, ported from src/movement.rs (AgenticEngine track C step 1).
+engine-platformer = { path = "../AgenticEngine/engine/platformer" }
 

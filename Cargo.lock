@@ -425,6 +425,7 @@ version = "0.1.0"
 name = "engine-behavior"
 version = "0.1.0"
 dependencies = [
+ "engine-agent",
  "engine-core",
  "engine-physics",
 ]
@@ -532,6 +533,15 @@ name = "engine-platform"
 version = "0.1.0"
 dependencies = [
  "engine-core",
+]
+
+[[package]]
+name = "engine-platformer"
+version = "0.1.0"
+dependencies = [
+ "engine-agent",
+ "engine-core",
+ "engine-physics",
 ]
 
 [[package]]
@@ -947,6 +957,7 @@ dependencies = [
  "engine-host",
  "engine-physics",
  "engine-platform",
+ "engine-platformer",
  "engine-render",
 ]
 

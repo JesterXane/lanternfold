@@ -65,10 +65,25 @@ fn a_held_jump_rises_its_height_and_a_tap_rises_less() {
         ..Controls::default()
     };
     let top = run(&mut held, jump, Powers::default(), &solids, 40);
+    // The height 60 steps a second give: each step adds gravity, then moves (as `Body::step` does).
+    // Stepping loses about g × dt × rise / 2 against the closed-form height (12.4 of 270 here;
+    // `DECISIONS.md`, 2026-11-18, "Track C step 1, lanternfold's two failing movement tests").
+    let (mut v, mut y, mut peak) = (-t.jump_speed(), 0.0f64, 0.0f64);
+    for _ in 0..40 {
+        v += if v < 0.0 { t.gravity() } else { t.gravity() * t.fall_gravity } * DT;
+        y += v.min(t.max_fall) * DT;
+        peak = peak.min(y);
+    }
     assert!(
-        (start - top - t.jump_height).abs() < 12.0,
-        "rose {}",
-        start - top
+        (start - top + peak).abs() < 0.5,
+        "rose {}, stepped {}",
+        start - top,
+        -peak
+    );
+    assert!(
+        (t.jump_height + peak - 12.4).abs() < 0.5,
+        "the stepping's loss: {}",
+        t.jump_height + peak
     );
     let mut tapped = standing(0.0, &solids);
     let tap = Controls {
@@ -154,7 +169,8 @@ fn a_glide_holds_the_fall_only_with_its_power() {
     let solids = yard();
     let t = tuning();
     for (powers, glides) in [(Powers::default(), false), (Powers::ALL, true)] {
-        let mut body = Body::new((-1500.0, 0.0), (56.0, 120.0));
+        // High enough that it is still falling at the check (it falls about 1,300 in 60 steps).
+        let mut body = Body::new((-1500.0, -2000.0), (56.0, 120.0));
         let hold = Controls {
             jump_held: true,
             ..Controls::default()
