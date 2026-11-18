@@ -1,0 +1,7 @@
+# Tallow's base body, edited from his cape-hanging keep (DECISIONS.md, 2026-11-17, "The art
+# session", rounds 7 and 10). The owner keeps the one that is rigged like a person.
+format = 1
+id = "tallow-body"
+title = "Tallow's base body: keep one (rigged like a person; his clothes go over it as cloth)"
+per_recipe = 4
+recipes = ["lf-tallow-body"]
