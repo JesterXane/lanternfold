@@ -1,0 +1,29 @@
+# Tallow's base body (DECISIONS.md, 2026-11-17, "The art session", rounds 7 and 9): klein's edit of
+# his kept cape-hanging picture (lf-tallow-dressed-1) with the hood, cloak and cape taken off, the
+# same pose, staff and lantern, in a fitted base layer; rigged like a person, the clothes cut from
+# the dressed keep and simulated as cloth. The owner keeps.
+format = 1
+id = "lf-tallow-body"
+kind = "image"
+class = "character"
+place = "dusk-forest"
+route = "model"
+brief = "Tallow exactly as kept (cape hanging, take 1), the same pose, size, hands, boots, staff, chain and lantern, with the hood, cloak and cape taken off, wearing a plain fitted base layer; each take a different head under the hood."
+seed = 7601
+
+[model]
+workflow = "templates/flux2-klein-base-4b-edit-cutout.api.json"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+reference = "0592f50ba35373691889ebe41319ac802ade7578e1b1967900b6efbe6860dcad"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents; the same small young wanderer in exactly the same pose, the same size and the same place in the picture, the same hands, boots, wooden staff, chain and unlit lantern, but with the hood, the long cloak and the short cape taken off, now wearing only a plain snug long-sleeved dark tunic and fitted leggings that follow the body closely, the head bare showing short hair, the arms, shoulders and legs clearly visible and separate, side-on, on a plain flat light grey background"
+negative = "photograph, 3d render, digital painting, airbrush, smooth gradients, lettering, watermark, frame, signature, different pose, moved, cropped, background scenery, hood, cloak, cape, robe, coat, scarf, loose clothing, lit flame, glow, ground, shadow"
+width = 1024
+height = 1024
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }
+reference = { node = "90", input = "image" }
