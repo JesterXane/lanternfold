@@ -1,0 +1,7 @@
+# The art session's round 22 (DECISIONS.md, 2026-11-18, "The art session", round 22): the lost page,
+# the lantern-glass pickups, the dropped lantern and the four wicks. The owner keeps.
+format = 1
+id = "round-22"
+title = "lanternfold: the lost page, the pickups, the dropped lantern, the wicks"
+per_recipe = 4
+recipes = ["lf-lost-page", "lf-oil-flask", "lf-health-charm", "lf-oil-vessel", "lf-glass-fragment", "lf-dropped-lantern", "lf-wick-slow-burn", "lf-wick-ember", "lf-wick-wide-flare", "lf-wick-mentor"]
