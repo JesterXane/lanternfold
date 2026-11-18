@@ -1,0 +1,56 @@
+format = 1
+asset = "inkcap-toad-head"
+recipe_hash = "81d9c7c3f6ba3a4a"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "inkcap-toad-head-1.png"
+sha256 = "4b4285764f1eb7c41da8ba3d14b18ce1ab01f35887d67c018434cd1cf7257f63"
+from = "masters/creature/lf-inkcap-toad-1.png"
+from_sha256 = "cbd3eb888c30c0a60d565c0c82a47b26fd07a881d98fd0a9108c0afd7139d569"
+rig = "inkcap-toad"
+part = "head"
+crop = [423, 289, 341, 242]
+scale = 3
+outline = [[458, 320], [576, 305], [640, 311], [668, 337], [719, 362], [753, 422], [746, 451], [694, 495], [602, 508], [512, 515], [458, 489], [439, 422]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "inkcap-toad-head-2.png"
+sha256 = "f7d106efe71c734c521de8d22036aa7b78573d15c0bb52584aadd2b39cd8ef29"
+from = "masters/creature/lf-inkcap-toad-1.png"
+from_sha256 = "cbd3eb888c30c0a60d565c0c82a47b26fd07a881d98fd0a9108c0afd7139d569"
+rig = "inkcap-toad"
+part = "head"
+crop = [415, 283, 349, 253]
+scale = 2
+outline = [[451, 315], [575, 299], [642, 306], [671, 333], [725, 360], [760, 423], [753, 453], [698, 500], [601, 513], [507, 520], [451, 493], [431, 423]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "inkcap-toad-head-3.png"
+sha256 = "bd42b61d4d73707e2d14d8c39633cafe73f2fc20cac86b7fb87161daf01a143c"
+from = "masters/creature/lf-inkcap-toad-1.png"
+from_sha256 = "cbd3eb888c30c0a60d565c0c82a47b26fd07a881d98fd0a9108c0afd7139d569"
+rig = "inkcap-toad"
+part = "head"
+crop = [406, 278, 358, 263]
+scale = 2
+outline = [[444, 311], [573, 294], [643, 301], [674, 329], [731, 357], [767, 423], [760, 454], [703, 504], [601, 518], [503, 525], [444, 497], [422, 423]]
+extend = []

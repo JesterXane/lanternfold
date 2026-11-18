@@ -1,0 +1,56 @@
+format = 1
+asset = "paper-moth-far-wing"
+recipe_hash = "6859bf89ae07b6b8"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "paper-moth-far-wing-1.png"
+sha256 = "99c7f1f9439bd5db15ce68e289f5dac723da6f74f7ad6053ae733fea35185bc5"
+from = "masters/creature/lf-paper-moth-1.png"
+from_sha256 = "eacecd964ece97c5eb0df1d467e11036e5de6df97b6217d398c0f7725524180c"
+rig = "paper-moth"
+part = "far-wing"
+crop = [609, 156, 149, 375]
+scale = 2
+outline = [[625, 489], [650, 307], [676, 189], [698, 169], [740, 189], [746, 282], [719, 387], [694, 489], [666, 515]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "paper-moth-far-wing-2.png"
+sha256 = "f14819d85996ca139c6af499e6d3c1a81743242df2b471e3ef5a79e5cd683db7"
+from = "masters/creature/lf-paper-moth-1.png"
+from_sha256 = "eacecd964ece97c5eb0df1d467e11036e5de6df97b6217d398c0f7725524180c"
+rig = "paper-moth"
+part = "far-wing"
+crop = [605, 156, 153, 384]
+scale = 2
+outline = [[621, 497], [648, 306], [675, 182], [698, 161], [742, 182], [749, 279], [721, 389], [694, 497], [664, 524]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "paper-moth-far-wing-3.png"
+sha256 = "697244b02a78ecfbc7b10a5229384b4fc7280ee1f19a1dca970754eb2f08a56f"
+from = "masters/creature/lf-paper-moth-1.png"
+from_sha256 = "eacecd964ece97c5eb0df1d467e11036e5de6df97b6217d398c0f7725524180c"
+rig = "paper-moth"
+part = "far-wing"
+crop = [602, 156, 156, 393]
+scale = 2
+outline = [[618, 504], [646, 304], [674, 175], [698, 152], [745, 175], [752, 276], [722, 392], [694, 504], [663, 533]]
+extend = []

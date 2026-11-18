@@ -1,0 +1,56 @@
+format = 1
+asset = "shade-wisp-tail-far"
+recipe_hash = "2538bab7ca269f44"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "shade-wisp-tail-far-1.png"
+sha256 = "019f1a605136b7934a69bf7af95a814c9581cce128303442619db98015f27c09"
+from = "masters/creature/lf-shade-wisp-1.png"
+from_sha256 = "0fc4ac3e6857d9ab60660edd177d24cba34cd60cd8a5718b645e232cf5a2451d"
+rig = "shade-wisp"
+part = "tail-far"
+crop = [252, 396, 279, 412]
+scale = 2
+outline = [[253, 486], [333, 420], [435, 407], [515, 394], [515, 719], [410, 745], [320, 771], [260, 796], [292, 717], [279, 576]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "shade-wisp-tail-far-2.png"
+sha256 = "2c6f10ce58ad07d828ba83f9271f9e5162f0b071330fb1562dd3bd7295b668f3"
+from = "masters/creature/lf-shade-wisp-1.png"
+from_sha256 = "0fc4ac3e6857d9ab60660edd177d24cba34cd60cd8a5718b645e232cf5a2451d"
+rig = "shade-wisp"
+part = "tail-far"
+crop = [252, 395, 286, 413]
+scale = 2
+outline = [[248, 481], [331, 411], [439, 397], [522, 384], [522, 725], [412, 752], [318, 779], [255, 806], [288, 722], [275, 575]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "shade-wisp-tail-far-3.png"
+sha256 = "e6b1df39aad68a9e88edb0a7410d634a40302da92d65e03f7f8ff98ed6937e1b"
+from = "masters/creature/lf-shade-wisp-1.png"
+from_sha256 = "0fc4ac3e6857d9ab60660edd177d24cba34cd60cd8a5718b645e232cf5a2451d"
+rig = "shade-wisp"
+part = "tail-far"
+crop = [252, 392, 294, 416]
+scale = 2
+outline = [[243, 475], [330, 402], [443, 387], [530, 373], [530, 731], [414, 759], [316, 787], [250, 815], [285, 728], [271, 573]]
+extend = []

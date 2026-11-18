@@ -1,0 +1,32 @@
+# The paper moth (DECISIONS.md, 2026-11-17, "The art session", round 6: take 1): cut for its flutter.
+# Facing right. The furry body is in front of its near wings' roots; the far wing stands behind it.
+# Outlines and pivots are in the master's pixels (1024 by 1024), drawn by the builder; parts are
+# listed front to back.
+format = 1
+id = "paper-moth"
+master = "masters/creature/lf-paper-moth-1.png"
+master_sha256 = "eacecd964ece97c5eb0df1d467e11036e5de6df97b6217d398c0f7725524180c"
+class = "creature"
+
+[[part]]
+id = "body"
+pivot = [691, 576]
+outline = [[590, 532], [604, 473], [660, 445], [716, 456], [751, 480], [829, 402], [896, 360], [909, 388], [832, 450], [787, 498], [913, 493], [925, 521], [792, 529], [782, 574], [818, 662], [792, 693], [778, 763], [753, 760], [713, 678], [674, 676], [592, 814], [566, 805], [601, 735], [533, 791], [505, 777], [587, 673], [598, 602]]
+
+[[part]]
+id = "near-forewing"
+parent = "body"
+pivot = [640, 531]
+outline = [[189, 143], [241, 134], [382, 185], [497, 269], [596, 382], [680, 509], [666, 571], [579, 557], [382, 528], [266, 500], [224, 430], [196, 314]]
+
+[[part]]
+id = "near-hindwing"
+parent = "body"
+pivot = [634, 563]
+outline = [[321, 638], [374, 565], [487, 529], [614, 515], [673, 539], [659, 598], [588, 697], [490, 795], [417, 839], [350, 825], [318, 750]]
+
+[[part]]
+id = "far-wing"
+parent = "body"
+pivot = [672, 499]
+outline = [[618, 504], [646, 304], [674, 175], [698, 152], [745, 175], [752, 276], [722, 392], [694, 504], [663, 533]]

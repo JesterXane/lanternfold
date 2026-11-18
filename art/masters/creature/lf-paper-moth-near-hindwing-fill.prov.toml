@@ -1,0 +1,501 @@
+format = 1
+asset = "lf-paper-moth-near-hindwing-fill"
+recipe_hash = "dcd27d7e12a9a5b8"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "0a8b0a31493ce5711c7655380306e4c59bebe1b1bf00185312cc9202acc84282"
+seed = "8958363123546805481"
+gpu_seconds = 11.092
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same pale paper moth wing continuing, translucent blue-grey and cream watercolour with fine dark ink veins, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "669ab0b9009a233729e3bca5e0d972139495e918c1ccc9f17d63d351b605359b"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 752
+height = 704
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "b4b99557091822b4bab08ad260467ec6688b7584202c1face8ed96839e7ec7c7"
+seed = "16104891323740733085"
+gpu_seconds = 10.159
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same pale paper moth wing continuing, translucent blue-grey and cream watercolour with fine dark ink veins, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "669ab0b9009a233729e3bca5e0d972139495e918c1ccc9f17d63d351b605359b"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 752
+height = 704
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "f1ec3f29b8964eac5a39ffe18ee8b4157de9e3cd772dabd358456dca3aa77b4d"
+seed = "210320201317481165"
+gpu_seconds = 10.313
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same pale paper moth wing continuing, translucent blue-grey and cream watercolour with fine dark ink veins, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "669ab0b9009a233729e3bca5e0d972139495e918c1ccc9f17d63d351b605359b"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 752
+height = 704
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "d6d0a64f3d04d14b26df0859ed69af36092e3ca35ce260e055c3126a9f7737cb"
+seed = "3802715990955223101"
+gpu_seconds = 10.275
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same pale paper moth wing continuing, translucent blue-grey and cream watercolour with fine dark ink veins, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "669ab0b9009a233729e3bca5e0d972139495e918c1ccc9f17d63d351b605359b"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 752
+height = 704
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "0a8b0a31493ce5711c7655380306e4c59bebe1b1bf00185312cc9202acc84282"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 64223280.0
+lightness_low = 0.07305399241753718
+lightness_high = 0.9678302153095155
+chroma_high = 0.07425368895400533
+pure_black = 0.00253319357092942
+pure_white = 1.9852614192236833e-5
+share_within = 0.9782852105965314
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "0a8b0a31493ce5711c7655380306e4c59bebe1b1bf00185312cc9202acc84282"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.9503348141538814
+masters_hash = "c862208e0216ae9c"
+nearest = "paper-moth-near-hindwing-3.png"
+findings = ["report near_duplicate: nearly the same as `paper-moth-near-hindwing-3.png`: similarity 0.950, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "0a8b0a31493ce5711c7655380306e4c59bebe1b1bf00185312cc9202acc84282"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.009580871609173496
+compared = 1.0
+lightness = 0.04973689155942994
+distance = 0.1093671826905663
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "0a8b0a31493ce5711c7655380306e4c59bebe1b1bf00185312cc9202acc84282"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 251856.0
+box_width = 682.0
+box_height = 626.0
+fill = 0.5899206431000722
+feet_line = 658.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 752 by 704", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "0a8b0a31493ce5711c7655380306e4c59bebe1b1bf00185312cc9202acc84282"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.65425
+cast_hash = "2e301be4dee87556"
+nearest = "bt-wanderer-clothes-cloak-hem-fill-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "0a8b0a31493ce5711c7655380306e4c59bebe1b1bf00185312cc9202acc84282"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6663247392542118
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "b4b99557091822b4bab08ad260467ec6688b7584202c1face8ed96839e7ec7c7"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 64223280.0
+lightness_low = 0.08432543628219857
+lightness_high = 0.9676563501390844
+chroma_high = 0.07423464413848656
+pure_black = 0.001874086779747157
+pure_white = 0.0
+share_within = 0.9805047328632235
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "b4b99557091822b4bab08ad260467ec6688b7584202c1face8ed96839e7ec7c7"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.9423403748355038
+masters_hash = "c862208e0216ae9c"
+nearest = "paper-moth-near-hindwing-3.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "b4b99557091822b4bab08ad260467ec6688b7584202c1face8ed96839e7ec7c7"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.009580871609173496
+compared = 1.0
+lightness = 0.04809333700924505
+distance = 0.1137175514567648
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "b4b99557091822b4bab08ad260467ec6688b7584202c1face8ed96839e7ec7c7"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 251856.0
+box_width = 682.0
+box_height = 626.0
+fill = 0.5899206431000722
+feet_line = 658.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 752 by 704", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "b4b99557091822b4bab08ad260467ec6688b7584202c1face8ed96839e7ec7c7"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.65425
+cast_hash = "2e301be4dee87556"
+nearest = "bt-wanderer-clothes-cloak-hem-fill-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "b4b99557091822b4bab08ad260467ec6688b7584202c1face8ed96839e7ec7c7"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6853873396274195
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "f1ec3f29b8964eac5a39ffe18ee8b4157de9e3cd772dabd358456dca3aa77b4d"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 64223280.0
+lightness_low = 0.08366525526969396
+lightness_high = 0.9711822099993238
+chroma_high = 0.07552522200054032
+pure_black = 0.002001143510577473
+pure_white = 4.367575122292103e-5
+share_within = 0.9735007305762022
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "f1ec3f29b8964eac5a39ffe18ee8b4157de9e3cd772dabd358456dca3aa77b4d"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.9358110708496321
+masters_hash = "c862208e0216ae9c"
+nearest = "paper-moth-near-hindwing-3.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "f1ec3f29b8964eac5a39ffe18ee8b4157de9e3cd772dabd358456dca3aa77b4d"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.009580871609173496
+compared = 1.0
+lightness = 0.03676942855525335
+distance = 0.11348770308342115
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "f1ec3f29b8964eac5a39ffe18ee8b4157de9e3cd772dabd358456dca3aa77b4d"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 251856.0
+box_width = 682.0
+box_height = 626.0
+fill = 0.5899206431000722
+feet_line = 658.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 752 by 704", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "f1ec3f29b8964eac5a39ffe18ee8b4157de9e3cd772dabd358456dca3aa77b4d"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.65425
+cast_hash = "2e301be4dee87556"
+nearest = "bt-wanderer-clothes-cloak-hem-fill-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "f1ec3f29b8964eac5a39ffe18ee8b4157de9e3cd772dabd358456dca3aa77b4d"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.700935555258501
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "d6d0a64f3d04d14b26df0859ed69af36092e3ca35ce260e055c3126a9f7737cb"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 64223280.0
+lightness_low = 0.08158203176687233
+lightness_high = 0.968182175129139
+chroma_high = 0.07423464413848656
+pure_black = 0.0019495267136776572
+pure_white = 5.161679689981577e-5
+share_within = 0.9794009275141351
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "d6d0a64f3d04d14b26df0859ed69af36092e3ca35ce260e055c3126a9f7737cb"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.9529471620987796
+masters_hash = "c862208e0216ae9c"
+nearest = "paper-moth-near-hindwing-3.png"
+findings = ["report near_duplicate: nearly the same as `paper-moth-near-hindwing-3.png`: similarity 0.953, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "d6d0a64f3d04d14b26df0859ed69af36092e3ca35ce260e055c3126a9f7737cb"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.009580871609173496
+compared = 1.0
+lightness = 0.045715209032252006
+distance = 0.10606446727732761
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "d6d0a64f3d04d14b26df0859ed69af36092e3ca35ce260e055c3126a9f7737cb"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 251856.0
+box_width = 682.0
+box_height = 626.0
+fill = 0.5899206431000722
+feet_line = 658.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 752 by 704", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "d6d0a64f3d04d14b26df0859ed69af36092e3ca35ce260e055c3126a9f7737cb"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.65425
+cast_hash = "2e301be4dee87556"
+nearest = "bt-wanderer-clothes-cloak-hem-fill-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "d6d0a64f3d04d14b26df0859ed69af36092e3ca35ce260e055c3126a9f7737cb"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6820974987328898
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "picked"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+master = "lf-paper-moth-near-hindwing-fill-1.png"
+why = "Builder's pick (owner: the builder picks fills): the only take that paints the wing, not the body's fur, under the forewing and body."

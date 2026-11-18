@@ -1,0 +1,45 @@
+# The inkcap toad (DECISIONS.md, 2026-11-17, "The art session", round 8: take 1): cut for its hop,
+# its ink spit and its shrinking into its cap. Facing right. The near legs are in front, the head
+# over the cap's gills, the far front leg behind the body. Its far hind leg is never seen.
+# Outlines and pivots are in the master's pixels (1024 by 1024), drawn by the builder; parts are
+# listed front to back.
+format = 1
+id = "inkcap-toad"
+master = "masters/creature/lf-inkcap-toad-1.png"
+master_sha256 = "cbd3eb888c30c0a60d565c0c82a47b26fd07a881d98fd0a9108c0afd7139d569"
+class = "creature"
+
+[[part]]
+id = "near-front-leg"
+parent = "body"
+pivot = [467, 563]
+outline = [[410, 516], [494, 516], [536, 628], [579, 769], [621, 840], [734, 882], [736, 941], [579, 948], [536, 899], [508, 825], [452, 713], [410, 600]]
+
+[[part]]
+id = "near-hind-leg"
+parent = "body"
+pivot = [320, 717]
+outline = [[189, 707], [245, 662], [358, 677], [442, 761], [498, 820], [557, 891], [557, 943], [386, 943], [369, 891], [245, 837], [193, 778]]
+
+[[part]]
+id = "head"
+parent = "body"
+pivot = [550, 506]
+outline = [[444, 311], [573, 294], [643, 301], [674, 329], [731, 357], [767, 423], [760, 454], [703, 504], [601, 518], [503, 525], [444, 497], [422, 423]]
+
+[[part]]
+id = "cap"
+parent = "head"
+pivot = [563, 384]
+outline = [[128, 388], [159, 248], [300, 139], [483, 93], [680, 101], [856, 160], [897, 195], [903, 335], [781, 343], [779, 535], [748, 535], [734, 377], [652, 335], [574, 335], [483, 343], [370, 447], [359, 509], [199, 512], [199, 447], [142, 433]]
+
+[[part]]
+id = "body"
+pivot = [512, 806]
+outline = [[299, 532], [361, 426], [435, 363], [459, 405], [541, 494], [713, 473], [741, 616], [741, 785], [684, 844], [513, 858], [299, 732], [278, 616]]
+
+[[part]]
+id = "far-front-leg"
+parent = "body"
+pivot = [640, 730]
+outline = [[599, 703], [686, 703], [773, 777], [889, 819], [889, 867], [770, 870], [711, 839], [627, 782]]

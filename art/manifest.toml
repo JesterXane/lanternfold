@@ -137,20 +137,22 @@ layer = "playfield"
 depth = 0
 pivot = [0.5, 0.5]
 status = "kept"
-notes = "Take 1 (art round 4); 70 tall (art round 6). Next: its rig (body, near and far wings, antennae, legs)."
+notes = "Take 1 (art round 4); 70 tall (art round 6). Rigged (body with antennae and legs, near forewing and hindwing, far wing), cut, filled (builder's picks). Next: seen in motion."
 
 [[asset]]
 id = "inkcap-toad"
 class = "creature"
 purpose = "A mushroom-capped toad that hops and spits ink blots; the flare makes it shrink into its cap"
 source = "Design doc, creature table; Dusk Wood"
+recipes = ["lf-inkcap-toad"]
+masters = ["masters/creature/lf-inkcap-toad-1.png"]
 rig = "rigs/inkcap-toad.rig.toml"
 motions = ["idle", "hop", "spit", "shrink-into-cap", "emerge", "hit"]
 layer = "playfield"
 depth = 0
 pivot = [0.5, 1.0]
-status = "planned"
-notes = "ASK: anatomy and size."
+status = "kept"
+notes = "Take 1 (art round 8). Rigged (cap, head, body, near front and hind legs, far front leg), cut, filled (builder's picks). ASK: size. Next: seen in motion."
 
 [[asset]]
 id = "ink-blot"
@@ -169,38 +171,45 @@ id = "root-crawler"
 class = "creature"
 purpose = "A pale centipede-like root that crawls on walls and ceilings; recoils from light"
 source = "Design doc, creature table; Roots Below"
+recipes = ["lf-root-crawler"]
+masters = ["masters/creature/lf-root-crawler-1.png"]
 rig = "rigs/root-crawler.rig.toml"
 motions = ["crawl-floor", "crawl-wall", "crawl-ceiling", "corner", "recoil", "hit", "freed"]
 layer = "playfield"
 depth = 0
 pivot = [0.5, 1.0]
-status = "planned"
-notes = "ASK: anatomy (segment count), size."
+status = "kept"
+notes = "Take 3 (art round 8). Rigged as a chain from its head back (head, four segments with their legs), cut, filled (builder's picks); the hidden legs' shapes stay ground grey, so it is drawn keyed. ASK: size. Next: seen in motion."
 
 [[asset]]
 id = "spore-puffer"
 class = "creature"
 purpose = "A fungus that bursts into choking spore clouds; the flare burns the spores away"
 source = "Design doc, creature table; Roots Below"
+recipes = ["lf-spore-puffer"]
+masters = ["masters/creature/lf-spore-puffer-1.png"]
 rig = "rigs/spore-puffer.rig.toml"
 motions = ["rest", "swell", "burst", "recover", "hit", "freed"]
 layer = "playfield"
 depth = 0
 pivot = [0.5, 1.0]
-status = "planned"
-notes = "ASK: anatomy and size; whether the spore cloud is particles (code) or painted."
+status = "kept"
+notes = "Take 1 (art round 8); its painted puddle is outside its rig (round 8). Rigged (cap over body), cut, filled. ASK: size; whether the spore cloud is particles (code) or painted."
 
 [[asset]]
 id = "shade-wisp"
 class = "creature"
 purpose = "A Void-flecked shadow that flickers toward the wanderer and drains oil on touch"
 source = "Design doc, creature table; Roots Below"
+recipes = ["lf-shade-wisp"]
+masters = ["masters/creature/lf-shade-wisp-1.png"]
+rig = "rigs/shade-wisp.rig.toml"
 motions = ["drift", "flicker", "touch", "freed"]
 layer = "playfield"
 depth = 0
 pivot = [0.5, 0.5]
-status = "planned"
-notes = "ASK: anatomy and size; painted rig, or mostly code (shadow and particles)."
+status = "kept"
+notes = "Take 2 (art round 8). Rigged (head, near and far tail as a chain), cut, filled; the pale paper between its strokes is painted. ASK: size; painted rig, or mostly code (shadow and particles), still open: the rig is ready either way."
 
 [[asset]]
 id = "void-touch"

@@ -1,0 +1,30 @@
+# Paints the hidden region of the shade wisp's tail far, the area another part covers in
+# the kept picture (DECISIONS.md, 2026-11-17, "The art session"). The reference is the cut part
+# (shade-wisp-tail-far-3.png); the full repaint keeps its own pixels and paints only its transparent area. The
+# builder picks the fill.
+format = 1
+id = "lf-shade-wisp-tail-far-fill"
+kind = "image"
+class = "creature"
+place = "roots-below"
+route = "model"
+brief = "The shade wisp's tail far, where other parts cover it filled as itself."
+seed = 8114
+gpu_seconds = 40
+
+[model]
+workflow = "templates/flux2-klein-base-4b-inpaint-full.api.json"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+reference = "e6b1df39aad68a9e88edb0a7410d634a40302da92d65e03f7f8ff98ed6937e1b"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same ragged dark teal-black ink wash continuing, torn wisps of ink, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+width = 592
+height = 832
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }
+reference = { node = "90", input = "image" }

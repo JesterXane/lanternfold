@@ -1,0 +1,56 @@
+format = 1
+asset = "inkcap-toad-cap"
+recipe_hash = "81d9c7c3f6ba3a4a"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "inkcap-toad-cap-1.png"
+sha256 = "32fc7ae02b26fa313d01a50dd5e323f5e62deb839ec803880ec0fc1fbf817b3f"
+from = "masters/creature/lf-inkcap-toad-1.png"
+from_sha256 = "cbd3eb888c30c0a60d565c0c82a47b26fd07a881d98fd0a9108c0afd7139d569"
+rig = "inkcap-toad"
+part = "cap"
+crop = [149, 105, 731, 426]
+scale = 1
+outline = [[164, 384], [192, 256], [320, 157], [486, 115], [666, 123], [826, 177], [863, 209], [868, 335], [758, 343], [755, 517], [727, 517], [714, 374], [640, 335], [570, 335], [486, 343], [384, 438], [374, 494], [228, 497], [228, 438], [177, 425]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "inkcap-toad-cap-2.png"
+sha256 = "097486279ae1095cb084a621326eb45300086bb8e107dd66e97d5384c84fe1c1"
+from = "masters/creature/lf-inkcap-toad-1.png"
+from_sha256 = "cbd3eb888c30c0a60d565c0c82a47b26fd07a881d98fd0a9108c0afd7139d569"
+rig = "inkcap-toad"
+part = "cap"
+crop = [148, 105, 732, 426]
+scale = 1
+outline = [[146, 386], [176, 252], [310, 148], [485, 104], [673, 112], [841, 168], [880, 202], [885, 335], [770, 343], [767, 526], [737, 526], [724, 375], [646, 335], [572, 335], [485, 343], [377, 443], [366, 502], [213, 504], [213, 443], [159, 429]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "inkcap-toad-cap-3.png"
+sha256 = "dc76ef8364e3933dcc2fa90484a4057349c0ce4397ec3115c6cbffbe52f81bb3"
+from = "masters/creature/lf-inkcap-toad-1.png"
+from_sha256 = "cbd3eb888c30c0a60d565c0c82a47b26fd07a881d98fd0a9108c0afd7139d569"
+rig = "inkcap-toad"
+part = "cap"
+crop = [148, 105, 732, 426]
+scale = 1
+outline = [[128, 388], [159, 248], [300, 139], [483, 93], [680, 101], [856, 160], [897, 195], [903, 335], [781, 343], [779, 535], [748, 535], [734, 377], [652, 335], [574, 335], [483, 343], [370, 447], [359, 509], [199, 512], [199, 447], [142, 433]]
+extend = []

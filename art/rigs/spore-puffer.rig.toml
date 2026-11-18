@@ -1,0 +1,21 @@
+# The spore puffer (DECISIONS.md, 2026-11-17, "The art session", round 8: take 1): cut for its
+# swelling and burst; its cap over its body. Its painted ground puddle is left outside the outlines
+# (the owner's note, round 8), so it is never drawn.
+# Outlines and pivots are in the master's pixels (1024 by 1024), drawn by the builder; parts are
+# listed front to back.
+format = 1
+id = "spore-puffer"
+master = "masters/creature/lf-spore-puffer-1.png"
+master_sha256 = "19f9022d6e8ab2796b517ed641b4381ba0160cd2ac2746213045307b3de6fe6c"
+class = "creature"
+
+[[part]]
+id = "cap"
+parent = "body"
+pivot = [538, 435]
+outline = [[276, 345], [325, 265], [424, 202], [508, 167], [582, 167], [638, 202], [708, 272], [772, 343], [800, 430], [793, 510], [734, 503], [649, 468], [537, 454], [410, 433], [325, 419], [280, 390]]
+
+[[part]]
+id = "body"
+pivot = [512, 819]
+outline = [[294, 602], [311, 512], [371, 433], [448, 407], [576, 420], [719, 484], [758, 563], [751, 678], [719, 742], [678, 787], [602, 804], [570, 838], [435, 845], [416, 819], [358, 806], [301, 801], [292, 768], [305, 717]]

@@ -1,0 +1,624 @@
+format = 1
+asset = "lf-inkcap-toad-near-hind-leg-fill"
+recipe_hash = "65eff917d1beef09"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "e3334699e1f05b6c776a80eeca1d331f5a2e94462876caf58ea23689a8376158"
+seed = "17364540707120549385"
+gpu_seconds = 10.275
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same mottled toad leg skin continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "154bf059d11228a8289aec5414fc0270453cc25e610a22028d4aac745657198b"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 752
+height = 592
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "174cf41625858bb0333eff092d0e7415820fc0b4b19a1f646f703800f6455ac6"
+seed = "1408820703612103000"
+gpu_seconds = 8.827
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same mottled toad leg skin continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "154bf059d11228a8289aec5414fc0270453cc25e610a22028d4aac745657198b"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 752
+height = 592
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "5dd0a0c990bc52b16f843f0f3c56cd74162db9bd37ec47f293c190e7e51ba32d"
+seed = "16284718692323470238"
+gpu_seconds = 8.881
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same mottled toad leg skin continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "154bf059d11228a8289aec5414fc0270453cc25e610a22028d4aac745657198b"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 752
+height = 592
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "979d4958e9ed9181da2076ec5805b9057ecc17648636c275a98b98659eeb5b6a"
+seed = "3124728667610009614"
+gpu_seconds = 8.875
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same mottled toad leg skin continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "154bf059d11228a8289aec5414fc0270453cc25e610a22028d4aac745657198b"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 752
+height = 592
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "cd662a87a0d34cd1efa8ff1f9ead8dc4eb1dc7450a93eb39e242052c2af77290"
+seed = "6656043672869650948"
+gpu_seconds = 8.82
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same mottled toad leg skin continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, face, eye, eyes, head, new creature, new shapes, outline drawing, sketch lines"
+reference = "154bf059d11228a8289aec5414fc0270453cc25e610a22028d4aac745657198b"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 752
+height = 592
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "e3334699e1f05b6c776a80eeca1d331f5a2e94462876caf58ea23689a8376158"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 46413060.0
+lightness_low = 0.06206568632262175
+lightness_high = 0.8678164574621903
+chroma_high = 0.10248034241972741
+pure_black = 0.0025053293189460034
+pure_white = 0.0
+share_within = 0.9667549392347757
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "e3334699e1f05b6c776a80eeca1d331f5a2e94462876caf58ea23689a8376158"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.9979331757429684
+masters_hash = "c862208e0216ae9c"
+nearest = "inkcap-toad-near-hind-leg-3.png"
+findings = ["report near_duplicate: nearly the same as `inkcap-toad-near-hind-leg-3.png`: similarity 0.998, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "e3334699e1f05b6c776a80eeca1d331f5a2e94462876caf58ea23689a8376158"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.012339845724457729
+compared = 1.0
+lightness = 0.14261016272676907
+distance = 0.17052429041104422
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "e3334699e1f05b6c776a80eeca1d331f5a2e94462876caf58ea23689a8376158"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 182012.0
+box_width = 684.0
+box_height = 518.0
+fill = 0.5137054347580663
+feet_line = 550.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 752 by 592", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "e3334699e1f05b6c776a80eeca1d331f5a2e94462876caf58ea23689a8376158"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.6015880429705744
+cast_hash = "2e301be4dee87556"
+nearest = "paper-moth-near-hindwing-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "e3334699e1f05b6c776a80eeca1d331f5a2e94462876caf58ea23689a8376158"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.454769538343329
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "174cf41625858bb0333eff092d0e7415820fc0b4b19a1f646f703800f6455ac6"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 46413060.0
+lightness_low = 0.06075481646813815
+lightness_high = 0.8678164574621903
+chroma_high = 0.10248034241972741
+pure_black = 0.0025657648946223327
+pure_white = 0.0
+share_within = 0.9666175856536932
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "174cf41625858bb0333eff092d0e7415820fc0b4b19a1f646f703800f6455ac6"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.996292230234495
+masters_hash = "c862208e0216ae9c"
+nearest = "inkcap-toad-near-hind-leg-3.png"
+findings = ["report near_duplicate: nearly the same as `inkcap-toad-near-hind-leg-3.png`: similarity 0.996, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "174cf41625858bb0333eff092d0e7415820fc0b4b19a1f646f703800f6455ac6"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.012339845724457729
+compared = 1.0
+lightness = 0.14685190983868618
+distance = 0.1749178643088823
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "174cf41625858bb0333eff092d0e7415820fc0b4b19a1f646f703800f6455ac6"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 182012.0
+box_width = 684.0
+box_height = 518.0
+fill = 0.5137054347580663
+feet_line = 550.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 752 by 592", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "174cf41625858bb0333eff092d0e7415820fc0b4b19a1f646f703800f6455ac6"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.6015880429705744
+cast_hash = "2e301be4dee87556"
+nearest = "paper-moth-near-hindwing-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "174cf41625858bb0333eff092d0e7415820fc0b4b19a1f646f703800f6455ac6"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.4538696890958265
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "5dd0a0c990bc52b16f843f0f3c56cd74162db9bd37ec47f293c190e7e51ba32d"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 46413060.0
+lightness_low = 0.06075481646813815
+lightness_high = 0.867945512762051
+chroma_high = 0.10248034241972741
+pure_black = 0.002510823462189306
+pure_white = 0.0
+share_within = 0.9666560446563963
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "5dd0a0c990bc52b16f843f0f3c56cd74162db9bd37ec47f293c190e7e51ba32d"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.9967741585509261
+masters_hash = "c862208e0216ae9c"
+nearest = "inkcap-toad-near-hind-leg-3.png"
+findings = ["report near_duplicate: nearly the same as `inkcap-toad-near-hind-leg-3.png`: similarity 0.997, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "5dd0a0c990bc52b16f843f0f3c56cd74162db9bd37ec47f293c190e7e51ba32d"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.012339845724457729
+compared = 1.0
+lightness = 0.14518575989897303
+distance = 0.17226653940383493
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "5dd0a0c990bc52b16f843f0f3c56cd74162db9bd37ec47f293c190e7e51ba32d"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 182012.0
+box_width = 684.0
+box_height = 518.0
+fill = 0.5137054347580663
+feet_line = 550.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 752 by 592", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "5dd0a0c990bc52b16f843f0f3c56cd74162db9bd37ec47f293c190e7e51ba32d"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.6015880429705744
+cast_hash = "2e301be4dee87556"
+nearest = "paper-moth-near-hindwing-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "5dd0a0c990bc52b16f843f0f3c56cd74162db9bd37ec47f293c190e7e51ba32d"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.4539803660803815
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "979d4958e9ed9181da2076ec5805b9057ecc17648636c275a98b98659eeb5b6a"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 46413060.0
+lightness_low = 0.06075481646813815
+lightness_high = 0.8678164574621903
+chroma_high = 0.10248034241972741
+pure_black = 0.0025547766081357275
+pure_white = 0.0
+share_within = 0.9663099136320682
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "979d4958e9ed9181da2076ec5805b9057ecc17648636c275a98b98659eeb5b6a"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.9949183314971516
+masters_hash = "c862208e0216ae9c"
+nearest = "inkcap-toad-near-hind-leg-3.png"
+findings = ["report near_duplicate: nearly the same as `inkcap-toad-near-hind-leg-3.png`: similarity 0.995, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "979d4958e9ed9181da2076ec5805b9057ecc17648636c275a98b98659eeb5b6a"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.012339845724457729
+compared = 1.0
+lightness = 0.14718604146251751
+distance = 0.17460525456629913
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "979d4958e9ed9181da2076ec5805b9057ecc17648636c275a98b98659eeb5b6a"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 182012.0
+box_width = 684.0
+box_height = 518.0
+fill = 0.5137054347580663
+feet_line = 550.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 752 by 592", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "979d4958e9ed9181da2076ec5805b9057ecc17648636c275a98b98659eeb5b6a"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.6015880429705744
+cast_hash = "2e301be4dee87556"
+nearest = "paper-moth-near-hindwing-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "979d4958e9ed9181da2076ec5805b9057ecc17648636c275a98b98659eeb5b6a"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.45304119416025895
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "cd662a87a0d34cd1efa8ff1f9ead8dc4eb1dc7450a93eb39e242052c2af77290"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 46413060.0
+lightness_low = 0.06206568632262175
+lightness_high = 0.8678164574621903
+chroma_high = 0.10248034241972741
+pure_black = 0.0025053293189460034
+pure_white = 0.0
+share_within = 0.9667494450915324
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "cd662a87a0d34cd1efa8ff1f9ead8dc4eb1dc7450a93eb39e242052c2af77290"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.995563371245587
+masters_hash = "c862208e0216ae9c"
+nearest = "inkcap-toad-near-hind-leg-3.png"
+findings = ["report near_duplicate: nearly the same as `inkcap-toad-near-hind-leg-3.png`: similarity 0.996, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "cd662a87a0d34cd1efa8ff1f9ead8dc4eb1dc7450a93eb39e242052c2af77290"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.012339845724457729
+compared = 1.0
+lightness = 0.14369549664446077
+distance = 0.17352677961042215
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "cd662a87a0d34cd1efa8ff1f9ead8dc4eb1dc7450a93eb39e242052c2af77290"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 182012.0
+box_width = 684.0
+box_height = 518.0
+fill = 0.5137054347580663
+feet_line = 550.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 752 by 592", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "cd662a87a0d34cd1efa8ff1f9ead8dc4eb1dc7450a93eb39e242052c2af77290"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.6015880429705744
+cast_hash = "2e301be4dee87556"
+nearest = "paper-moth-near-hindwing-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "cd662a87a0d34cd1efa8ff1f9ead8dc4eb1dc7450a93eb39e242052c2af77290"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.4536921411099098
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "picked"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+master = "lf-inkcap-toad-near-hind-leg-fill-1.png"
+why = "Builder's pick (owner: the builder picks fills): the leg continues under the front leg; least grey left."

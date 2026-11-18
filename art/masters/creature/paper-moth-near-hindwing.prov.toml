@@ -1,0 +1,56 @@
+format = 1
+asset = "paper-moth-near-hindwing"
+recipe_hash = "6859bf89ae07b6b8"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "paper-moth-near-hindwing-1.png"
+sha256 = "d38975541e802f4a514b3bcffc6eb76ea7cb22bf653bd8fb3c35024df0f5e3e4"
+from = "masters/creature/lf-paper-moth-1.png"
+from_sha256 = "eacecd964ece97c5eb0df1d467e11036e5de6df97b6217d398c0f7725524180c"
+rig = "paper-moth"
+part = "near-hindwing"
+crop = [317, 513, 354, 326]
+scale = 2
+outline = [[335, 640], [384, 573], [486, 541], [602, 529], [655, 550], [643, 604], [579, 694], [489, 783], [422, 823], [362, 810], [333, 742]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "paper-moth-near-hindwing-2.png"
+sha256 = "44546c6072fe2c539d09cd5024aea60c6905a5aa56359c1162724d4da1b4bc2a"
+from = "masters/creature/lf-paper-moth-1.png"
+from_sha256 = "eacecd964ece97c5eb0df1d467e11036e5de6df97b6217d398c0f7725524180c"
+rig = "paper-moth"
+part = "near-hindwing"
+crop = [316, 506, 364, 338]
+scale = 2
+outline = [[328, 639], [379, 569], [487, 535], [608, 522], [664, 545], [651, 601], [583, 695], [489, 789], [419, 831], [356, 818], [325, 746]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "paper-moth-near-hindwing-3.png"
+sha256 = "669ab0b9009a233729e3bca5e0d972139495e918c1ccc9f17d63d351b605359b"
+from = "masters/creature/lf-paper-moth-1.png"
+from_sha256 = "eacecd964ece97c5eb0df1d467e11036e5de6df97b6217d398c0f7725524180c"
+rig = "paper-moth"
+part = "near-hindwing"
+crop = [316, 499, 373, 345]
+scale = 2
+outline = [[321, 638], [374, 565], [487, 529], [614, 515], [673, 539], [659, 598], [588, 697], [490, 795], [417, 839], [350, 825], [318, 750]]
+extend = []
