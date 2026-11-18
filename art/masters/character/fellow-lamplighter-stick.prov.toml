@@ -1,0 +1,41 @@
+format = 1
+asset = "fellow-lamplighter-stick"
+recipe_hash = "beea0008452eed74"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "fellow-lamplighter-stick-1.png"
+sha256 = "540624f6cbcfc430b1c52402e210f117134cc255c220e89b27865bebaefaaa89"
+from = "masters/character/lf-fellow-lamplighter-1.png"
+from_sha256 = "9e168cbb92b5e07dc950d76cc572737d0b41dddbf261028cfc8088d3e7251cbd"
+rig = "fellow-lamplighter"
+part = "stick"
+crop = [248, 402, 133, 576]
+scale = 1
+outline = [[257, 399], [321, 406], [328, 638], [370, 990], [342, 990], [300, 667], [271, 498]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "fellow-lamplighter-stick-1.png"
+sha256 = "540624f6cbcfc430b1c52402e210f117134cc255c220e89b27865bebaefaaa89"
+from = "masters/character/lf-fellow-lamplighter-1.png"
+from_sha256 = "9e168cbb92b5e07dc950d76cc572737d0b41dddbf261028cfc8088d3e7251cbd"
+rig = "fellow-lamplighter"
+part = "stick"
+crop = [248, 402, 133, 576]
+scale = 1
+outline = [[257, 399], [321, 406], [328, 638], [370, 990], [342, 990], [300, 667], [271, 498]]
+extend = []

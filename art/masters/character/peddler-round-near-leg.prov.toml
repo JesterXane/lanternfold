@@ -1,0 +1,71 @@
+format = 1
+asset = "peddler-round-near-leg"
+recipe_hash = "67a97c510b6a025d"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "peddler-round-near-leg-1.png"
+sha256 = "e4f6797247dcf905070d1da418977f98f88d21d985d4f178c885fbac9b312a2f"
+from = "masters/character/lf-peddler-round-1.png"
+from_sha256 = "63c18c63782d6a5a33b580a5bfe43c7729231e82796bd62e1a291fa122f0cf42"
+rig = "peddler-round"
+part = "near-leg"
+crop = [454, 630, 116, 169]
+scale = 6
+outline = [[470, 646], [554, 646], [547, 790], [477, 790]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "peddler-round-near-leg-1.png"
+sha256 = "e4f6797247dcf905070d1da418977f98f88d21d985d4f178c885fbac9b312a2f"
+from = "masters/character/lf-peddler-round-1.png"
+from_sha256 = "63c18c63782d6a5a33b580a5bfe43c7729231e82796bd62e1a291fa122f0cf42"
+rig = "peddler-round"
+part = "near-leg"
+crop = [454, 630, 116, 169]
+scale = 6
+outline = [[470, 646], [554, 646], [547, 790], [477, 790]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "peddler-round-near-leg-1.png"
+sha256 = "e4f6797247dcf905070d1da418977f98f88d21d985d4f178c885fbac9b312a2f"
+from = "masters/character/lf-peddler-round-1.png"
+from_sha256 = "63c18c63782d6a5a33b580a5bfe43c7729231e82796bd62e1a291fa122f0cf42"
+rig = "peddler-round"
+part = "near-leg"
+crop = [454, 630, 116, 169]
+scale = 6
+outline = [[470, 646], [554, 646], [547, 790], [477, 790]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "peddler-round-near-leg-1.png"
+sha256 = "e4f6797247dcf905070d1da418977f98f88d21d985d4f178c885fbac9b312a2f"
+from = "masters/character/lf-peddler-round-1.png"
+from_sha256 = "63c18c63782d6a5a33b580a5bfe43c7729231e82796bd62e1a291fa122f0cf42"
+rig = "peddler-round"
+part = "near-leg"
+crop = [454, 630, 116, 169]
+scale = 6
+outline = [[470, 646], [554, 646], [547, 790], [477, 790]]
+extend = []

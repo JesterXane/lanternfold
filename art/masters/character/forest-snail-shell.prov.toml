@@ -1,0 +1,41 @@
+format = 1
+asset = "forest-snail-shell"
+recipe_hash = "c2b5899e5886d65f"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-snail-shell-1.png"
+sha256 = "5119d0573130e93301de966310c31eca923f5dc76e7059919b802f54ecdadb45"
+from = "masters/character/lf-forest-snail-1.png"
+from_sha256 = "3cb339c8f3654a8cca4794040a938bd29bf86896bc844fd523caf6b494b74ab0"
+rig = "forest-snail"
+part = "shell"
+crop = [237, 342, 359, 281]
+scale = 2
+outline = [[227, 417], [297, 354], [410, 347], [523, 375], [586, 460], [579, 572], [494, 607], [311, 600], [234, 530]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-snail-shell-1.png"
+sha256 = "5119d0573130e93301de966310c31eca923f5dc76e7059919b802f54ecdadb45"
+from = "masters/character/lf-forest-snail-1.png"
+from_sha256 = "3cb339c8f3654a8cca4794040a938bd29bf86896bc844fd523caf6b494b74ab0"
+rig = "forest-snail"
+part = "shell"
+crop = [237, 342, 359, 281]
+scale = 2
+outline = [[227, 417], [297, 354], [410, 347], [523, 375], [586, 460], [579, 572], [494, 607], [311, 600], [234, 530]]
+extend = []

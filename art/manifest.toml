@@ -53,13 +53,13 @@ purpose = "The paper-craft peddler, a folded-paper creature with a pack of goods
 source = "Design doc, NPCs; room 5, Wickhollow"
 recipes = ["lf-peddler", "lf-peddler-round"]
 masters = ["character/lf-peddler-round-1.png", "character/lf-peddler-round-2.png"]
-rig = "rigs/peddler.rig.toml"
+rig = "rigs/peddler-round.rig.toml"
 motions = ["idle", "haggle", "show-goods", "react"]
 layer = "playfield"
 depth = 0
 pivot = [0.5, 1.0]
 status = "kept"
-notes = "Look kept (DECISIONS round 9): the rig is lf-peddler-round-1; -2 is kept but unused. ASK: his size in the room; his stall (see wickhollow-stall)."
+notes = "Look kept (DECISIONS round 9): the rig is lf-peddler-round-1; -2 is kept but unused. Rigged as rigid paper pieces (round 16: body, hands, legs, pack), cut, filled (builder's picks). ASK: his size in the room; his stall (see wickhollow-stall)."
 
 [[asset]]
 id = "fellow-lamplighter"
@@ -74,7 +74,7 @@ layer = "playfield"
 depth = 0
 pivot = [0.5, 1.0]
 status = "kept"
-notes = "Look kept (DECISIONS round 9): the rig is lf-fellow-lamplighter-1; -2 is kept but unused. ASK: size in the room."
+notes = "Look kept (DECISIONS round 9): the rig is lf-fellow-lamplighter-1; -2 is kept but unused. Rigged as rigid pieces from the one picture (round 16: head, arms, lantern, stick, satchel, two cloak bands), cut, filled (builder's picks). ASK: size in the room."
 
 [[asset]]
 id = "forest-folk"
@@ -87,7 +87,7 @@ layer = "playfield"
 depth = 0
 pivot = [0.5, 1.0]
 status = "kept"
-notes = "Three kinds kept (DECISIONS rounds 8 and 9): a mouse carrying twigs, a snail, a bird. ASK: their routines' motions; sizes."
+notes = "Three kinds kept (DECISIONS rounds 8 and 9): a mouse carrying twigs, a snail, a bird. Each rigged as rigid paper pieces (round 16; rigs/forest-mouse, forest-snail, forest-bird), cut, filled (builder's picks). ASK: their routines' motions; sizes."
 
 [[asset]]
 id = "lumen"

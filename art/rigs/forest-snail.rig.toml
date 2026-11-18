@@ -1,0 +1,26 @@
+# The paper snail (DECISIONS.md, 2026-11-17 and 18, "The art session", rounds 9 and 16: take 1, cut as
+# rigid paper pieces). Facing right: its shell over its foot, its head and eye stalks.
+# Outlines and pivots are in the master's pixels (1024 by 1024), drawn by the builder and grown 10%
+# about their middles; parts are listed front to back.
+format = 1
+id = "forest-snail"
+master = "masters/character/lf-forest-snail-1.png"
+master_sha256 = "3cb339c8f3654a8cca4794040a938bd29bf86896bc844fd523caf6b494b74ab0"
+class = "character"
+
+[[part]]
+id = "shell"
+parent = "foot"
+pivot = [410, 589]
+outline = [[227, 417], [297, 354], [410, 347], [523, 375], [586, 460], [579, 572], [494, 607], [311, 600], [234, 530]]
+
+[[part]]
+id = "head"
+parent = "foot"
+pivot = [666, 563]
+outline = [[640, 347], [774, 347], [791, 516], [717, 573], [633, 559]]
+
+[[part]]
+id = "foot"
+pivot = [448, 666]
+outline = [[132, 643], [371, 559], [582, 530], [681, 502], [808, 615], [794, 643], [582, 685], [146, 699]]

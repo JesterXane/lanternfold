@@ -1,0 +1,71 @@
+format = 1
+asset = "forest-mouse-twigs"
+recipe_hash = "360d39919d9b9e08"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-twigs-1.png"
+sha256 = "99c2ae054caae1adc80ba34f16b5449dae796d9677aec4473e68089ec511ddf1"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "twigs"
+crop = [536, 332, 253, 264]
+scale = 3
+outline = [[552, 348], [785, 348], [792, 573], [552, 580]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-twigs-1.png"
+sha256 = "99c2ae054caae1adc80ba34f16b5449dae796d9677aec4473e68089ec511ddf1"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "twigs"
+crop = [536, 332, 253, 264]
+scale = 3
+outline = [[552, 348], [785, 348], [792, 573], [552, 580]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-twigs-1.png"
+sha256 = "99c2ae054caae1adc80ba34f16b5449dae796d9677aec4473e68089ec511ddf1"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "twigs"
+crop = [536, 332, 253, 264]
+scale = 3
+outline = [[552, 348], [785, 348], [792, 573], [552, 580]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-twigs-1.png"
+sha256 = "99c2ae054caae1adc80ba34f16b5449dae796d9677aec4473e68089ec511ddf1"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "twigs"
+crop = [536, 332, 253, 264]
+scale = 3
+outline = [[552, 348], [785, 348], [792, 573], [552, 580]]
+extend = []

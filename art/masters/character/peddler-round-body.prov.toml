@@ -1,0 +1,71 @@
+format = 1
+asset = "peddler-round-body"
+recipe_hash = "67a97c510b6a025d"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "peddler-round-body-1.png"
+sha256 = "dbf3b3566c0c28d0792ea698ef4fa80a7827674f982eaa4d9c5fd72c53435cdf"
+from = "masters/character/lf-peddler-round-1.png"
+from_sha256 = "63c18c63782d6a5a33b580a5bfe43c7729231e82796bd62e1a291fa122f0cf42"
+rig = "peddler-round"
+part = "body"
+crop = [336, 252, 321, 502]
+scale = 2
+outline = [[352, 343], [416, 266], [570, 266], [627, 343], [641, 541], [613, 653], [542, 738], [416, 738], [373, 653], [352, 541]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "peddler-round-body-2.png"
+sha256 = "2e6ff3f7d88d14b93d9393be091ba3ac3f2475518e3b85f92c4057c3151acecd"
+from = "masters/character/lf-peddler-round-1.png"
+from_sha256 = "63c18c63782d6a5a33b580a5bfe43c7729231e82796bd62e1a291fa122f0cf42"
+rig = "peddler-round"
+part = "body"
+crop = [333, 253, 419, 513]
+scale = 1
+outline = [[349, 342], [413, 264], [567, 264], [624, 342], [736, 510], [722, 651], [652, 750], [539, 750], [413, 736], [370, 651], [349, 539]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "peddler-round-body-2.png"
+sha256 = "2e6ff3f7d88d14b93d9393be091ba3ac3f2475518e3b85f92c4057c3151acecd"
+from = "masters/character/lf-peddler-round-1.png"
+from_sha256 = "63c18c63782d6a5a33b580a5bfe43c7729231e82796bd62e1a291fa122f0cf42"
+rig = "peddler-round"
+part = "body"
+crop = [333, 253, 419, 513]
+scale = 1
+outline = [[349, 342], [413, 264], [567, 264], [624, 342], [736, 510], [722, 651], [652, 750], [539, 750], [413, 736], [370, 651], [349, 539]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "peddler-round-body-2.png"
+sha256 = "2e6ff3f7d88d14b93d9393be091ba3ac3f2475518e3b85f92c4057c3151acecd"
+from = "masters/character/lf-peddler-round-1.png"
+from_sha256 = "63c18c63782d6a5a33b580a5bfe43c7729231e82796bd62e1a291fa122f0cf42"
+rig = "peddler-round"
+part = "body"
+crop = [333, 253, 419, 513]
+scale = 1
+outline = [[349, 342], [413, 264], [567, 264], [624, 342], [736, 510], [722, 651], [652, 750], [539, 750], [413, 736], [370, 651], [349, 539]]
+extend = []

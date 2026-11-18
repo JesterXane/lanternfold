@@ -1,0 +1,44 @@
+# The paper mouse (DECISIONS.md, 2026-11-17 and 18, "The art session", rounds 9 and 16: take 3, cut as
+# rigid paper pieces). Facing right, standing, carrying its bundle of twigs; its tail curls behind.
+# Outlines and pivots are in the master's pixels (1024 by 1024), drawn by the builder and grown 10%
+# about their middles; parts are listed front to back.
+format = 1
+id = "forest-mouse"
+master = "masters/character/lf-forest-mouse-1.png"
+master_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+class = "character"
+
+[[part]]
+id = "twigs"
+parent = "body"
+pivot = [602, 486]
+outline = [[552, 348], [785, 348], [792, 573], [552, 580]]
+
+[[part]]
+id = "head"
+parent = "body"
+pivot = [538, 384]
+outline = [[353, 115], [507, 87], [606, 101], [606, 228], [761, 313], [733, 341], [606, 397], [479, 411], [367, 284]]
+
+[[part]]
+id = "body"
+pivot = [538, 896]
+outline = [[447, 368], [580, 368], [623, 424], [623, 678], [566, 706], [454, 692], [439, 579]]
+
+[[part]]
+id = "near-leg"
+parent = "body"
+pivot = [563, 666]
+outline = [[518, 623], [588, 623], [609, 876], [673, 891], [665, 926], [525, 921]]
+
+[[part]]
+id = "far-leg"
+parent = "body"
+pivot = [493, 666]
+outline = [[450, 626], [528, 626], [535, 925], [464, 925]]
+
+[[part]]
+id = "tail"
+parent = "body"
+pivot = [461, 653]
+outline = [[199, 477], [263, 477], [263, 717], [312, 843], [382, 815], [467, 625], [516, 653], [411, 900], [284, 914], [192, 752]]

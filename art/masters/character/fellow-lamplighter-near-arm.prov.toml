@@ -1,0 +1,41 @@
+format = 1
+asset = "fellow-lamplighter-near-arm"
+recipe_hash = "beea0008452eed74"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "fellow-lamplighter-near-arm-1.png"
+sha256 = "b3bd76f5cba271b3ae99e0725b74483315d803a7cf56ec28c3d1ba946b0b3471"
+from = "masters/character/lf-fellow-lamplighter-1.png"
+from_sha256 = "9e168cbb92b5e07dc950d76cc572737d0b41dddbf261028cfc8088d3e7251cbd"
+rig = "fellow-lamplighter"
+part = "near-arm"
+crop = [463, 250, 229, 342]
+scale = 2
+outline = [[507, 280], [605, 266], [676, 351], [676, 463], [577, 520], [549, 576], [479, 562], [479, 491], [521, 421]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "fellow-lamplighter-near-arm-1.png"
+sha256 = "b3bd76f5cba271b3ae99e0725b74483315d803a7cf56ec28c3d1ba946b0b3471"
+from = "masters/character/lf-fellow-lamplighter-1.png"
+from_sha256 = "9e168cbb92b5e07dc950d76cc572737d0b41dddbf261028cfc8088d3e7251cbd"
+rig = "fellow-lamplighter"
+part = "near-arm"
+crop = [463, 250, 229, 342]
+scale = 2
+outline = [[507, 280], [605, 266], [676, 351], [676, 463], [577, 520], [549, 576], [479, 562], [479, 491], [521, 421]]
+extend = []

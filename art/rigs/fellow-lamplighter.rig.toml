@@ -1,0 +1,64 @@
+# The fellow Lamplighter (DECISIONS.md, 2026-11-17 and 18, "The art session", rounds 9 and 16: take 5,
+# cut as rigid pieces from his one picture). Facing left: his near hand on the lantern, his far
+# hand on his stick. The cloak is two bands (the lower swings as cloth) on a root of his boots and legs;
+# the satchel hangs from it.
+# Outlines and pivots are in the master's pixels (1024 by 1024), drawn by the builder and grown 10%
+# about their middles; parts are listed front to back.
+format = 1
+id = "fellow-lamplighter"
+master = "masters/character/lf-fellow-lamplighter-1.png"
+master_sha256 = "9e168cbb92b5e07dc950d76cc572737d0b41dddbf261028cfc8088d3e7251cbd"
+class = "character"
+
+[[part]]
+id = "near-arm"
+parent = "body"
+pivot = [563, 320]
+outline = [[507, 280], [605, 266], [676, 351], [676, 463], [577, 520], [549, 576], [479, 562], [479, 491], [521, 421]]
+
+[[part]]
+id = "lantern"
+parent = "near-arm"
+pivot = [525, 550]
+outline = [[476, 530], [567, 530], [574, 699], [476, 699]]
+
+[[part]]
+id = "satchel"
+parent = "body"
+pivot = [666, 358]
+outline = [[539, 488], [722, 361], [793, 502], [804, 685], [750, 784], [525, 784], [497, 671]]
+
+[[part]]
+id = "head"
+parent = "body"
+pivot = [474, 256]
+outline = [[383, 59], [566, 45], [651, 94], [693, 207], [608, 263], [552, 284], [425, 291], [383, 235]]
+
+[[part]]
+id = "cloak-lower"
+parent = "cloak-upper"
+pivot = [512, 602]
+outline = [[329, 561], [695, 561], [716, 906], [653, 941], [371, 941], [322, 892]]
+
+[[part]]
+id = "cloak-upper"
+parent = "body"
+pivot = [512, 320]
+outline = [[301, 277], [414, 213], [597, 185], [709, 242], [723, 495], [709, 636], [329, 636], [301, 523]]
+
+[[part]]
+id = "body"
+pivot = [512, 896]
+outline = [[371, 879], [653, 879], [653, 977], [371, 977]]
+
+[[part]]
+id = "far-arm"
+parent = "body"
+pivot = [384, 397]
+outline = [[248, 419], [375, 377], [431, 405], [417, 518], [304, 504], [255, 490]]
+
+[[part]]
+id = "stick"
+parent = "far-arm"
+pivot = [294, 448]
+outline = [[257, 399], [321, 406], [328, 638], [370, 990], [342, 990], [300, 667], [271, 498]]

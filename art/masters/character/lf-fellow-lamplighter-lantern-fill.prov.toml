@@ -1,0 +1,501 @@
+format = 1
+asset = "lf-fellow-lamplighter-lantern-fill"
+recipe_hash = "d3619c81264d961c"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "fad953779573d9cb9e268273a532574ce06814936e7166998d82d64d6e2c5063"
+seed = "2722196904236959670"
+gpu_seconds = 14.99
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same small brass lantern with warm glass continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, creature, animal, face, head, eyes, hand, fingers, new shapes, outline drawing, sketch lines"
+reference = "0bd1b0a9b5adc575c6c2004a004084519a7ccd589aba34f1e2fdb9bfa05ab100"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 656
+height = 1008
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "93545ccfb63c8a6d4afc392fda8abed3d662c02cb9b09d4b83eb949ca8e2da97"
+seed = "6223139908309638883"
+gpu_seconds = 12.137
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same small brass lantern with warm glass continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, creature, animal, face, head, eyes, hand, fingers, new shapes, outline drawing, sketch lines"
+reference = "0bd1b0a9b5adc575c6c2004a004084519a7ccd589aba34f1e2fdb9bfa05ab100"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 656
+height = 1008
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "b2503ecb908488690bfb3bc1ca57bb66a48885367e3a9c8e98892468b2af9854"
+seed = "7999961066413277382"
+gpu_seconds = 12.277
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same small brass lantern with warm glass continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, creature, animal, face, head, eyes, hand, fingers, new shapes, outline drawing, sketch lines"
+reference = "0bd1b0a9b5adc575c6c2004a004084519a7ccd589aba34f1e2fdb9bfa05ab100"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 656
+height = 1008
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "1c58e49d7656b523b690582b302d1d09c9cc305a8c48f48198455ad9c87ec325"
+seed = "5542014409948214282"
+gpu_seconds = 12.115
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same small brass lantern with warm glass continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, creature, animal, face, head, eyes, hand, fingers, new shapes, outline drawing, sketch lines"
+reference = "0bd1b0a9b5adc575c6c2004a004084519a7ccd589aba34f1e2fdb9bfa05ab100"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 656
+height = 1008
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "fad953779573d9cb9e268273a532574ce06814936e7166998d82d64d6e2c5063"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 101808750.0
+lightness_low = 0.0
+lightness_high = 0.9792802604810419
+chroma_high = 0.10765436755330467
+pure_black = 0.010960551033187226
+pure_white = 0.0
+share_within = 0.8475591734502191
+findings = ["fail palette.no_pure_black: 1.10% of the image is pure black (#000000), above the 1.02% `palette.no_pure_black` allows"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "fad953779573d9cb9e268273a532574ce06814936e7166998d82d64d6e2c5063"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.9306424557881875
+masters_hash = "06cfad42926f15f2"
+nearest = "fellow-lamplighter-lantern-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "fad953779573d9cb9e268273a532574ce06814936e7166998d82d64d6e2c5063"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006659987476518472
+compared = 1.0
+lightness = -0.00013673957050097825
+distance = 0.012143838834796939
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "fad953779573d9cb9e268273a532574ce06814936e7166998d82d64d6e2c5063"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 399250.0
+box_width = 490.0
+box_height = 845.0
+fill = 0.9642555246950851
+feet_line = 925.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 656 by 1008", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "fad953779573d9cb9e268273a532574ce06814936e7166998d82d64d6e2c5063"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9120734908136483
+cast_hash = "b7f79d64fc8c47e9"
+nearest = "forest-bird-far-leg-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "fad953779573d9cb9e268273a532574ce06814936e7166998d82d64d6e2c5063"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.5684263184616059
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "93545ccfb63c8a6d4afc392fda8abed3d662c02cb9b09d4b83eb949ca8e2da97"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 101808750.0
+lightness_low = 0.0
+lightness_high = 0.9792802604810419
+chroma_high = 0.08499727282902801
+pure_black = 0.010269254852849092
+pure_white = 0.0
+share_within = 0.855759549154665
+findings = ["fail palette.no_pure_black: 1.03% of the image is pure black (#000000), above the 1.02% `palette.no_pure_black` allows"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "93545ccfb63c8a6d4afc392fda8abed3d662c02cb9b09d4b83eb949ca8e2da97"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.9386344139694246
+masters_hash = "06cfad42926f15f2"
+nearest = "fellow-lamplighter-lantern-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "93545ccfb63c8a6d4afc392fda8abed3d662c02cb9b09d4b83eb949ca8e2da97"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006659987476518472
+compared = 1.0
+lightness = -0.0001648910034401601
+distance = 0.012106817304258924
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "93545ccfb63c8a6d4afc392fda8abed3d662c02cb9b09d4b83eb949ca8e2da97"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 399250.0
+box_width = 490.0
+box_height = 845.0
+fill = 0.9642555246950851
+feet_line = 925.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 656 by 1008", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "93545ccfb63c8a6d4afc392fda8abed3d662c02cb9b09d4b83eb949ca8e2da97"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9120734908136483
+cast_hash = "b7f79d64fc8c47e9"
+nearest = "forest-bird-far-leg-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "93545ccfb63c8a6d4afc392fda8abed3d662c02cb9b09d4b83eb949ca8e2da97"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.5723627326292362
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "b2503ecb908488690bfb3bc1ca57bb66a48885367e3a9c8e98892468b2af9854"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 101808750.0
+lightness_low = 0.0
+lightness_high = 0.9792802604810419
+chroma_high = 0.08493806082875774
+pure_black = 0.010176581089542893
+pure_white = 0.0
+share_within = 0.8570995616781465
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "b2503ecb908488690bfb3bc1ca57bb66a48885367e3a9c8e98892468b2af9854"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.9398773921381177
+masters_hash = "06cfad42926f15f2"
+nearest = "fellow-lamplighter-lantern-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "b2503ecb908488690bfb3bc1ca57bb66a48885367e3a9c8e98892468b2af9854"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006659987476518472
+compared = 1.0
+lightness = 0.001257658504180267
+distance = 0.015109485590977455
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "b2503ecb908488690bfb3bc1ca57bb66a48885367e3a9c8e98892468b2af9854"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 399250.0
+box_width = 490.0
+box_height = 845.0
+fill = 0.9642555246950851
+feet_line = 925.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 656 by 1008", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "b2503ecb908488690bfb3bc1ca57bb66a48885367e3a9c8e98892468b2af9854"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9120734908136483
+cast_hash = "b7f79d64fc8c47e9"
+nearest = "forest-bird-far-leg-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "b2503ecb908488690bfb3bc1ca57bb66a48885367e3a9c8e98892468b2af9854"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.56554895659797
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "1c58e49d7656b523b690582b302d1d09c9cc305a8c48f48198455ad9c87ec325"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 101808750.0
+lightness_low = 0.04220149868526389
+lightness_high = 0.9792802604810419
+chroma_high = 0.08493806082875774
+pure_black = 0.008430807764558547
+pure_white = 0.0
+share_within = 0.8521953663118347
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "1c58e49d7656b523b690582b302d1d09c9cc305a8c48f48198455ad9c87ec325"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.940155137230709
+masters_hash = "06cfad42926f15f2"
+nearest = "fellow-lamplighter-lantern-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "1c58e49d7656b523b690582b302d1d09c9cc305a8c48f48198455ad9c87ec325"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006659987476518472
+compared = 1.0
+lightness = -0.00022488081193203476
+distance = 0.012215698106907216
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "1c58e49d7656b523b690582b302d1d09c9cc305a8c48f48198455ad9c87ec325"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 399250.0
+box_width = 490.0
+box_height = 845.0
+fill = 0.9642555246950851
+feet_line = 925.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 656 by 1008", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "1c58e49d7656b523b690582b302d1d09c9cc305a8c48f48198455ad9c87ec325"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9120734908136483
+cast_hash = "b7f79d64fc8c47e9"
+nearest = "forest-bird-far-leg-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "1c58e49d7656b523b690582b302d1d09c9cc305a8c48f48198455ad9c87ec325"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.5644488761271496
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "picked"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+master = "lf-fellow-lamplighter-lantern-fill-1.png"
+why = "Builder's pick (owner: the builder picks fills): the take that continues the part's own paint with the least ground grey left, measured, and looks right beside it."

@@ -1,0 +1,41 @@
+format = 1
+asset = "fellow-lamplighter-lantern"
+recipe_hash = "beea0008452eed74"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "fellow-lamplighter-lantern-1.png"
+sha256 = "0bd1b0a9b5adc575c6c2004a004084519a7ccd589aba34f1e2fdb9bfa05ab100"
+from = "masters/character/lf-fellow-lamplighter-1.png"
+from_sha256 = "9e168cbb92b5e07dc950d76cc572737d0b41dddbf261028cfc8088d3e7251cbd"
+rig = "fellow-lamplighter"
+part = "lantern"
+crop = [460, 514, 130, 201]
+scale = 5
+outline = [[476, 530], [567, 530], [574, 699], [476, 699]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "fellow-lamplighter-lantern-1.png"
+sha256 = "0bd1b0a9b5adc575c6c2004a004084519a7ccd589aba34f1e2fdb9bfa05ab100"
+from = "masters/character/lf-fellow-lamplighter-1.png"
+from_sha256 = "9e168cbb92b5e07dc950d76cc572737d0b41dddbf261028cfc8088d3e7251cbd"
+rig = "fellow-lamplighter"
+part = "lantern"
+crop = [460, 514, 130, 201]
+scale = 5
+outline = [[476, 530], [567, 530], [574, 699], [476, 699]]
+extend = []

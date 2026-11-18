@@ -1,0 +1,71 @@
+format = 1
+asset = "forest-mouse-far-leg"
+recipe_hash = "360d39919d9b9e08"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-far-leg-1.png"
+sha256 = "d62e4b105a6b3502c948039eab12493e74c2590ed7907f1e704bc94759cadf26"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "far-leg"
+crop = [434, 610, 117, 328]
+scale = 3
+outline = [[450, 626], [528, 626], [535, 925], [464, 925]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-far-leg-1.png"
+sha256 = "d62e4b105a6b3502c948039eab12493e74c2590ed7907f1e704bc94759cadf26"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "far-leg"
+crop = [434, 610, 117, 328]
+scale = 3
+outline = [[450, 626], [528, 626], [535, 925], [464, 925]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-far-leg-1.png"
+sha256 = "d62e4b105a6b3502c948039eab12493e74c2590ed7907f1e704bc94759cadf26"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "far-leg"
+crop = [434, 610, 117, 328]
+scale = 3
+outline = [[450, 626], [528, 626], [535, 925], [464, 925]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-far-leg-1.png"
+sha256 = "d62e4b105a6b3502c948039eab12493e74c2590ed7907f1e704bc94759cadf26"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "far-leg"
+crop = [434, 610, 117, 328]
+scale = 3
+outline = [[450, 626], [528, 626], [535, 925], [464, 925]]
+extend = []
