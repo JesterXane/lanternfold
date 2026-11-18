@@ -1,0 +1,25 @@
+# The forest folk (the design document, NPCs: small paper creatures of the Dusk Wood living their routines): takes to choose how many kinds and what they are. The owner keeps.
+# DECISIONS.md, 2026-11-17, "The art session", rounds 4 to 6.
+format = 1
+id = "lf-forest-folk"
+kind = "image"
+class = "character"
+place = "dusk-forest"
+route = "model"
+brief = "Forest folk: small paper creatures of the Dusk Wood living their routines; side-on, at rest; each take a different kind of creature."
+seed = 7001
+
+[model]
+workflow = "templates/flux2-klein-base-4b-cutout.api.json"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game character art, of one small shy woodland creature made of folded and cut paper, a little paper animal such as a mouse, hedgehog, snail, rabbit or bird, carrying a tiny everyday thing, full body, seen exactly from the side, in a rest pose with every limb clearly visible and separate, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, paper border, white border, multiple creatures, people, front view, cut off feet"
+width = 1024
+height = 1024
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }

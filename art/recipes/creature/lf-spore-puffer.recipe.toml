@@ -1,0 +1,25 @@
+# The spore puffer (the creature table, Roots Below): whole, side-on, at rest, for its rig.
+# DECISIONS.md, 2026-11-17, "The art session", rounds 4 to 6.
+format = 1
+id = "lf-spore-puffer"
+kind = "image"
+class = "creature"
+place = "roots-below"
+route = "model"
+brief = "A spore puffer: a fungus creature that swells and bursts into choking spore clouds; side-on, at rest, for cutting into a rig; each take a different puffer."
+seed = 6301
+
+[model]
+workflow = "templates/flux2-klein-base-4b-cutout.api.json"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game creature art, a squat round puffball fungus creature with a swollen spotted cap and a ring of gill-like frills, small root-like feet, a faint face of pores, pale and eerie with dim teal spots, full body, seen from the side, at rest, sitting on its own small base, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, paper border, white border, multiple creatures, people, top view, spore cloud, smoke, glow"
+width = 1024
+height = 1024
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }

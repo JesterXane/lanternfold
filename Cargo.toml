@@ -33,4 +33,7 @@ engine-physics = { path = "../AgenticEngine/engine/physics" }
 # The world, schedule and queries the game runs on (port step P1; `DECISIONS.md`, Nov 17, "The game
 # moves onto the engine's ECS").
 engine-ecs = { path = "../AgenticEngine/engine/ecs" }
+# The level's solids as a resource and the pieces' boxes kept in it (port step P5; the dependency
+# approved with engine-ecs, `DECISIONS.md`, Nov 17).
+engine-glue = { path = "../AgenticEngine/engine/glue" }
 

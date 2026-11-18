@@ -249,14 +249,13 @@ mod native {
         }
         scene.teleport(rig.root, at);
         println!("{frames}");
-        beetle(&gpu, &mut renderer, &folder)?;
-        giant(&gpu, &mut renderer, &folder)
+        beetle(&gpu, &mut renderer, &folder)
     }
 
     /// The vignette (step 6) played by a script, as the window would play it at 60 steps a second,
     /// every third step drawn at half size into `frames/play-<n>.png` (20 a second): walk right,
     /// a jump on the floor, onto the ledge, a jump along it, off its end, on to the end wall, where
-    /// it stands still before the giant for the ending. With
+    /// it stands still for the ending. With
     /// `lose` (into `frames/lose-<n>.png`) it climbs onto the ledge and stands in the beetle's
     /// path until its lives are gone and the vignette restarts.
     /// `play`'s run through the vignette's mixer (step 7), drawing nothing: the engine's own
@@ -300,7 +299,7 @@ mod native {
         }
 
         fn step(&mut self, game: &lanternfold::world::Play, step: u64) {
-            for heard in &game.heard {
+            for heard in game.heard() {
                 println!("step {step}: {:?}", heard.sound);
             }
             self.step_quiet(game, step);
@@ -309,8 +308,8 @@ mod native {
         /// The sound's step and the graph's render, printing only changes of section and
         /// underruns.
         fn step_quiet(&mut self, game: &lanternfold::world::Play, step: u64) {
-            let x = game.camera.position().0;
-            self.audio.step(&game.heard, step, x, game.danger());
+            let x = game.camera().position().0;
+            self.audio.step(game.heard(), step, x, game.danger());
             self.graph.drain(&mut self.consumer);
             let mut block = vec![0.0f32; (LISTEN_RATE / 60) as usize * 2];
             self.graph.render(&mut block);
@@ -381,7 +380,7 @@ mod native {
         // The script reacts to the game, as a player would: it holds right, jumps once when it is
         // stopped against a step (and, in `play`, once more to clear the beetle when near it),
         // and lets go on the mound's top (`lose`, to stand in the beetle's way) or before the
-        // giant (`play`, for the ending).
+        // end wall (`play`, for the ending).
         use lanternfold::vignette::{END, FLOOR, HERO_SIZE};
         let name = if lose { "lose" } else { "play" };
         let (mut holding, mut jump_held, mut jumped_beetle) = (false, 0u32, false);
@@ -392,7 +391,7 @@ mod native {
             let hero = game.hero();
             let blocked = holding && hero.on_ground && hero.vel.0.abs() < 1.0 && step > 40;
             let beetle_ahead = {
-                let (body, _) = game.beetle.body(&game.ground);
+                let (body, _) = game.beetle().body(game.ground());
                 let gap = body.0 - (hero.pos.0 + HERO_SIZE.0);
                 (0.0..90.0).contains(&gap)
             };
@@ -436,7 +435,7 @@ mod native {
             }
             if step % 3 == 2 {
                 let target = Target::new(gpu, size);
-                let frame = game.scene.frame(1.0, VIEW);
+                let frame = game.scene().frame(1.0, VIEW);
                 renderer.render(gpu, &frame, VIEW, &target, vignette::sky());
                 let rgba = block_on(read_rgba(gpu, &target))?;
                 save(&format!("{frames}/{name}-{:03}.png", step / 3), size, rgba)?;
@@ -525,7 +524,7 @@ mod native {
             times[1].push(t.elapsed().as_secs_f64() * 1000.0);
             if step % 10 == 0 {
                 let t = Instant::now();
-                let frame = game.scene.frame(1.0, VIEW);
+                let frame = game.scene().frame(1.0, VIEW);
                 renderer.render(gpu, &frame, VIEW, &target, vignette::sky());
                 let rgba = block_on(read_rgba(gpu, &target))?;
                 times[2].push(t.elapsed().as_secs_f64() * 1000.0);
@@ -574,7 +573,7 @@ mod native {
     }
 
     /// The scripted run `play` draws, as inputs: hold right; jump when stopped against a step or
-    /// once when the beetle is just ahead; let go before the giant, for the ending.
+    /// once when the beetle is just ahead; let go at the end wall, for the ending.
     struct Script {
         holding: bool,
         jump_held: u32,
@@ -601,7 +600,7 @@ mod native {
             let hero = game.hero();
             let blocked = self.holding && hero.on_ground && hero.vel.0.abs() < 1.0 && step > 40;
             let beetle_ahead = {
-                let (body, _) = game.beetle.body(&game.ground);
+                let (body, _) = game.beetle().body(game.ground());
                 (0.0..90.0).contains(&(body.0 - (hero.pos.0 + HERO_SIZE.0)))
             };
             let wants_hold = step >= 10 && hero.pos.0 + HERO_SIZE.0 < END - 60.0;
@@ -638,7 +637,7 @@ mod native {
     /// The comparison page's stills (`docs/design/bar-test.md`, step 9): the scripted run drawn as
     /// the window draws it (1920 by 1080, 1x MSAA, HDR), saved at its moments as
     /// `<folder>/still-<step>.png`: the opening, the climb to the mound, the jump over the beetle,
-    /// the giant waking, the giant following the wanderer, and the bow.
+    /// the walk on toward the end wall (where the giant was until port step P4), and the ending.
     fn stills(gpu: &Gpu, folder: &str) -> Result<(), String> {
         use engine_platform::input::ActionMap;
         use lanternfold::vignette::{self, Action, VIEW};
@@ -662,7 +661,7 @@ mod native {
                 .iter()
                 .any(|&at| (at.saturating_sub(LEAD)..=at).contains(&step))
             {
-                let frame = game.scene.frame(1.0, VIEW);
+                let frame = game.scene().frame(1.0, VIEW);
                 renderer.render(gpu, &frame, VIEW, &target, vignette::sky());
                 if AT.contains(&step) {
                     let rgba = block_on(read_rgba(gpu, &target))?;
@@ -701,7 +700,7 @@ mod native {
             (8, 4, 3),
         ] {
             let mut game = lanternfold::world::Play::new(true);
-            let door = game.doors[0].rect;
+            let door = game.doors()[0].rect;
             let mut furthest = 0.0f64;
             let mut highest = f64::MAX;
             for step in 0..900u32 {
@@ -724,7 +723,7 @@ mod native {
                 "every {every:>2}, hold {hold:>2}, back {back}: furthest x {furthest:.0} (door {:.0} to {:.0}), highest top {highest:.0}, door open {}{}",
                 door.x,
                 door.x + door.w,
-                game.doors[0].open,
+                game.doors()[0].open,
                 if past { "  BREACHED" } else { "" }
             );
         }
@@ -756,7 +755,7 @@ mod native {
                 for step in 0..240u32 {
                     let hero = game.hero();
                     let right = hero.pos.0 + HERO_SIZE.0;
-                    let first = game.folds[0].rect;
+                    let first = game.folds()[0].rect;
                     if !pressed && step > 20 && first.x - right <= gap && hero.on_ground {
                         pressed = true;
                         held = hold;
@@ -781,7 +780,7 @@ mod native {
                             game.hero().vel.1,
                             game.hero().on_ground as u8,
                             game.hero().body.wall,
-                            game.folds[0].up
+                            game.folds()[0].up
                         ));
                     }
                 }
@@ -845,15 +844,15 @@ mod native {
             let stopped = hero.vel.0.abs() < 1.0 && hero.vel.1.abs() < 1.0;
             let blocked = step > 40 && ((stopped && hero.on_ground) || hero.body.wall != 0.0);
             let stuck = step > 40 && stopped;
-            let door_ahead = game.doors.iter().any(|d| {
+            let door_ahead = game.doors().iter().any(|d| {
                 d.solid() && (0.0..20.0).contains(&(d.rect.x - (hero.pos.0 + HERO_SIZE.0)))
             });
             let beetle_ahead = {
-                let (body, _) = game.beetle.body(&game.ground);
+                let (body, _) = game.beetle().body(game.ground());
                 (0.0..60.0).contains(&(body.0 - (hero.pos.0 + HERO_SIZE.0)))
             };
             let wants_flare = (blocked && door_ahead) || (!flared_beetle && beetle_ahead);
-            if flare_held == 0 && wants_flare && game.lamp.ready() {
+            if flare_held == 0 && wants_flare && game.lamp().ready() {
                 flared_beetle |= beetle_ahead;
                 flare_held = 2;
                 press(&mut map, Key::KeyF, true);
@@ -874,9 +873,9 @@ mod native {
             }
             game.step(&map.take_step());
             let now = (
-                game.folds.iter().map(|f| f.solid()).collect::<Vec<_>>(),
-                game.doors.iter().map(|d| d.opening).collect::<Vec<_>>(),
-                game.beetle.stun.stunned(),
+                game.folds().iter().map(|f| f.solid()).collect::<Vec<_>>(),
+                game.doors().iter().map(|d| d.opening).collect::<Vec<_>>(),
+                game.beetle().stun.stunned(),
             );
             if now != was {
                 println!(
@@ -886,28 +885,28 @@ mod native {
                     now.0,
                     now.1,
                     now.2,
-                    game.lives
+                    game.lives()
                 );
                 was = now;
             }
             if step >= 20 && step % EVERY == 0 {
-                let frame = game.scene.frame(1.0, VIEW);
+                let frame = game.scene().frame(1.0, VIEW);
                 renderer.render(gpu, &frame, VIEW, &target, vignette::sky());
                 let rgba = block_on(read_rgba(gpu, &target))?;
                 save(&format!("{folder}/lantern-{step}.png"), size, rgba)?;
             } else {
                 // Drawn anyway, so what the GPU simulates runs as in play.
-                let frame = game.scene.frame(1.0, VIEW);
+                let frame = game.scene().frame(1.0, VIEW);
                 renderer.render(gpu, &frame, VIEW, &target, vignette::sky());
             }
         }
         println!(
             "at the end: lives {}, hero at ({:.0}, {:.0}), wall {}, charge {:.2}",
-            game.lives,
+            game.lives(),
             game.hero().pos.0,
             game.hero().pos.1,
             game.hero().body.wall,
-            game.lamp.charge
+            game.lamp().charge
         );
         Ok(())
     }
@@ -965,7 +964,7 @@ mod native {
                 let t = Instant::now();
                 game.step(&map.take_step());
                 listener.step_quiet(&game, u64::from(step) + 1);
-                let frame = game.scene.frame(1.0, VIEW);
+                let frame = game.scene().frame(1.0, VIEW);
                 renderer.render(gpu, &frame, VIEW, &target, vignette::sky());
                 cpu_ms.push(t.elapsed().as_secs_f64() * 1000.0);
                 block_on(read_rgba(gpu, &target))?;
@@ -999,7 +998,7 @@ mod native {
             }
             // A wall-clock check on the GPU timer: the last frame drawn 300 times back to back,
             // waited for once at the end.
-            let frame = game.scene.frame(1.0, VIEW);
+            let frame = game.scene().frame(1.0, VIEW);
             let t = Instant::now();
             for _ in 0..300 {
                 renderer.render(gpu, &frame, VIEW, &target, vignette::sky());
@@ -1270,173 +1269,6 @@ mod native {
             save(&format!("{frames}/beetle-patrol-{i:03}.png"), size, rgba)?;
         }
         println!("{frames}/beetle-*");
-        Ok(())
-    }
-
-    /// The forest giant (step 5): `forest-giant-clips.png`, one row a clip (sleep at 0, 1.25, 2.5
-    /// and 3.75 s; the wake at seven even steps through its 1.8 s; awake at 0, 0.75, 1.5 and 2.25
-    /// s), each tile also alone; and in `frames/` at 30 a second `giant-meet-`: the wanderer walks
-    /// in toward the giant's face, the giant wakes as it nears and then follows its head through
-    /// a stop, a jump and a landing.
-    fn giant(gpu: &Gpu, renderer: &mut Renderer, folder: &str) -> Result<(), String> {
-        use lanternfold::forest_giant::{self as giant, AWAKE, RIG, SLEEP, WAKE};
-        use lanternfold::wanderer;
-        const TILE: (f64, f64) = (520.0, 380.0);
-        const SCALE: f64 = 0.34;
-        let size = (TILE.0 as u32, TILE.1 as u32);
-        RIG.load(gpu, renderer)?;
-        let skeleton = RIG.skeleton();
-        let slots = RIG.slots();
-        engine_core::slots::check_slots(&skeleton, &slots)?;
-        let clips = giant::bone_clips();
-        for clip in &clips {
-            clip.check(&skeleton)?;
-        }
-        let mut scene = Scene::new();
-        let mut at = Transform::at(TILE.0 * 0.5 - 20.0, TILE.1 - 16.0);
-        at.scale = (SCALE, SCALE);
-        let rig = add_rig(&mut scene, Pass::World, None, 1, at, &skeleton);
-        add_slots(&mut scene, &rig, &slots, &[&RIG.skin()]);
-        scene.teleport_view(View::new((TILE.0 * 0.5, TILE.1 * 0.5), 1.0));
-        let pose_rig = |scene: &mut Scene, pose: &engine_core::skeleton::Pose| {
-            for (node, local) in rig.bones.iter().zip(&pose.local) {
-                scene.teleport(*node, *local);
-            }
-        };
-
-        let rows: [(&str, ClipId, Vec<f64>); 3] = [
-            ("sleep", SLEEP, vec![0.0, 1.25, 2.5, 3.75]),
-            ("wake", WAKE, (0..7).map(|i| f64::from(i) * 0.3).collect()),
-            ("awake", AWAKE, vec![0.0, 0.75, 1.5, 2.25]),
-        ];
-        let columns = rows.iter().map(|(_, _, r)| r.len()).max().unwrap_or(1) as u32;
-        let sheet_size = (size.0 * columns, size.1 * rows.len() as u32);
-        let mut sheet = vec![0u8; (sheet_size.0 * sheet_size.1 * 4) as usize];
-        for (row, (name, clip, times)) in rows.iter().enumerate() {
-            for (column, time) in times.iter().enumerate() {
-                pose_rig(&mut scene, &giant::pose_at(&skeleton, &clips, *clip, *time));
-                let rgba = shoot(gpu, renderer, &mut scene, size)?;
-                for y in 0..size.1 {
-                    let from = (y * size.0 * 4) as usize;
-                    let to = (((row as u32 * size.1 + y) * sheet_size.0 + column as u32 * size.0)
-                        * 4) as usize;
-                    sheet[to..to + (size.0 * 4) as usize]
-                        .copy_from_slice(&rgba[from..from + (size.0 * 4) as usize]);
-                }
-                save(
-                    &format!("{folder}/forest-giant-{name}-{column}.png"),
-                    size,
-                    rgba,
-                )?;
-            }
-        }
-        let path = format!("{folder}/forest-giant-clips.png");
-        save(&path, sheet_size, sheet)?;
-        println!("{path}");
-
-        // The meeting: a wider tile, the giant to the left, the wanderer (its atlas already
-        // loaded) walking in from the right, mirrored to face left, at a tenth of its size.
-        const MEET: (f64, f64) = (760.0, 380.0);
-        const SMALL: f64 = 0.1;
-        let meet = (MEET.0 as u32, MEET.1 as u32);
-        let mut scene = Scene::new();
-        let mut at = Transform::at(250.0, MEET.1 - 16.0);
-        at.scale = (SCALE, SCALE);
-        let rig = add_rig(&mut scene, Pass::World, None, 1, at, &skeleton);
-        add_slots(&mut scene, &rig, &slots, &[&RIG.skin()]);
-        let w_skeleton = wanderer::skeleton();
-        let w_clips = wanderer::bone_clips();
-        let ground = MEET.1 - 24.0;
-        let mut w_at = Transform::at(MEET.0 + 40.0, ground);
-        w_at.scale = (-SMALL, SMALL);
-        let walker = add_rig(&mut scene, Pass::World, None, 2, w_at, &w_skeleton);
-        add_slots(
-            &mut scene,
-            &walker,
-            &wanderer::slots(),
-            &[&wanderer::skin()],
-        );
-        scene.teleport_view(View::new((MEET.0 * 0.5, MEET.1 * 0.5), 1.0));
-
-        // The wanderer's path: walk in at 80 px a second until 2.9 s, stand, jump at 3.6 s (rise
-        // 40 while airborne, as the wanderer's own frames do), stand again.
-        let (start, speed, stop) = (MEET.0 + 40.0, 80.0, 2.9);
-        let (jump_at, jump_len, air_hold, land_len, takeoff) = (3.6, 0.45, 0.25, 0.4, 0.15);
-        let near = 720.0;
-        let wakes = (start - near) / speed;
-        let wake_len = giant::CLIPS[WAKE.0 as usize].1;
-        let total = 5.5;
-        // The giant's root as an affine map of its own pixels into the tile, for `follow`.
-        let root = at.matrix();
-        let frames = format!("{folder}/frames");
-        let count = (total * 30.0_f64).round() as u32;
-        for i in 0..count {
-            let t = f64::from(i) / 30.0;
-            // The wanderer.
-            let x = start - speed * t.min(stop);
-            let (w_pose, lift) = if t < stop {
-                (
-                    wanderer::pose_at(&w_skeleton, &w_clips, wanderer::WALK, t % 0.8),
-                    0.0,
-                )
-            } else if t < jump_at {
-                (
-                    wanderer::pose_at(&w_skeleton, &w_clips, wanderer::IDLE, t - stop),
-                    0.0,
-                )
-            } else {
-                let j = t - jump_at;
-                let airborne = jump_len - takeoff + air_hold;
-                let air = j - takeoff;
-                let lift = if (0.0..airborne).contains(&air) {
-                    let u = air / airborne;
-                    4.0 * 40.0 * u * (1.0 - u)
-                } else {
-                    0.0
-                };
-                let pose = if j < jump_len + air_hold {
-                    wanderer::pose_at(&w_skeleton, &w_clips, wanderer::JUMP, j.min(jump_len))
-                } else if j < jump_len + air_hold + land_len {
-                    wanderer::pose_at(
-                        &w_skeleton,
-                        &w_clips,
-                        wanderer::LAND,
-                        j - jump_len - air_hold,
-                    )
-                } else {
-                    w_skeleton.setup_pose()
-                };
-                (pose, lift)
-            };
-            for (node, local) in walker.bones.iter().zip(&w_pose.local) {
-                scene.teleport(*node, *local);
-            }
-            let mut w_root = w_at;
-            w_root.translation = (x, ground - lift);
-            scene.teleport(walker.root, w_root);
-            // The wanderer's head, about 85% of its 930 up, in the tile.
-            let head = (x, ground - lift - 930.0 * 0.85 * SMALL);
-
-            // The giant: asleep until the wanderer is near, then waking, then awake and looking.
-            let mut pose = if t < wakes {
-                giant::pose_at(&skeleton, &clips, SLEEP, t)
-            } else if t < wakes + wake_len {
-                giant::pose_at(&skeleton, &clips, WAKE, t - wakes)
-            } else {
-                giant::pose_at(&skeleton, &clips, AWAKE, t - wakes - wake_len)
-            };
-            // It starts to look as it lifts its head, fully once awake.
-            let look = ((t - wakes - 0.8) / (wake_len - 0.8)).clamp(0.0, 1.0);
-            if look > 0.0 {
-                giant::follow(&skeleton, &mut pose, root, head, look);
-            }
-            for (node, local) in rig.bones.iter().zip(&pose.local) {
-                scene.teleport(*node, *local);
-            }
-            let rgba = shoot(gpu, renderer, &mut scene, meet)?;
-            save(&format!("{frames}/giant-meet-{i:03}.png"), meet, rgba)?;
-        }
-        println!("{frames}/giant-meet-*");
         Ok(())
     }
 }

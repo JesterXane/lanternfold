@@ -1,0 +1,94 @@
+# Tallow's base body (DECISIONS.md, 2026-11-17, "The art session", rounds 7 and 11): parts cut from
+# the owner's keep of his base body, rigged like a person, as the bar test's wanderer was
+# (AgenticEngine DECISIONS.md, 2026-11-15). Outlines and pivots are in the master's pixels (1024 by
+# 1024), drawn by the builder; parts are listed front to back. He faces right; the near arm hangs
+# at his side, the far arm reaches forward to hold the staff. Lower limbs run past their joints
+# under the upper ones, so each bend shows paint; hidden areas are painted by fills.
+format = 1
+id = "tallow-body"
+master = "masters/character/lf-tallow-body-1.png"
+master_sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+class = "character"
+
+[[part]]
+id = "near-forearm"
+parent = "near-upper-arm"
+pivot = [432, 505]
+outline = [[404, 490], [462, 490], [480, 560], [500, 615], [506, 700], [470, 705], [455, 680], [448, 632], [404, 610]]
+
+[[part]]
+id = "near-upper-arm"
+parent = "torso"
+pivot = [445, 390]
+outline = [[404, 355], [480, 355], [485, 420], [465, 512], [404, 512]]
+
+[[part]]
+id = "head"
+parent = "torso"
+pivot = [490, 355]
+outline = [[410, 188], [562, 188], [568, 290], [548, 345], [530, 362], [450, 362], [412, 330]]
+
+[[part]]
+id = "near-foot"
+parent = "near-shin"
+pivot = [445, 885]
+outline = [[403, 865], [490, 865], [522, 918], [524, 972], [403, 972]]
+
+[[part]]
+id = "near-shin"
+parent = "near-thigh"
+pivot = [450, 795]
+outline = [[413, 780], [487, 780], [478, 892], [413, 892]]
+
+[[part]]
+id = "near-thigh"
+parent = "torso"
+pivot = [455, 630]
+outline = [[410, 612], [492, 612], [490, 800], [435, 815], [416, 740]]
+
+[[part]]
+id = "torso"
+pivot = [480, 620]
+outline = [[403, 350], [550, 350], [560, 440], [556, 628], [406, 628], [403, 490]]
+
+[[part]]
+id = "far-forearm"
+parent = "far-upper-arm"
+pivot = [535, 525]
+outline = [[525, 503], [597, 508], [602, 493], [642, 493], [644, 542], [626, 558], [595, 554], [550, 552], [525, 542]]
+
+[[part]]
+id = "lantern"
+parent = "staff"
+pivot = [622, 80]
+outline = [[616, 72], [652, 72], [688, 170], [688, 322], [622, 322], [614, 170]]
+
+[[part]]
+id = "staff"
+parent = "far-forearm"
+pivot = [615, 520]
+outline = [[586, 50], [620, 50], [627, 340], [644, 500], [648, 948], [613, 952], [606, 640], [590, 490]]
+
+[[part]]
+id = "far-foot"
+parent = "far-shin"
+pivot = [505, 885]
+outline = [[470, 862], [537, 862], [590, 910], [592, 950], [473, 950]]
+
+[[part]]
+id = "far-shin"
+parent = "far-thigh"
+pivot = [505, 805]
+outline = [[473, 790], [542, 790], [537, 892], [476, 892]]
+
+[[part]]
+id = "far-thigh"
+parent = "torso"
+pivot = [500, 630]
+outline = [[463, 612], [552, 612], [550, 740], [527, 812], [473, 812], [466, 720]]
+
+[[part]]
+id = "far-upper-arm"
+parent = "torso"
+pivot = [510, 385]
+outline = [[485, 368], [542, 368], [557, 520], [547, 547], [515, 547], [490, 460]]

@@ -1,0 +1,7 @@
+# The demo's creatures (the design document's creature table; DECISIONS.md, 2026-11-17, "The art
+# session", rounds 4 to 6): whole, side-on, at rest. The owner keeps the one cut into each rig.
+format = 1
+id = "creatures"
+title = "lanternfold: the creatures (inkcap toad, root crawler, spore puffer, shade wisp)"
+per_recipe = 7
+recipes = ["lf-inkcap-toad", "lf-root-crawler", "lf-spore-puffer", "lf-shade-wisp"]

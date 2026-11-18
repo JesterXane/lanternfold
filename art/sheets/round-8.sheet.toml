@@ -1,0 +1,8 @@
+# The art session's round 8 (DECISIONS.md, 2026-11-17, "The art session", rounds 7 and 8): Tallow
+# with his cape hanging, the fellow Lamplighter's takes shown again, the rounder peddler, and the
+# three kinds of forest folk. The owner keeps.
+format = 1
+id = "round-8"
+title = "lanternfold: Tallow's cape, the fellow Lamplighter again, the peddler, the forest folk"
+per_recipe = 7
+recipes = ["lf-tallow-dressed", "lf-fellow-lamplighter", "lf-peddler-round", "lf-forest-mouse", "lf-forest-snail", "lf-forest-bird"]

@@ -1,0 +1,41 @@
+format = 1
+asset = "tallow-body-lantern"
+recipe_hash = "678aa639a24f3a0f"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "tallow-body-lantern-1.png"
+sha256 = "3aa81c2364c22152a1f185e1b18bd70d973078bad9241676d567bf70e20152bd"
+from = "masters/character/lf-tallow-body-1.png"
+from_sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+rig = "tallow-body"
+part = "lantern"
+crop = [599, 62, 100, 271]
+scale = 3
+outline = [[616, 72], [652, 72], [688, 170], [688, 322], [622, 322], [614, 170]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "tallow-body-lantern-1.png"
+sha256 = "3aa81c2364c22152a1f185e1b18bd70d973078bad9241676d567bf70e20152bd"
+from = "masters/character/lf-tallow-body-1.png"
+from_sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+rig = "tallow-body"
+part = "lantern"
+crop = [599, 62, 100, 271]
+scale = 3
+outline = [[616, 72], [652, 72], [688, 170], [688, 322], [622, 322], [614, 170]]
+extend = []

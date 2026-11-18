@@ -1,0 +1,28 @@
+# Tallow's dressed picture with the cape hanging at rest (DECISIONS.md, 2026-11-17, "The art
+# session, round 7"): klein's edit of his kept picture, so his pose, staff and lantern hold, the
+# cape no longer blown back. The owner keeps; his base body is then edited from the keep.
+format = 1
+id = "lf-tallow-dressed"
+kind = "image"
+class = "character"
+place = "dusk-forest"
+route = "model"
+brief = "Tallow exactly as kept (hooded cloak, take 2), the same pose, staff, chain and lantern, with his short cape hanging straight down from the shoulders at rest instead of blown back."
+seed = 7101
+
+[model]
+workflow = "templates/flux2-klein-base-4b-edit-cutout.api.json"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+reference = "126a5dfd802284dfed456a58c4d34da308a9f38af66d416384b0e039a0168579"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents; the same small hooded wanderer in exactly the same pose, the same hood, long cloak, hands, boots, wooden staff, chain and unlit lantern, the same size and the same place in the picture, but the short blue cape now hangs straight down from the shoulders behind him at rest, still air, no wind, side-on, on a plain flat light grey background"
+negative = "photograph, 3d render, digital painting, airbrush, smooth gradients, lettering, watermark, frame, signature, different pose, moved, cropped, background scenery, wind, cape blowing, flowing cape, lit flame, glow, ground, shadow"
+width = 1024
+height = 1024
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }
+reference = { node = "90", input = "image" }

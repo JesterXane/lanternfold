@@ -1,0 +1,32 @@
+# Paints the hidden region of Tallow's torso (tallow-body), the area another part covers in the
+# kept picture (DECISIONS.md, 2026-11-17, "The art session", round 11; the bar test's part fills).
+# The reference is the cut part (tallow-body-torso-2.png); the template keeps its own pixels and repaints its hidden
+# area. The builder picks the fill.
+format = 1
+id = "lf-tallow-body-torso-fill"
+kind = "image"
+class = "character"
+place = "dusk-forest"
+route = "model"
+brief = "Tallow's torso, where other parts cover it filled as itself."
+seed = 7708
+# The quick inpaint left streaks in the hidden areas (2026-11-18); this full repaint keeps the
+# part's own pixels and paints only its transparent area, a few takes each.
+gpu_seconds = 40
+
+[model]
+workflow = "templates/flux2-klein-base-4b-inpaint-full.api.json"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+reference = "762b6c474cf660899d74a6958d7b9b985444539891e69d3419c4b91edb20cc78"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, plain dusty teal-blue knit fabric matching the shirt beside it, an even watercolour wash of the same teal-blue, soft fabric texture filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, woman, man, face, head, hair, eyes, neck, body, arm, hand, fingers, skin, breasts, silhouette, outline drawing, sketch lines, new shapes"
+width = 560
+height = 944
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }
+reference = { node = "90", input = "image" }

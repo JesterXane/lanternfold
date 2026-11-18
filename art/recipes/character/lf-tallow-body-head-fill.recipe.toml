@@ -1,0 +1,29 @@
+# Paints the hidden region of Tallow's head (tallow-body), the area another part covers in the
+# kept picture (DECISIONS.md, 2026-11-17, "The art session", round 11; the bar test's part fills).
+# The reference is the cut part (tallow-body-head-2.png); the template keeps its own pixels and repaints its hidden
+# area. The builder picks the fill.
+format = 1
+id = "lf-tallow-body-head-fill"
+kind = "image"
+class = "character"
+place = "dusk-forest"
+route = "model"
+brief = "Tallow's head, where other parts cover it filled as itself."
+seed = 7703
+
+[model]
+workflow = "templates/flux2-klein-base-4b-inpaint.api.json"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+reference = "2596e3ae2c5cb7225dae90d835b3c0635cbf411b0c818ed97dce4dfb42225ba7"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a young boy's head seen from the side with short brown hair, the neck below"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hood, hat, second face"
+width = 896
+height = 1008
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }
+reference = { node = "90", input = "image" }

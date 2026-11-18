@@ -1,0 +1,25 @@
+# The root crawler (the creature table, Roots Below): whole, side-on, at rest, for its rig; eerier than the Dusk Wood.
+# DECISIONS.md, 2026-11-17, "The art session", rounds 4 to 6.
+format = 1
+id = "lf-root-crawler"
+kind = "image"
+class = "creature"
+place = "roots-below"
+route = "model"
+brief = "A root crawler: a pale centipede-like root that crawls on walls and ceilings and recoils from light; side-on, facing right, at rest, for cutting into a rig; each take a different crawler."
+seed = 6201
+
+[model]
+workflow = "templates/flux2-klein-base-4b-cutout.api.json"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game creature art, a long pale centipede-like creature made of knotted living roots, a segmented body of root bark, many thin rootlet legs along its length, a blunt eyeless head with feeler roots, eerie and quiet, full body, seen exactly from the side facing right, in a rest pose with every limb clearly visible and separate, its body lying in a gentle curve, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, paper border, white border, multiple creatures, people, front view, top view, coiled in a spiral"
+width = 1024
+height = 1024
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }

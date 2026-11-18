@@ -11,18 +11,21 @@
 
 use engine_core::state_hash::StateHasher;
 use engine_platform::input::{ActionMap, InputEvent, Key};
-use lanternfold::vignette::{self, Action, HERO_SIZE, VIEW, Vignette};
+use lanternfold::vignette::{self, Action, HERO_SIZE, VIEW};
 use lanternfold::world::Play;
 
 /// Where the hashes are taken: every 100 steps and at the end.
 const EVERY: u32 = 100;
 
 /// The game's state as one hash: the frame drawn now and what the frame doesn't show.
-fn hash(game: &Vignette) -> u64 {
-    let frame = game.scene.frame(1.0, VIEW);
+fn hash(game: &Play) -> u64 {
+    let frame = game.scene().frame(1.0, VIEW);
     let state = format!(
         "{frame:?}\nlives {}\nlamp {:?}\nfolds {:?}\ndoors {:?}",
-        game.lives, game.lamp, game.folds, game.doors
+        game.lives(),
+        game.lamp(),
+        game.folds(),
+        game.doors()
     );
     let mut hasher = StateHasher::new();
     hasher.write_bytes(state.as_bytes());
@@ -52,7 +55,7 @@ fn run(
         play.step(&map.take_step());
         let done = step + 1;
         if done % EVERY == 0 || done == steps {
-            hashes.push((done, hash(play.vignette())));
+            hashes.push((done, hash(&play)));
         }
     }
     hashes
@@ -70,15 +73,15 @@ fn tryout_run() -> Vec<(u32, u64)> {
         let blocked = step > 40 && ((stopped && hero.on_ground) || hero.body.wall != 0.0);
         let stuck = step > 40 && stopped;
         let door_ahead = game
-            .doors
+            .doors()
             .iter()
             .any(|d| d.solid() && (0.0..20.0).contains(&(d.rect.x - (hero.pos.0 + HERO_SIZE.0))));
         let beetle_ahead = {
-            let (body, _) = game.beetle.body(&game.ground);
+            let (body, _) = game.beetle().body(game.ground());
             (0.0..60.0).contains(&(body.0 - (hero.pos.0 + HERO_SIZE.0)))
         };
         let wants_flare = (blocked && door_ahead) || (!flared_beetle && beetle_ahead);
-        if flare_held == 0 && wants_flare && game.lamp.ready() {
+        if flare_held == 0 && wants_flare && game.lamp().ready() {
             flared_beetle |= beetle_ahead;
             flare_held = 2;
             press(map, Key::KeyF, true);
@@ -115,25 +118,30 @@ fn walk_run() -> Vec<(u32, u64)> {
     })
 }
 
-/// Recorded from the `Vignette` struct before the port (P0). Each `(step, hash)`.
+/// Recorded from the `Vignette` struct before the port (P0), and again at P4 when the forest
+/// giant was removed (`DECISIONS.md`, Nov 17, "The ECS port, P4"), and at the engine's track O
+/// step 1, when lights became world units and the game stopped dividing their radius and core by
+/// the rig's scale (only those values in the frame changed); the try-out run's again at track O
+/// step 3, when the folds and the flare began reading the lantern's drawn light (the walk, which
+/// never learns the paper power or flares, kept its hashes). Each `(step, hash)`.
 const TRYOUT: [(u32, u64); 9] = [
-    (100, 0x160c6d75b306a3b6),
-    (200, 0xbc95d15fb14ba82d),
-    (300, 0x36b20909e1c30b62),
-    (400, 0xcf58f94eb7ac8690),
-    (500, 0x3813eacdbc76f9d5),
-    (600, 0xe64cb91b877f3d7a),
-    (700, 0x649b073e3cdee8be),
-    (800, 0xc1ebb6373b0dd87f),
-    (820, 0x60f5fa9d88f1fb4c),
+    (100, 0x63c52b31e5f2e184),
+    (200, 0x7a1e5a8b53ae6c7d),
+    (300, 0x57bb42ab0d93106f),
+    (400, 0x85af6ad9ed79d7c2),
+    (500, 0xb8f93cbe6191cf2b),
+    (600, 0x8a5b4efa18ec6b94),
+    (700, 0x47dda42e2bd75b5f),
+    (800, 0xe50836437927030d),
+    (820, 0x508c3820ef8fa7e3),
 ];
 const WALK: [(u32, u64); 6] = [
-    (100, 0x2544300a98610794),
-    (200, 0xa0670a5d6390af0a),
-    (300, 0x37210526049f0a45),
-    (400, 0x1c0432a13157ddee),
-    (500, 0xf861c5c8eed5ac2c),
-    (600, 0x1ccb7ae1b6e10255),
+    (100, 0x82ad75cd6a987bb0),
+    (200, 0xd4283d29400d30b6),
+    (300, 0x8d9f0b161cf7b6fa),
+    (400, 0x4b9567d2cc775c74),
+    (500, 0xf31a9114c63589b1),
+    (600, 0xb3faf10db7847c3b),
 ];
 
 #[test]

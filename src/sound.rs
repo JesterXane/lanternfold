@@ -5,13 +5,14 @@
 //!   tense section, both 84 bpm in D minor, each cut from the middle of its master on its bars
 //!   (every take fades out at its end) and made to loop by crossfading its last beat with the
 //!   beat before its start. They play as one piece of two sections through the music director:
-//!   calm from the start, tense on a hit, near the beetle or while the giant wakes, calm again
-//!   after; the giant's bow is a stinger on the next bar, and the score fades with the night.
+//!   calm from the start, tense on a hit or near the beetle, calm again after; the score fades
+//!   with the night as the ending begins (the giant, its waking and its bow's stinger were removed
+//!   at the ECS port's step P4, `DECISIONS.md`, Nov 17).
 //! - **The forest bed**, from ACE-Step too: thirty seconds of wind and crickets looped under
 //!   everything on its own bus, its seam crossfaded the same way.
 //! - **Everything else is synth patches made in code**: two footfalls on earth and leaf litter,
 //!   the jump's cloth, the landing's thud and the lantern's clink, the beetle's clicks and its
-//!   turn's scrape, the giant's breath and its waking groan, the hit, the loss, and the bow.
+//!   turn's scrape, the hit and the loss.
 //!   Each plays at a rate and a gain varied by a hash of the step it happened on (so no two
 //!   footfalls are alike and a replay sounds the same), panned by where it is on screen and
 //!   quieter off it.
@@ -83,9 +84,8 @@ const BED_SHARE: usize = 49_152;
 const PCM_ARENA_BYTES: usize = 16 << 20;
 
 /// The patches, in [`Patch`] order.
-const PATCHES: [&str; 12] = [
-    "step-a", "step-b", "jump", "land", "lantern", "click", "scrape", "breath", "groan", "hurt",
-    "lose", "bow",
+const PATCHES: [&str; 9] = [
+    "step-a", "step-b", "jump", "land", "lantern", "click", "scrape", "hurt", "lose",
 ];
 
 fn filter(kind: FilterKind, hz: f32, q: f32) -> Filter {
@@ -95,13 +95,6 @@ fn filter(kind: FilterKind, hz: f32, q: f32) -> Filter {
 /// A gain at `peak` falling exponentially to near silence by `seconds`.
 fn decay(peak: f32, seconds: f32) -> Param {
     Param::constant(peak).exponential_to(0.001, seconds)
-}
-
-/// A gain silent until `at`, then plucked to `peak` and dying away over `ring` seconds.
-fn pluck(at: f32, peak: f32, ring: f32) -> Param {
-    Param::constant(0.0)
-        .set(at, peak)
-        .exponential_to(0.001, at + ring)
 }
 
 /// A gain rising over `attack` seconds to `peak`, then falling to near silence by `end` (a soft
@@ -203,62 +196,6 @@ pub fn patches() -> Vec<Patch> {
                     ),
             )
             .seconds(0.32),
-        // The giant's breath: a long inhale through a filter opening, a fuller exhale closing it,
-        // and a low chest rumble under the exhale.
-        Patch::new("breath")
-            .layer(
-                Layer::noise()
-                    .filter(Filter::new(
-                        FilterKind::Lowpass,
-                        Param::constant(250.0)
-                            .linear_to(600.0, 1.4)
-                            .exponential_to(220.0, 3.6),
-                        Param::constant(0.8),
-                    ))
-                    .gain(
-                        Param::constant(0.0)
-                            .linear_to(0.25, 1.4)
-                            .linear_to(0.12, 1.8)
-                            .linear_to(0.35, 2.2)
-                            .exponential_to(0.001, 3.6),
-                    ),
-            )
-            .layer(
-                Layer::wave(Wave::Sine, Param::constant(48.0)).gain(
-                    Param::constant(0.0)
-                        .set(1.8, 0.0)
-                        .linear_to(0.18, 2.2)
-                        .exponential_to(0.001, 3.6),
-                ),
-            )
-            .seconds(3.7),
-        // Its waking: a low saw rising and settling under a dark filter, with breath in it.
-        Patch::new("groan")
-            .layer(
-                Layer::wave(
-                    Wave::Saw,
-                    Param::constant(55.0)
-                        .linear_to(73.0, 1.0)
-                        .linear_to(62.0, 1.8),
-                )
-                .filter(filter(FilterKind::Lowpass, 260.0, 1.5))
-                .gain(
-                    Param::constant(0.0)
-                        .linear_to(0.3, 0.4)
-                        .linear_to(0.3, 1.3)
-                        .exponential_to(0.001, 2.0),
-                ),
-            )
-            .layer(
-                Layer::noise()
-                    .filter(filter(FilterKind::Lowpass, 400.0, 0.7))
-                    .gain(
-                        Param::constant(0.0)
-                            .linear_to(0.15, 0.5)
-                            .exponential_to(0.001, 2.0),
-                    ),
-            )
-            .seconds(2.1),
         // A hit: a thorn's crack, a thump, a falling note.
         Patch::new("hurt")
             .layer(
@@ -294,24 +231,6 @@ pub fn patches() -> Vec<Patch> {
                 .gain(decay(0.12, 0.9)),
             )
             .seconds(1.05),
-        // The bow: a harp's D minor arpeggio up to the octave, in the score's key.
-        {
-            let notes = [(293.66, 0.0), (349.23, 0.18), (440.0, 0.36), (587.33, 0.54)];
-            let mut bow = Patch::new("bow");
-            for (hz, at) in notes {
-                bow = bow
-                    .layer(
-                        Layer::wave(Wave::Triangle, Param::constant(hz))
-                            .filter(filter(FilterKind::Lowpass, 2_500.0, 0.7))
-                            .gain(pluck(at, 0.22, 1.6)),
-                    )
-                    .layer(
-                        Layer::wave(Wave::Sine, Param::constant(hz * 2.0))
-                            .gain(pluck(at, 0.05, 0.9)),
-                    );
-            }
-            bow.seconds(2.3)
-        },
     ]
 }
 
@@ -325,7 +244,7 @@ const FAR_FLOOR: f64 = 0.05;
 const MUSIC_GAIN: f32 = 0.55;
 const AMBIENT_GAIN: f32 = 0.5;
 const NIGHT_AMBIENT: f32 = 0.15;
-/// How long the score takes to fade into the night, from the bow.
+/// How long the score takes to fade into the night, from the ending's start.
 const NIGHT_SECONDS: f32 = 4.0;
 
 /// The vignette's mixer: the score, the bed and the effects into the master; two music players of
@@ -408,12 +327,7 @@ pub enum MusicEvent {
     Start,
     /// The wanderer was hurt.
     Hit,
-    /// The giant bows: the stinger on the next bar.
-    Bow,
 }
-
-/// The bow's id in the director's [`Hit`]s.
-const BOW_STINGER: u32 = 0;
 
 /// The score: the cut sections as one piece (a stereo frame a sample pair), a reader and a feeder
 /// for each player, and the director.
@@ -473,7 +387,6 @@ impl Music {
         director
             .when("danger", Condition::Below(0.2), "calm")
             .map_err(rule)?;
-        director.stinger(MusicEvent::Bow, Quantize::Bar, BOW_STINGER);
         let feeder = |player| MusicFeeder::new(player, 1, layout.music_ring_frames(player, rate));
         let source = PieceSource { frames, at: 0 };
         Ok(Music {
@@ -553,7 +466,7 @@ fn vary(step: u64, salt: u64) -> f64 {
 }
 
 /// How a heard sound plays: its patch, gain, how far its rate may stray either way, and whether
-/// it is heard less off screen (the beetle's and the giant's are; the wanderer is always near).
+/// it is heard less off screen (the beetle's are; the wanderer is always near).
 fn voicing(sound: Sound) -> (&'static str, f32, f64, bool) {
     match sound {
         Sound::Step => ("step-a", 0.5, 0.15, false),
@@ -561,11 +474,9 @@ fn voicing(sound: Sound) -> (&'static str, f32, f64, bool) {
         Sound::Land => ("land", 1.0, 0.06, false),
         Sound::Click => ("click", 0.3, 0.2, true),
         Sound::Scrape => ("scrape", 0.7, 0.1, true),
-        Sound::Breath => ("breath", 0.9, 0.05, true),
-        Sound::Groan => ("groan", 1.0, 0.03, true),
         Sound::Hurt => ("hurt", 1.0, 0.05, false),
         Sound::Lose => ("lose", 0.9, 0.0, false),
-        Sound::Bow => ("bow", 0.8, 0.0, false),
+        Sound::Nightfall => ("", 0.0, 0.0, false),
         Sound::Restart => ("", 0.0, 0.0, false),
     }
 }
@@ -666,13 +577,11 @@ impl Audio {
                     continue;
                 }
                 Sound::Hurt => events.push(MusicEvent::Hit),
-                Sound::Bow => {
-                    events.push(MusicEvent::Bow);
+                // The ending begins: the score and the bed fade into the night (silently: the
+                // giant's bow, which did this with its stinger, was removed at port step P4).
+                Sound::Nightfall => {
                     self.snapshot(1, NIGHT_SECONDS);
-                    // With the score playing the bow is its stinger, on the next bar.
-                    if self.music.is_some() {
-                        continue;
-                    }
+                    continue;
                 }
                 _ => {}
             }
@@ -683,19 +592,8 @@ impl Audio {
             }
         }
         let clock = self.clock;
-        let hits = match &mut self.music {
-            Some(music) => music.step(&mut self.sender, &events, danger, clock),
-            None => Vec::new(),
-        };
-        for hit in hits {
-            if hit.sound == BOW_STINGER {
-                let bow = Heard {
-                    sound: Sound::Bow,
-                    x: camera_x,
-                    strength: 1.0,
-                };
-                self.play(&bow, step, 11, camera_x, Some(hit.at));
-            }
+        if let Some(music) = &mut self.music {
+            music.step(&mut self.sender, &events, danger, clock);
         }
     }
 

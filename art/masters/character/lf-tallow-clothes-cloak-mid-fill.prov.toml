@@ -1,0 +1,2791 @@
+format = 1
+asset = "lf-tallow-clothes-cloak-mid-fill"
+recipe_hash = "68c409c082feea6b"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "042d4ef076cbebb0d53a27053621514b769c66e83959b10a1794b912ed7e6642"
+seed = "5346026834941877591"
+gpu_seconds = 7.345
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a long pale green-grey travelling cloak with soft amber and moss watercolour stains, plain cloth folds continuing"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hand, arm, face, pattern"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "72821e123edbf8cffbe4a24eb6ad15d60ade66bf2834315fc6bfe5085a01dead"
+seed = "1450636462814266665"
+gpu_seconds = 6.944
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a long pale green-grey travelling cloak with soft amber and moss watercolour stains, plain cloth folds continuing"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hand, arm, face, pattern"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "de9ccc3bd7e43a90b9ecdfca316349598c7db896c546e7020dcd94fcba0d8979"
+seed = "15108658426621229719"
+gpu_seconds = 6.943
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a long pale green-grey travelling cloak with soft amber and moss watercolour stains, plain cloth folds continuing"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hand, arm, face, pattern"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "416cee5f32f6c83496fab9473e1064999f48cd42a3d9daff703b935b06fba7db"
+seed = "13604476601332616117"
+gpu_seconds = 6.984
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a long pale green-grey travelling cloak with soft amber and moss watercolour stains, plain cloth folds continuing"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hand, arm, face, pattern"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "fc52c320e6c97cce6ed612098e575f3a35585d3a5a8fa857766e4fdee458a522"
+seed = "11304747823146255744"
+gpu_seconds = 7.029
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a long pale green-grey travelling cloak with soft amber and moss watercolour stains, plain cloth folds continuing"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hand, arm, face, pattern"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 5
+file = "v005.png"
+sha256 = "d34a549254e98338c26c16332eef48be5c05b39886ff2f8f7d533b55f45eed24"
+seed = "699523462500169842"
+gpu_seconds = 6.955
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a long pale green-grey travelling cloak with soft amber and moss watercolour stains, plain cloth folds continuing"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hand, arm, face, pattern"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 6
+file = "v006.png"
+sha256 = "a359c22671f81a7e14c97fe70fef45766a6cef5f6a29a74da88257fafc2ad541"
+seed = "15410350524568120265"
+gpu_seconds = 6.953
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a long pale green-grey travelling cloak with soft amber and moss watercolour stains, plain cloth folds continuing"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hand, arm, face, pattern"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 7
+file = "v007.png"
+sha256 = "72caccaf5a5c799840c4fe9011a12d85a2b31d0c8c32c193c5320554941f95c2"
+seed = "4151344139281791859"
+gpu_seconds = 6.982
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a long pale green-grey travelling cloak with soft amber and moss watercolour stains, plain cloth folds continuing"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hand, arm, face, pattern"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 8
+file = "v008.png"
+sha256 = "3eb9728b62b6d009a6a0158c26d27bba40a8d366a3c77a20ae5ef7a5e7afae89"
+seed = "13773464467440617464"
+gpu_seconds = 7.033
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a long pale green-grey travelling cloak with soft amber and moss watercolour stains, plain cloth folds continuing"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hand, arm, face, pattern"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 9
+file = "v009.png"
+sha256 = "4360a8fc40803accc66fd40d0facac5f7297e11ba9fd5d8e893173a97006efe1"
+seed = "13325510949693644241"
+gpu_seconds = 6.968
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a long pale green-grey travelling cloak with soft amber and moss watercolour stains, plain cloth folds continuing"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hand, arm, face, pattern"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 10
+file = "v010.png"
+sha256 = "a9f27fe877c9cf62e169d03e9a6bb5efd4699b992f3006a02f34270763630838"
+seed = "4882836364225661070"
+gpu_seconds = 6.961
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a long pale green-grey travelling cloak with soft amber and moss watercolour stains, plain cloth folds continuing"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hand, arm, face, pattern"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 11
+file = "v011.png"
+sha256 = "4c48e3107c5c77f085ef538ffee8c4ab192ada9c49c1639e793a1044d2b14e8d"
+seed = "8950913824889048087"
+gpu_seconds = 6.971
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a long pale green-grey travelling cloak with soft amber and moss watercolour stains, plain cloth folds continuing"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hand, arm, face, pattern"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 12
+file = "v012.png"
+sha256 = "977b33f877a0735b4e22c9ee36f9229382cfb36d99e75666580bae8b7371efcb"
+seed = "689656081616834854"
+gpu_seconds = 7.037
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a long pale green-grey travelling cloak with soft amber and moss watercolour stains, plain cloth folds continuing"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hand, arm, face, pattern"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 13
+file = "v013.png"
+sha256 = "a7a914a694c6560dca977f811659bfdbde2abeee97e5b9f11d68fb249d6a8730"
+seed = "16019628329515076816"
+gpu_seconds = 6.996
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a long pale green-grey travelling cloak with soft amber and moss watercolour stains, plain cloth folds continuing"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hand, arm, face, pattern"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 14
+file = "v014.png"
+sha256 = "e407ed8c1e266f5d499e9397452592f6d6f7402a348183ec437d4bd236d076eb"
+seed = "11070431064348854591"
+gpu_seconds = 6.95
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a long pale green-grey travelling cloak with soft amber and moss watercolour stains, plain cloth folds continuing"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hand, arm, face, pattern"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 15
+file = "v015.png"
+sha256 = "0c9a9ecd6523a2b756fad1641bb7e6d93adfa665984bd7da8b4ab6d099fb1b8d"
+seed = "15502923279694604680"
+gpu_seconds = 6.975
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a long pale green-grey travelling cloak with soft amber and moss watercolour stains, plain cloth folds continuing"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hand, arm, face, pattern"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 16
+file = "v016.png"
+sha256 = "f29770a4e60a416c53fa304fabf6633d52748a30312847c911111fd1a24ccb6b"
+seed = "461638172954694692"
+gpu_seconds = 7.043
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a long pale green-grey travelling cloak with soft amber and moss watercolour stains, plain cloth folds continuing"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hand, arm, face, pattern"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 17
+file = "v017.png"
+sha256 = "6745829e566e6cbb9af108a6111df99fea74c6190143a3305086eabd1e4ac31a"
+seed = "5876084479081869492"
+gpu_seconds = 7.01
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a long pale green-grey travelling cloak with soft amber and moss watercolour stains, plain cloth folds continuing"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hand, arm, face, pattern"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 18
+file = "v018.png"
+sha256 = "0f86e6089ba99507f3e8ebc0b0281507e00bbfae4f72481b5e32fb7ca0fcb69c"
+seed = "5797044810161163156"
+gpu_seconds = 6.953
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "8d6cced2a4c73fbde0baf74ce9574f673e0e6fb951229eb06f4e7c53eba9588e"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, a long pale green-grey travelling cloak with soft amber and moss watercolour stains, plain cloth folds continuing"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, hand, arm, face, pattern"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "042d4ef076cbebb0d53a27053621514b769c66e83959b10a1794b912ed7e6642"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 116357520.0
+lightness_low = 0.07699467185494982
+lightness_high = 0.8872491774138535
+chroma_high = 0.13015460631499734
+pure_black = 0.0030681300185841018
+pure_white = 0.0
+share_within = 0.4649970195308391
+findings = ["fail palette.share_within: 0.465 of the image is within 0.060 of the palette, below `palette.share_within`, 0.700"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "042d4ef076cbebb0d53a27053621514b769c66e83959b10a1794b912ed7e6642"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.8902517946605669
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "042d4ef076cbebb0d53a27053621514b769c66e83959b10a1794b912ed7e6642"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = -0.0002521119889269337
+distance = 0.023126996362019144
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "042d4ef076cbebb0d53a27053621514b769c66e83959b10a1794b912ed7e6642"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "042d4ef076cbebb0d53a27053621514b769c66e83959b10a1794b912ed7e6642"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "042d4ef076cbebb0d53a27053621514b769c66e83959b10a1794b912ed7e6642"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6244184012209054
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "72821e123edbf8cffbe4a24eb6ad15d60ade66bf2834315fc6bfe5085a01dead"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 116357520.0
+lightness_low = 0.0824863462621343
+lightness_high = 0.888536283233652
+chroma_high = 0.12053018550239895
+pure_black = 0.003057172411374873
+pure_white = 0.0
+share_within = 0.8180379746835443
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "72821e123edbf8cffbe4a24eb6ad15d60ade66bf2834315fc6bfe5085a01dead"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.9342448254041428
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "72821e123edbf8cffbe4a24eb6ad15d60ade66bf2834315fc6bfe5085a01dead"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = 0.002857163460925015
+distance = 0.019989711720868022
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "72821e123edbf8cffbe4a24eb6ad15d60ade66bf2834315fc6bfe5085a01dead"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "72821e123edbf8cffbe4a24eb6ad15d60ade66bf2834315fc6bfe5085a01dead"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "72821e123edbf8cffbe4a24eb6ad15d60ade66bf2834315fc6bfe5085a01dead"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6150400690149914
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "de9ccc3bd7e43a90b9ecdfca316349598c7db896c546e7020dcd94fcba0d8979"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 116357520.0
+lightness_low = 0.08388306104212906
+lightness_high = 0.8872491774138535
+chroma_high = 0.13053770043631835
+pure_black = 0.002943213296398892
+pure_white = 0.0
+share_within = 0.48474262772186966
+findings = ["fail palette.share_within: 0.485 of the image is within 0.060 of the palette, below `palette.share_within`, 0.700"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "de9ccc3bd7e43a90b9ecdfca316349598c7db896c546e7020dcd94fcba0d8979"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.912796829119807
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "de9ccc3bd7e43a90b9ecdfca316349598c7db896c546e7020dcd94fcba0d8979"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = 0.0020969872293656114
+distance = 0.021750206263986174
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "de9ccc3bd7e43a90b9ecdfca316349598c7db896c546e7020dcd94fcba0d8979"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "de9ccc3bd7e43a90b9ecdfca316349598c7db896c546e7020dcd94fcba0d8979"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "de9ccc3bd7e43a90b9ecdfca316349598c7db896c546e7020dcd94fcba0d8979"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6183179438086841
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "416cee5f32f6c83496fab9473e1064999f48cd42a3d9daff703b935b06fba7db"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 116357520.0
+lightness_low = 0.07699467185494982
+lightness_high = 0.8872491774138535
+chroma_high = 0.12870702474411308
+pure_black = 0.0032566008625828395
+pure_white = 0.0
+share_within = 0.49996493565693045
+findings = ["fail palette.share_within: 0.500 of the image is within 0.060 of the palette, below `palette.share_within`, 0.700"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "416cee5f32f6c83496fab9473e1064999f48cd42a3d9daff703b935b06fba7db"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.9434603166071188
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "416cee5f32f6c83496fab9473e1064999f48cd42a3d9daff703b935b06fba7db"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = 0.004535824638969322
+distance = 0.018573166855538458
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "416cee5f32f6c83496fab9473e1064999f48cd42a3d9daff703b935b06fba7db"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "416cee5f32f6c83496fab9473e1064999f48cd42a3d9daff703b935b06fba7db"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "416cee5f32f6c83496fab9473e1064999f48cd42a3d9daff703b935b06fba7db"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.633483129417614
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "fc52c320e6c97cce6ed612098e575f3a35585d3a5a8fa857766e4fdee458a522"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 116357520.0
+lightness_low = 0.08471239434890412
+lightness_high = 0.8872491774138535
+chroma_high = 0.12053018550239895
+pure_black = 0.00284021178863214
+pure_white = 0.0
+share_within = 0.9089006451839124
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "fc52c320e6c97cce6ed612098e575f3a35585d3a5a8fa857766e4fdee458a522"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.9538940606942411
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+findings = ["report near_duplicate: nearly the same as `tallow-clothes-cloak-mid-1.png`: similarity 0.954, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "fc52c320e6c97cce6ed612098e575f3a35585d3a5a8fa857766e4fdee458a522"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = 0.0043826619653909065
+distance = 0.018226309511148536
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "fc52c320e6c97cce6ed612098e575f3a35585d3a5a8fa857766e4fdee458a522"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "fc52c320e6c97cce6ed612098e575f3a35585d3a5a8fa857766e4fdee458a522"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 4
+file = "v004.png"
+sha256 = "fc52c320e6c97cce6ed612098e575f3a35585d3a5a8fa857766e4fdee458a522"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6407814558818202
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 5
+file = "v005.png"
+sha256 = "d34a549254e98338c26c16332eef48be5c05b39886ff2f8f7d533b55f45eed24"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 116357520.0
+lightness_low = 0.08471239434890412
+lightness_high = 0.8872491774138535
+chroma_high = 0.12053018550239895
+pure_black = 0.0028665100459342894
+pure_white = 0.0
+share_within = 0.720769487008661
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 5
+file = "v005.png"
+sha256 = "d34a549254e98338c26c16332eef48be5c05b39886ff2f8f7d533b55f45eed24"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.8972391703567869
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 5
+file = "v005.png"
+sha256 = "d34a549254e98338c26c16332eef48be5c05b39886ff2f8f7d533b55f45eed24"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = 0.0063256652772942885
+distance = 0.022973612919252203
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 5
+file = "v005.png"
+sha256 = "d34a549254e98338c26c16332eef48be5c05b39886ff2f8f7d533b55f45eed24"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 5
+file = "v005.png"
+sha256 = "d34a549254e98338c26c16332eef48be5c05b39886ff2f8f7d533b55f45eed24"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 5
+file = "v005.png"
+sha256 = "d34a549254e98338c26c16332eef48be5c05b39886ff2f8f7d533b55f45eed24"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6321134382344513
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 6
+file = "v006.png"
+sha256 = "a359c22671f81a7e14c97fe70fef45766a6cef5f6a29a74da88257fafc2ad541"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 116357520.0
+lightness_low = 0.08471239434890412
+lightness_high = 0.8872491774138535
+chroma_high = 0.12053045620086457
+pure_black = 0.00284021178863214
+pure_white = 0.0
+share_within = 0.7592263052701708
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 6
+file = "v006.png"
+sha256 = "a359c22671f81a7e14c97fe70fef45766a6cef5f6a29a74da88257fafc2ad541"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.9627525049558575
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+findings = ["report near_duplicate: nearly the same as `tallow-clothes-cloak-mid-1.png`: similarity 0.963, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 6
+file = "v006.png"
+sha256 = "a359c22671f81a7e14c97fe70fef45766a6cef5f6a29a74da88257fafc2ad541"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = 0.0032214066295928635
+distance = 0.01849466573260971
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 6
+file = "v006.png"
+sha256 = "a359c22671f81a7e14c97fe70fef45766a6cef5f6a29a74da88257fafc2ad541"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 6
+file = "v006.png"
+sha256 = "a359c22671f81a7e14c97fe70fef45766a6cef5f6a29a74da88257fafc2ad541"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 6
+file = "v006.png"
+sha256 = "a359c22671f81a7e14c97fe70fef45766a6cef5f6a29a74da88257fafc2ad541"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6299228712197688
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 7
+file = "v007.png"
+sha256 = "72caccaf5a5c799840c4fe9011a12d85a2b31d0c8c32c193c5320554941f95c2"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 116357520.0
+lightness_low = 0.0824863462621343
+lightness_high = 0.8890586416625482
+chroma_high = 0.1233901876335914
+pure_black = 0.003315771941512676
+pure_white = 0.0
+share_within = 0.5640954276096637
+findings = ["fail palette.share_within: 0.564 of the image is within 0.060 of the palette, below `palette.share_within`, 0.700"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 7
+file = "v007.png"
+sha256 = "72caccaf5a5c799840c4fe9011a12d85a2b31d0c8c32c193c5320554941f95c2"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.9319706446215847
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 7
+file = "v007.png"
+sha256 = "72caccaf5a5c799840c4fe9011a12d85a2b31d0c8c32c193c5320554941f95c2"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = 0.005385422279509609
+distance = 0.019276239177065533
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 7
+file = "v007.png"
+sha256 = "72caccaf5a5c799840c4fe9011a12d85a2b31d0c8c32c193c5320554941f95c2"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 7
+file = "v007.png"
+sha256 = "72caccaf5a5c799840c4fe9011a12d85a2b31d0c8c32c193c5320554941f95c2"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 7
+file = "v007.png"
+sha256 = "72caccaf5a5c799840c4fe9011a12d85a2b31d0c8c32c193c5320554941f95c2"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6241157682180984
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 8
+file = "v008.png"
+sha256 = "3eb9728b62b6d009a6a0158c26d27bba40a8d366a3c77a20ae5ef7a5e7afae89"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 116357520.0
+lightness_low = 0.08471239434890412
+lightness_high = 0.8872491774138535
+chroma_high = 0.1232551365940504
+pure_black = 0.00284021178863214
+pure_white = 0.0
+share_within = 0.629249360075739
+findings = ["fail palette.share_within: 0.629 of the image is within 0.060 of the palette, below `palette.share_within`, 0.700"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 8
+file = "v008.png"
+sha256 = "3eb9728b62b6d009a6a0158c26d27bba40a8d366a3c77a20ae5ef7a5e7afae89"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.8850133823239593
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 8
+file = "v008.png"
+sha256 = "3eb9728b62b6d009a6a0158c26d27bba40a8d366a3c77a20ae5ef7a5e7afae89"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = 0.005972883021108166
+distance = 0.022432074683592842
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 8
+file = "v008.png"
+sha256 = "3eb9728b62b6d009a6a0158c26d27bba40a8d366a3c77a20ae5ef7a5e7afae89"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 8
+file = "v008.png"
+sha256 = "3eb9728b62b6d009a6a0158c26d27bba40a8d366a3c77a20ae5ef7a5e7afae89"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 8
+file = "v008.png"
+sha256 = "3eb9728b62b6d009a6a0158c26d27bba40a8d366a3c77a20ae5ef7a5e7afae89"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6271322683815311
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 9
+file = "v009.png"
+sha256 = "4360a8fc40803accc66fd40d0facac5f7297e11ba9fd5d8e893173a97006efe1"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 116357520.0
+lightness_low = 0.08104199560233176
+lightness_high = 0.8872491774138535
+chroma_high = 0.12053018550239895
+pure_black = 0.003054980889933027
+pure_white = 0.0
+share_within = 0.9163057961359093
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 9
+file = "v009.png"
+sha256 = "4360a8fc40803accc66fd40d0facac5f7297e11ba9fd5d8e893173a97006efe1"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.9597877183396093
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+findings = ["report near_duplicate: nearly the same as `tallow-clothes-cloak-mid-1.png`: similarity 0.960, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 9
+file = "v009.png"
+sha256 = "4360a8fc40803accc66fd40d0facac5f7297e11ba9fd5d8e893173a97006efe1"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = 0.0037343822679208826
+distance = 0.0188380499243634
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 9
+file = "v009.png"
+sha256 = "4360a8fc40803accc66fd40d0facac5f7297e11ba9fd5d8e893173a97006efe1"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 9
+file = "v009.png"
+sha256 = "4360a8fc40803accc66fd40d0facac5f7297e11ba9fd5d8e893173a97006efe1"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 9
+file = "v009.png"
+sha256 = "4360a8fc40803accc66fd40d0facac5f7297e11ba9fd5d8e893173a97006efe1"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6336424572338645
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 10
+file = "v010.png"
+sha256 = "a9f27fe877c9cf62e169d03e9a6bb5efd4699b992f3006a02f34270763630838"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 116357520.0
+lightness_low = 0.08471239434890412
+lightness_high = 0.8872491774138535
+chroma_high = 0.12057046929544442
+pure_black = 0.00284021178863214
+pure_white = 0.0
+share_within = 0.7430156211648374
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 10
+file = "v010.png"
+sha256 = "a9f27fe877c9cf62e169d03e9a6bb5efd4699b992f3006a02f34270763630838"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.9202038189656655
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 10
+file = "v010.png"
+sha256 = "a9f27fe877c9cf62e169d03e9a6bb5efd4699b992f3006a02f34270763630838"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = 0.0031566882849615335
+distance = 0.022172903320300898
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 10
+file = "v010.png"
+sha256 = "a9f27fe877c9cf62e169d03e9a6bb5efd4699b992f3006a02f34270763630838"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 10
+file = "v010.png"
+sha256 = "a9f27fe877c9cf62e169d03e9a6bb5efd4699b992f3006a02f34270763630838"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 10
+file = "v010.png"
+sha256 = "a9f27fe877c9cf62e169d03e9a6bb5efd4699b992f3006a02f34270763630838"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6188708764929431
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 11
+file = "v011.png"
+sha256 = "4c48e3107c5c77f085ef538ffee8c4ab192ada9c49c1639e793a1044d2b14e8d"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 116357520.0
+lightness_low = 0.07699467185494982
+lightness_high = 0.8946159939595073
+chroma_high = 0.12530566661361198
+pure_black = 0.003580946035976016
+pure_white = 2.191521441845787e-6
+share_within = 0.346606648199446
+findings = ["fail palette.share_within: 0.347 of the image is within 0.060 of the palette, below `palette.share_within`, 0.700"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 11
+file = "v011.png"
+sha256 = "4c48e3107c5c77f085ef538ffee8c4ab192ada9c49c1639e793a1044d2b14e8d"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.9337751712788125
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 11
+file = "v011.png"
+sha256 = "4c48e3107c5c77f085ef538ffee8c4ab192ada9c49c1639e793a1044d2b14e8d"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = 0.009618667553290331
+distance = 0.02504994994991535
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 11
+file = "v011.png"
+sha256 = "4c48e3107c5c77f085ef538ffee8c4ab192ada9c49c1639e793a1044d2b14e8d"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 11
+file = "v011.png"
+sha256 = "4c48e3107c5c77f085ef538ffee8c4ab192ada9c49c1639e793a1044d2b14e8d"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 11
+file = "v011.png"
+sha256 = "4c48e3107c5c77f085ef538ffee8c4ab192ada9c49c1639e793a1044d2b14e8d"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6191062568613949
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 12
+file = "v012.png"
+sha256 = "977b33f877a0735b4e22c9ee36f9229382cfb36d99e75666580bae8b7371efcb"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 116357520.0
+lightness_low = 0.0824863462621343
+lightness_high = 0.8872611570338489
+chroma_high = 0.12053018550239895
+pure_black = 0.0029366387320733547
+pure_white = 0.0
+share_within = 0.41439917248150354
+findings = ["fail palette.share_within: 0.414 of the image is within 0.060 of the palette, below `palette.share_within`, 0.700"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 12
+file = "v012.png"
+sha256 = "977b33f877a0735b4e22c9ee36f9229382cfb36d99e75666580bae8b7371efcb"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.936270192558444
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 12
+file = "v012.png"
+sha256 = "977b33f877a0735b4e22c9ee36f9229382cfb36d99e75666580bae8b7371efcb"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = -0.0008545322981395293
+distance = 0.02135135960780932
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 12
+file = "v012.png"
+sha256 = "977b33f877a0735b4e22c9ee36f9229382cfb36d99e75666580bae8b7371efcb"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 12
+file = "v012.png"
+sha256 = "977b33f877a0735b4e22c9ee36f9229382cfb36d99e75666580bae8b7371efcb"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 12
+file = "v012.png"
+sha256 = "977b33f877a0735b4e22c9ee36f9229382cfb36d99e75666580bae8b7371efcb"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6026957431854978
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 13
+file = "v013.png"
+sha256 = "a7a914a694c6560dca977f811659bfdbde2abeee97e5b9f11d68fb249d6a8730"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 116357520.0
+lightness_low = 0.08471239434890412
+lightness_high = 0.8872491774138535
+chroma_high = 0.12053018550239895
+pure_black = 0.002848977874399523
+pure_white = 0.0
+share_within = 0.9055169360777026
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 13
+file = "v013.png"
+sha256 = "a7a914a694c6560dca977f811659bfdbde2abeee97e5b9f11d68fb249d6a8730"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.9522132593563551
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+findings = ["report near_duplicate: nearly the same as `tallow-clothes-cloak-mid-1.png`: similarity 0.952, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 13
+file = "v013.png"
+sha256 = "a7a914a694c6560dca977f811659bfdbde2abeee97e5b9f11d68fb249d6a8730"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = 0.0013488438856284664
+distance = 0.02033044362236851
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 13
+file = "v013.png"
+sha256 = "a7a914a694c6560dca977f811659bfdbde2abeee97e5b9f11d68fb249d6a8730"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 13
+file = "v013.png"
+sha256 = "a7a914a694c6560dca977f811659bfdbde2abeee97e5b9f11d68fb249d6a8730"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 13
+file = "v013.png"
+sha256 = "a7a914a694c6560dca977f811659bfdbde2abeee97e5b9f11d68fb249d6a8730"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6643252338715361
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 14
+file = "v014.png"
+sha256 = "e407ed8c1e266f5d499e9397452592f6d6f7402a348183ec437d4bd236d076eb"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 116357520.0
+lightness_low = 0.07699467185494982
+lightness_high = 0.8910826803836264
+chroma_high = 0.12053018550239895
+pure_black = 0.003168940004909008
+pure_white = 0.0
+share_within = 0.8227190644833269
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 14
+file = "v014.png"
+sha256 = "e407ed8c1e266f5d499e9397452592f6d6f7402a348183ec437d4bd236d076eb"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.9422249622175002
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 14
+file = "v014.png"
+sha256 = "e407ed8c1e266f5d499e9397452592f6d6f7402a348183ec437d4bd236d076eb"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = -0.0005283381220129391
+distance = 0.01981699858701161
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 14
+file = "v014.png"
+sha256 = "e407ed8c1e266f5d499e9397452592f6d6f7402a348183ec437d4bd236d076eb"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 14
+file = "v014.png"
+sha256 = "e407ed8c1e266f5d499e9397452592f6d6f7402a348183ec437d4bd236d076eb"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 14
+file = "v014.png"
+sha256 = "e407ed8c1e266f5d499e9397452592f6d6f7402a348183ec437d4bd236d076eb"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6101522677378343
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 15
+file = "v015.png"
+sha256 = "0c9a9ecd6523a2b756fad1641bb7e6d93adfa665984bd7da8b4ab6d099fb1b8d"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 116357520.0
+lightness_low = 0.08471239434890412
+lightness_high = 0.8872611570338489
+chroma_high = 0.13292751703644545
+pure_black = 0.00284021178863214
+pure_white = 0.0
+share_within = 0.4361872786563344
+findings = ["fail palette.share_within: 0.436 of the image is within 0.060 of the palette, below `palette.share_within`, 0.700"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 15
+file = "v015.png"
+sha256 = "0c9a9ecd6523a2b756fad1641bb7e6d93adfa665984bd7da8b4ab6d099fb1b8d"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.9210098688006982
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 15
+file = "v015.png"
+sha256 = "0c9a9ecd6523a2b756fad1641bb7e6d93adfa665984bd7da8b4ab6d099fb1b8d"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = -0.0015853774893435308
+distance = 0.022261210411080458
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 15
+file = "v015.png"
+sha256 = "0c9a9ecd6523a2b756fad1641bb7e6d93adfa665984bd7da8b4ab6d099fb1b8d"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 15
+file = "v015.png"
+sha256 = "0c9a9ecd6523a2b756fad1641bb7e6d93adfa665984bd7da8b4ab6d099fb1b8d"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 15
+file = "v015.png"
+sha256 = "0c9a9ecd6523a2b756fad1641bb7e6d93adfa665984bd7da8b4ab6d099fb1b8d"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6589290962500006
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 16
+file = "v016.png"
+sha256 = "f29770a4e60a416c53fa304fabf6633d52748a30312847c911111fd1a24ccb6b"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 116357520.0
+lightness_low = 0.0824863462621343
+lightness_high = 0.8872491774138535
+chroma_high = 0.12053018550239895
+pure_black = 0.002945404817840738
+pure_white = 0.0
+share_within = 0.9028213647042322
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 16
+file = "v016.png"
+sha256 = "f29770a4e60a416c53fa304fabf6633d52748a30312847c911111fd1a24ccb6b"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.9064003672685346
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 16
+file = "v016.png"
+sha256 = "f29770a4e60a416c53fa304fabf6633d52748a30312847c911111fd1a24ccb6b"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = 0.0012378459564930924
+distance = 0.020481181332612522
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 16
+file = "v016.png"
+sha256 = "f29770a4e60a416c53fa304fabf6633d52748a30312847c911111fd1a24ccb6b"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 16
+file = "v016.png"
+sha256 = "f29770a4e60a416c53fa304fabf6633d52748a30312847c911111fd1a24ccb6b"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 16
+file = "v016.png"
+sha256 = "f29770a4e60a416c53fa304fabf6633d52748a30312847c911111fd1a24ccb6b"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.5983605666580761
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 17
+file = "v017.png"
+sha256 = "6745829e566e6cbb9af108a6111df99fea74c6190143a3305086eabd1e4ac31a"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 116357520.0
+lightness_low = 0.08471239434890412
+lightness_high = 0.8872491774138535
+chroma_high = 0.12785145918737284
+pure_black = 0.00284021178863214
+pure_white = 0.0
+share_within = 0.744600091167292
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 17
+file = "v017.png"
+sha256 = "6745829e566e6cbb9af108a6111df99fea74c6190143a3305086eabd1e4ac31a"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.929391245009354
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 17
+file = "v017.png"
+sha256 = "6745829e566e6cbb9af108a6111df99fea74c6190143a3305086eabd1e4ac31a"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = 0.0003278248752675976
+distance = 0.023695591916801713
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 17
+file = "v017.png"
+sha256 = "6745829e566e6cbb9af108a6111df99fea74c6190143a3305086eabd1e4ac31a"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 17
+file = "v017.png"
+sha256 = "6745829e566e6cbb9af108a6111df99fea74c6190143a3305086eabd1e4ac31a"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 17
+file = "v017.png"
+sha256 = "6745829e566e6cbb9af108a6111df99fea74c6190143a3305086eabd1e4ac31a"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6660477626713321
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 18
+file = "v018.png"
+sha256 = "0f86e6089ba99507f3e8ebc0b0281507e00bbfae4f72481b5e32fb7ca0fcb69c"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 116357520.0
+lightness_low = 0.08471239434890412
+lightness_high = 0.8872491774138535
+chroma_high = 0.1210471587981668
+pure_black = 0.00284021178863214
+pure_white = 0.0
+share_within = 0.8663675970405694
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 18
+file = "v018.png"
+sha256 = "0f86e6089ba99507f3e8ebc0b0281507e00bbfae4f72481b5e32fb7ca0fcb69c"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.9305413552211648
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 18
+file = "v018.png"
+sha256 = "0f86e6089ba99507f3e8ebc0b0281507e00bbfae4f72481b5e32fb7ca0fcb69c"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = 0.006319320142812993
+distance = 0.020350046757757267
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 18
+file = "v018.png"
+sha256 = "0f86e6089ba99507f3e8ebc0b0281507e00bbfae4f72481b5e32fb7ca0fcb69c"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 18
+file = "v018.png"
+sha256 = "0f86e6089ba99507f3e8ebc0b0281507e00bbfae4f72481b5e32fb7ca0fcb69c"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 18
+file = "v018.png"
+sha256 = "0f86e6089ba99507f3e8ebc0b0281507e00bbfae4f72481b5e32fb7ca0fcb69c"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6521821928491468
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 19
+file = "v019.png"
+sha256 = "cd0df4d8805880607b25339115dc71f345ce231f60863d9b42d372f2edb85d3c"
+seed = "15127475409653926397"
+gpu_seconds = 12.846
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, plain pale green-grey cloth with soft amber and moss watercolour stains, the same cloth continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, woman, man, face, head, hair, eyes, neck, body, arm, hand, fingers, skin, breasts, silhouette, outline drawing, sketch lines, new shapes"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 20
+file = "v020.png"
+sha256 = "87aa4cbcc98be7435d223000ebb9a7843f869c54e74d2bf809ec85ac26f6d643"
+seed = "11984527386393054645"
+gpu_seconds = 12.72
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, plain pale green-grey cloth with soft amber and moss watercolour stains, the same cloth continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, woman, man, face, head, hair, eyes, neck, body, arm, hand, fingers, skin, breasts, silhouette, outline drawing, sketch lines, new shapes"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 21
+file = "v021.png"
+sha256 = "7e3bd646f6379323c4cc680a84b452ebebce5ffc28b69752670813aaf78e9d09"
+seed = "17857190846445720874"
+gpu_seconds = 12.576
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, plain pale green-grey cloth with soft amber and moss watercolour stains, the same cloth continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, woman, man, face, head, hair, eyes, neck, body, arm, hand, fingers, skin, breasts, silhouette, outline drawing, sketch lines, new shapes"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 22
+file = "v022.png"
+sha256 = "bf76477545b777d4eee6ac87aa6d59f41c40c72e1553cc00f52fef3e6721633c"
+seed = "3318467224041788168"
+gpu_seconds = 12.76
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, muted indigo, teal and moss palette with warm amber accents, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, plain pale green-grey cloth with soft amber and moss watercolour stains, the same cloth continuing, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, woman, man, face, head, hair, eyes, neck, body, arm, hand, fingers, skin, breasts, silhouette, outline drawing, sketch lines, new shapes"
+reference = "66965a5fcbe57282a763d6b1c97079070a4666acdab3d4d34ec091b2c40592d5"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 720
+height = 944
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 19
+file = "v019.png"
+sha256 = "cd0df4d8805880607b25339115dc71f345ce231f60863d9b42d372f2edb85d3c"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 116357520.0
+lightness_low = 0.08471239434890412
+lightness_high = 0.8877367542202362
+chroma_high = 0.12053018550239895
+pure_black = 0.00284021178863214
+pure_white = 0.0
+share_within = 0.9103229425996704
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 19
+file = "v019.png"
+sha256 = "cd0df4d8805880607b25339115dc71f345ce231f60863d9b42d372f2edb85d3c"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.8109038222993628
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 19
+file = "v019.png"
+sha256 = "cd0df4d8805880607b25339115dc71f345ce231f60863d9b42d372f2edb85d3c"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = 0.003755262369969391
+distance = 0.013788997106012838
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 19
+file = "v019.png"
+sha256 = "cd0df4d8805880607b25339115dc71f345ce231f60863d9b42d372f2edb85d3c"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 19
+file = "v019.png"
+sha256 = "cd0df4d8805880607b25339115dc71f345ce231f60863d9b42d372f2edb85d3c"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 19
+file = "v019.png"
+sha256 = "cd0df4d8805880607b25339115dc71f345ce231f60863d9b42d372f2edb85d3c"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6232380626352029
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 20
+file = "v020.png"
+sha256 = "87aa4cbcc98be7435d223000ebb9a7843f869c54e74d2bf809ec85ac26f6d643"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 116357520.0
+lightness_low = 0.08471239434890412
+lightness_high = 0.8971060591667136
+chroma_high = 0.12053018550239895
+pure_black = 0.0028665100459342894
+pure_white = 0.0
+share_within = 0.9133362845822084
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 20
+file = "v020.png"
+sha256 = "87aa4cbcc98be7435d223000ebb9a7843f869c54e74d2bf809ec85ac26f6d643"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.7855766942424743
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 20
+file = "v020.png"
+sha256 = "87aa4cbcc98be7435d223000ebb9a7843f869c54e74d2bf809ec85ac26f6d643"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = 0.0037152323880419343
+distance = 0.015407536995506673
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 20
+file = "v020.png"
+sha256 = "87aa4cbcc98be7435d223000ebb9a7843f869c54e74d2bf809ec85ac26f6d643"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 20
+file = "v020.png"
+sha256 = "87aa4cbcc98be7435d223000ebb9a7843f869c54e74d2bf809ec85ac26f6d643"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 20
+file = "v020.png"
+sha256 = "87aa4cbcc98be7435d223000ebb9a7843f869c54e74d2bf809ec85ac26f6d643"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6521929419560222
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 21
+file = "v021.png"
+sha256 = "7e3bd646f6379323c4cc680a84b452ebebce5ffc28b69752670813aaf78e9d09"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 116357520.0
+lightness_low = 0.08388306104212906
+lightness_high = 0.8872491774138535
+chroma_high = 0.12094618542461119
+pure_black = 0.0030703215400259476
+pure_white = 0.0
+share_within = 0.9135905010694625
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 21
+file = "v021.png"
+sha256 = "7e3bd646f6379323c4cc680a84b452ebebce5ffc28b69752670813aaf78e9d09"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.7976632777466593
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 21
+file = "v021.png"
+sha256 = "7e3bd646f6379323c4cc680a84b452ebebce5ffc28b69752670813aaf78e9d09"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = 0.002646113233533251
+distance = 0.01603197875810423
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 21
+file = "v021.png"
+sha256 = "7e3bd646f6379323c4cc680a84b452ebebce5ffc28b69752670813aaf78e9d09"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 21
+file = "v021.png"
+sha256 = "7e3bd646f6379323c4cc680a84b452ebebce5ffc28b69752670813aaf78e9d09"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 21
+file = "v021.png"
+sha256 = "7e3bd646f6379323c4cc680a84b452ebebce5ffc28b69752670813aaf78e9d09"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6677446394797154
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 22
+file = "v022.png"
+sha256 = "bf76477545b777d4eee6ac87aa6d59f41c40c72e1553cc00f52fef3e6721633c"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 116357520.0
+lightness_low = 0.08471239434890412
+lightness_high = 0.9029014005436948
+chroma_high = 0.12053018550239895
+pure_black = 0.00284021178863214
+pure_white = 0.0
+share_within = 0.9208378624776464
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 22
+file = "v022.png"
+sha256 = "bf76477545b777d4eee6ac87aa6d59f41c40c72e1553cc00f52fef3e6721633c"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.812956771813616
+masters_hash = "5f474a256d58e856"
+nearest = "tallow-clothes-cloak-mid-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 22
+file = "v022.png"
+sha256 = "bf76477545b777d4eee6ac87aa6d59f41c40c72e1553cc00f52fef3e6721633c"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.006298432623864792
+compared = 1.0
+lightness = 0.003916410434813272
+distance = 0.014873237959446296
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 22
+file = "v022.png"
+sha256 = "bf76477545b777d4eee6ac87aa6d59f41c40c72e1553cc00f52fef3e6721633c"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 456304.0
+box_width = 588.0
+box_height = 816.0
+fill = 0.9510137388288649
+feet_line = 880.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 720 by 944", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 22
+file = "v022.png"
+sha256 = "bf76477545b777d4eee6ac87aa6d59f41c40c72e1553cc00f52fef3e6721633c"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9206611570247933
+cast_hash = "ea4e3a7c5bef4652"
+nearest = "bt-wanderer-clothes-cloak-mid-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 22
+file = "v022.png"
+sha256 = "bf76477545b777d4eee6ac87aa6d59f41c40c72e1553cc00f52fef3e6721633c"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6444843937752692
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "picked"
+actor = "agent"
+date = "2026-11-18"
+variant = 20
+master = "lf-tallow-clothes-cloak-mid-fill-1.png"
+why = "Builder's pick (owner: the builder picks fills): the green-grey cloth fills under the cape to the outline."

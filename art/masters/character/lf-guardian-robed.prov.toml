@@ -1,0 +1,939 @@
+format = 1
+asset = "lf-guardian-robed"
+recipe_hash = "84c340f467a5ba96"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-17"
+variant = 0
+file = "v000.png"
+sha256 = "aa422f15467ee65d8fe1757d7f735e6d39adcc9f1329ab135ac361f66c2f7349"
+seed = "12521383689373241785"
+gpu_seconds = 26.467
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game character art, of an old robed Lamplighter elder with a long white beard and a hooded travelling robe, leaning on a tall heavy staff crowned with a great old lantern hung on a chain, kind but stern, the lantern dark and unlit, full body, seen exactly from the side facing left, standing in a calm rest pose with the free arm away from the body and the legs apart so every limb, the pole and the lantern are clearly visible and separate, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, paper border, white border, multiple characters, cut off feet, front view, three-quarter view, lit flame, glow, sword, weapon blade"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-17"
+variant = 1
+file = "v001.png"
+sha256 = "7d14ffb720dcdcc7e032da2d600eaf5ccaa95730ef4bcc8517848a7f89e36c32"
+seed = "9393978079560321266"
+gpu_seconds = 22.622
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game character art, of an old robed Lamplighter elder with a long white beard and a hooded travelling robe, leaning on a tall heavy staff crowned with a great old lantern hung on a chain, kind but stern, the lantern dark and unlit, full body, seen exactly from the side facing left, standing in a calm rest pose with the free arm away from the body and the legs apart so every limb, the pole and the lantern are clearly visible and separate, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, paper border, white border, multiple characters, cut off feet, front view, three-quarter view, lit flame, glow, sword, weapon blade"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-17"
+variant = 2
+file = "v002.png"
+sha256 = "64f5f9ba0be62a27d4db8cac4153d12b02c86269cbee1c7adf001924cd98ab3b"
+seed = "4835884699299111245"
+gpu_seconds = 19.503
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game character art, of an old robed Lamplighter elder with a long white beard and a hooded travelling robe, leaning on a tall heavy staff crowned with a great old lantern hung on a chain, kind but stern, the lantern dark and unlit, full body, seen exactly from the side facing left, standing in a calm rest pose with the free arm away from the body and the legs apart so every limb, the pole and the lantern are clearly visible and separate, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, paper border, white border, multiple characters, cut off feet, front view, three-quarter view, lit flame, glow, sword, weapon blade"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-17"
+variant = 3
+file = "v003.png"
+sha256 = "0929229976ba0647098beadd3a4ba55a2b8338f5542303184b45dda77c2886e0"
+seed = "16735994992887209942"
+gpu_seconds = 19.668
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game character art, of an old robed Lamplighter elder with a long white beard and a hooded travelling robe, leaning on a tall heavy staff crowned with a great old lantern hung on a chain, kind but stern, the lantern dark and unlit, full body, seen exactly from the side facing left, standing in a calm rest pose with the free arm away from the body and the legs apart so every limb, the pole and the lantern are clearly visible and separate, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, paper border, white border, multiple characters, cut off feet, front view, three-quarter view, lit flame, glow, sword, weapon blade"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-17"
+variant = 4
+file = "v004.png"
+sha256 = "340a41139b3ab3f50a3714ebebe70df23740b496cb33337fca7900e0807577bb"
+seed = "4758384048797673827"
+gpu_seconds = 19.658
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game character art, of an old robed Lamplighter elder with a long white beard and a hooded travelling robe, leaning on a tall heavy staff crowned with a great old lantern hung on a chain, kind but stern, the lantern dark and unlit, full body, seen exactly from the side facing left, standing in a calm rest pose with the free arm away from the body and the legs apart so every limb, the pole and the lantern are clearly visible and separate, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, paper border, white border, multiple characters, cut off feet, front view, three-quarter view, lit flame, glow, sword, weapon blade"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-17"
+variant = 5
+file = "v005.png"
+sha256 = "c76bbc01fe4ae9738d7cb792a08d05e6e40dadd77db360fbefb98f82dc71b03d"
+seed = "6534850002757220533"
+gpu_seconds = 19.473
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game character art, of an old robed Lamplighter elder with a long white beard and a hooded travelling robe, leaning on a tall heavy staff crowned with a great old lantern hung on a chain, kind but stern, the lantern dark and unlit, full body, seen exactly from the side facing left, standing in a calm rest pose with the free arm away from the body and the legs apart so every limb, the pole and the lantern are clearly visible and separate, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, paper border, white border, multiple characters, cut off feet, front view, three-quarter view, lit flame, glow, sword, weapon blade"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-17"
+variant = 6
+file = "v006.png"
+sha256 = "5d7d9f252142c34b41856d3878f5c37cb3a199e62c2bcae98cb17724a66d723d"
+seed = "14376879835856812968"
+gpu_seconds = 19.639
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game character art, of an old robed Lamplighter elder with a long white beard and a hooded travelling robe, leaning on a tall heavy staff crowned with a great old lantern hung on a chain, kind but stern, the lantern dark and unlit, full body, seen exactly from the side facing left, standing in a calm rest pose with the free arm away from the body and the legs apart so every limb, the pole and the lantern are clearly visible and separate, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, paper border, white border, multiple characters, cut off feet, front view, three-quarter view, lit flame, glow, sword, weapon blade"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 0
+file = "v000.png"
+sha256 = "aa422f15467ee65d8fe1757d7f735e6d39adcc9f1329ab135ac361f66c2f7349"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 49109269.0
+lightness_low = 0.0
+lightness_high = 0.967906781035077
+chroma_high = 0.08662541217357438
+pure_black = 0.010930441664688595
+pure_white = 1.030355389733046e-5
+share_within = 0.9490922171942735
+findings = ["fail palette.no_pure_black: 1.09% of the image is pure black (#000000), above the 1.02% `palette.no_pure_black` allows"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 0
+file = "v000.png"
+sha256 = "aa422f15467ee65d8fe1757d7f735e6d39adcc9f1329ab135ac361f66c2f7349"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.2769914435748887
+masters_hash = "0fb9e628919e3736"
+nearest = "bt-thorn-beetle-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 0
+file = "v000.png"
+sha256 = "aa422f15467ee65d8fe1757d7f735e6d39adcc9f1329ab135ac361f66c2f7349"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.019055893501489504
+compared = 0.9998952791185494
+lightness = 0.195800649074839
+distance = 0.29830897248397265
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 0
+file = "v000.png"
+sha256 = "aa422f15467ee65d8fe1757d7f735e6d39adcc9f1329ab135ac361f66c2f7349"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 193422.0
+box_width = 498.0
+box_height = 935.0
+fill = 0.41539849236518267
+feet_line = 988.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 0
+file = "v000.png"
+sha256 = "aa422f15467ee65d8fe1757d7f735e6d39adcc9f1329ab135ac361f66c2f7349"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.5803858520900321
+cast_hash = "62dd3a1293b03ced"
+nearest = "bt-wanderer-body-far-upper-arm-fill-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 0
+file = "v000.png"
+sha256 = "aa422f15467ee65d8fe1757d7f735e6d39adcc9f1329ab135ac361f66c2f7349"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.532450205028228
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 1
+file = "v001.png"
+sha256 = "7d14ffb720dcdcc7e032da2d600eaf5ccaa95730ef4bcc8517848a7f89e36c32"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 46997768.0
+lightness_low = 0.0
+lightness_high = 0.9632049534876163
+chroma_high = 0.08477213158248782
+pure_black = 0.0118734787575444
+pure_white = 2.5256518564881635e-5
+share_within = 0.9497024624658771
+findings = ["fail palette.no_pure_black: 1.19% of the image is pure black (#000000), above the 1.02% `palette.no_pure_black` allows"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 1
+file = "v001.png"
+sha256 = "7d14ffb720dcdcc7e032da2d600eaf5ccaa95730ef4bcc8517848a7f89e36c32"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.2716964827253467
+masters_hash = "0fb9e628919e3736"
+nearest = "bt-thorn-beetle-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 1
+file = "v001.png"
+sha256 = "7d14ffb720dcdcc7e032da2d600eaf5ccaa95730ef4bcc8517848a7f89e36c32"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.01796708728806015
+compared = 0.9976030686405822
+lightness = 0.20212845071420604
+distance = 0.30989459661199004
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 1
+file = "v001.png"
+sha256 = "7d14ffb720dcdcc7e032da2d600eaf5ccaa95730ef4bcc8517848a7f89e36c32"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 185097.0
+box_width = 507.0
+box_height = 905.0
+fill = 0.40340645330020597
+feet_line = 943.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 1
+file = "v001.png"
+sha256 = "7d14ffb720dcdcc7e032da2d600eaf5ccaa95730ef4bcc8517848a7f89e36c32"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.5009041591320073
+cast_hash = "62dd3a1293b03ced"
+nearest = "bt-wanderer-body-near-shin-fill-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 1
+file = "v001.png"
+sha256 = "7d14ffb720dcdcc7e032da2d600eaf5ccaa95730ef4bcc8517848a7f89e36c32"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.5966161638040298
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 2
+file = "v002.png"
+sha256 = "64f5f9ba0be62a27d4db8cac4153d12b02c86269cbee1c7adf001924cd98ab3b"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 45396397.0
+lightness_low = 0.09965947899862257
+lightness_high = 0.9361841117839345
+chroma_high = 0.11771618164375643
+pure_black = 0.0005527531182705975
+pure_white = 0.0
+share_within = 0.9657987394902727
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 2
+file = "v002.png"
+sha256 = "64f5f9ba0be62a27d4db8cac4153d12b02c86269cbee1c7adf001924cd98ab3b"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.2910514196323575
+masters_hash = "0fb9e628919e3736"
+nearest = "bt-thorn-beetle-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 2
+file = "v002.png"
+sha256 = "64f5f9ba0be62a27d4db8cac4153d12b02c86269cbee1c7adf001924cd98ab3b"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.023130646249304762
+compared = 0.994325973669775
+lightness = 0.21620508969902424
+distance = 0.2679718853765185
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 2
+file = "v002.png"
+sha256 = "64f5f9ba0be62a27d4db8cac4153d12b02c86269cbee1c7adf001924cd98ab3b"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 178808.0
+box_width = 506.0
+box_height = 919.0
+fill = 0.38452175633421787
+feet_line = 968.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 2
+file = "v002.png"
+sha256 = "64f5f9ba0be62a27d4db8cac4153d12b02c86269cbee1c7adf001924cd98ab3b"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.5431596091205212
+cast_hash = "62dd3a1293b03ced"
+nearest = "bt-wanderer-body-far-upper-arm-fill-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 2
+file = "v002.png"
+sha256 = "64f5f9ba0be62a27d4db8cac4153d12b02c86269cbee1c7adf001924cd98ab3b"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6107325462271577
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 3
+file = "v003.png"
+sha256 = "0929229976ba0647098beadd3a4ba55a2b8338f5542303184b45dda77c2886e0"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 54509243.0
+lightness_low = 0.030377408234069075
+lightness_high = 0.9603383307313141
+chroma_high = 0.08396155468412908
+pure_black = 0.00933837954785026
+pure_white = 5.356889656310215e-6
+share_within = 0.957935023973824
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 3
+file = "v003.png"
+sha256 = "0929229976ba0647098beadd3a4ba55a2b8338f5542303184b45dda77c2886e0"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.26341427660557076
+masters_hash = "0fb9e628919e3736"
+nearest = "bt-thorn-beetle-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 3
+file = "v003.png"
+sha256 = "0929229976ba0647098beadd3a4ba55a2b8338f5542303184b45dda77c2886e0"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.020456053664146465
+compared = 0.999694182471723
+lightness = 0.19991152637940493
+distance = 0.30620282242371766
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 3
+file = "v003.png"
+sha256 = "0929229976ba0647098beadd3a4ba55a2b8338f5542303184b45dda77c2886e0"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 214643.0
+box_width = 579.0
+box_height = 899.0
+fill = 0.4123618451513003
+feet_line = 942.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 3
+file = "v003.png"
+sha256 = "0929229976ba0647098beadd3a4ba55a2b8338f5542303184b45dda77c2886e0"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.5482295482295483
+cast_hash = "62dd3a1293b03ced"
+nearest = "bt-wanderer-body-torso-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 3
+file = "v003.png"
+sha256 = "0929229976ba0647098beadd3a4ba55a2b8338f5542303184b45dda77c2886e0"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.5390640072679511
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 4
+file = "v004.png"
+sha256 = "340a41139b3ab3f50a3714ebebe70df23740b496cb33337fca7900e0807577bb"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 46189829.0
+lightness_low = 0.10457167926583302
+lightness_high = 0.9061380898750508
+chroma_high = 0.09754170784658373
+pure_black = 0.0006531957500860201
+pure_white = 0.0
+share_within = 0.9744836899049789
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 4
+file = "v004.png"
+sha256 = "340a41139b3ab3f50a3714ebebe70df23740b496cb33337fca7900e0807577bb"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.29999620276384353
+masters_hash = "0fb9e628919e3736"
+nearest = "bt-thorn-beetle-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 4
+file = "v004.png"
+sha256 = "340a41139b3ab3f50a3714ebebe70df23740b496cb33337fca7900e0807577bb"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.01971557417976152
+compared = 0.9972009281190873
+lightness = 0.12012663027149197
+distance = 0.24184850889322201
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 4
+file = "v004.png"
+sha256 = "340a41139b3ab3f50a3714ebebe70df23740b496cb33337fca7900e0807577bb"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 181883.0
+box_width = 485.0
+box_height = 900.0
+fill = 0.4166849942726231
+feet_line = 950.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 4
+file = "v004.png"
+sha256 = "340a41139b3ab3f50a3714ebebe70df23740b496cb33337fca7900e0807577bb"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.515990159901599
+cast_hash = "62dd3a1293b03ced"
+nearest = "bt-wanderer-body-near-shin-fill-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 4
+file = "v004.png"
+sha256 = "340a41139b3ab3f50a3714ebebe70df23740b496cb33337fca7900e0807577bb"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.563879809441532
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 5
+file = "v005.png"
+sha256 = "c76bbc01fe4ae9738d7cb792a08d05e6e40dadd77db360fbefb98f82dc71b03d"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 43804900.0
+lightness_low = 0.07858342394097181
+lightness_high = 0.9254026317584736
+chroma_high = 0.10313718877884391
+pure_black = 0.002747866106303176
+pure_white = 1.7030058281151194e-5
+share_within = 0.9609262434111252
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 5
+file = "v005.png"
+sha256 = "c76bbc01fe4ae9738d7cb792a08d05e6e40dadd77db360fbefb98f82dc71b03d"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.29113822683411616
+masters_hash = "0fb9e628919e3736"
+nearest = "bt-thorn-beetle-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 5
+file = "v005.png"
+sha256 = "c76bbc01fe4ae9738d7cb792a08d05e6e40dadd77db360fbefb98f82dc71b03d"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.025417590269581715
+compared = 0.9970190809356798
+lightness = 0.13450751438521777
+distance = 0.2633252389411604
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 5
+file = "v005.png"
+sha256 = "c76bbc01fe4ae9738d7cb792a08d05e6e40dadd77db360fbefb98f82dc71b03d"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 172526.0
+box_width = 435.0
+box_height = 938.0
+fill = 0.42282675293483324
+feet_line = 953.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 5
+file = "v005.png"
+sha256 = "c76bbc01fe4ae9738d7cb792a08d05e6e40dadd77db360fbefb98f82dc71b03d"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.5933970460469157
+cast_hash = "62dd3a1293b03ced"
+nearest = "bt-wanderer-body-far-upper-arm-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 5
+file = "v005.png"
+sha256 = "c76bbc01fe4ae9738d7cb792a08d05e6e40dadd77db360fbefb98f82dc71b03d"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.5469618336482291
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 6
+file = "v006.png"
+sha256 = "5d7d9f252142c34b41856d3878f5c37cb3a199e62c2bcae98cb17724a66d723d"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 51838708.0
+lightness_low = 0.030377408234069075
+lightness_high = 0.9462212689576371
+chroma_high = 0.09567628580156902
+pure_black = 0.008711096734895476
+pure_white = 9.587430304011435e-6
+share_within = 0.9551870389979626
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 6
+file = "v006.png"
+sha256 = "5d7d9f252142c34b41856d3878f5c37cb3a199e62c2bcae98cb17724a66d723d"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.28124704639319864
+masters_hash = "0fb9e628919e3736"
+nearest = "bt-thorn-beetle-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 6
+file = "v006.png"
+sha256 = "5d7d9f252142c34b41856d3878f5c37cb3a199e62c2bcae98cb17724a66d723d"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.019428802122151655
+compared = 0.997319205213848
+lightness = 0.17725409076766835
+distance = 0.29555244217969523
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 6
+file = "v006.png"
+sha256 = "5d7d9f252142c34b41856d3878f5c37cb3a199e62c2bcae98cb17724a66d723d"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 204183.0
+box_width = 502.0
+box_height = 979.0
+fill = 0.4154637832734435
+feet_line = 995.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 6
+file = "v006.png"
+sha256 = "5d7d9f252142c34b41856d3878f5c37cb3a199e62c2bcae98cb17724a66d723d"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.5941915227629513
+cast_hash = "62dd3a1293b03ced"
+nearest = "bt-wanderer-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-17"
+variant = 6
+file = "v006.png"
+sha256 = "5d7d9f252142c34b41856d3878f5c37cb3a199e62c2bcae98cb17724a66d723d"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.596067028039167
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-17"
+variant = 2
+tile = 0
+sheet = "characters"
+
+[[event]]
+kind = "selected"
+actor = "owner"
+date = "2026-11-17"
+variant = 2
+sheet = "characters"
+master = "lf-guardian-robed-1.png"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-17"
+variant = 3
+tile = 1
+sheet = "characters"
+
+[[event]]
+kind = "rejected"
+actor = "owner"
+date = "2026-11-17"
+variant = 3
+sheet = "characters"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-17"
+variant = 4
+tile = 2
+sheet = "characters"
+
+[[event]]
+kind = "rejected"
+actor = "owner"
+date = "2026-11-17"
+variant = 4
+sheet = "characters"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-17"
+variant = 5
+tile = 3
+sheet = "characters"
+
+[[event]]
+kind = "rejected"
+actor = "owner"
+date = "2026-11-17"
+variant = 5
+sheet = "characters"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-17"
+variant = 6
+tile = 4
+sheet = "characters"
+
+[[event]]
+kind = "selected"
+actor = "owner"
+date = "2026-11-17"
+variant = 6
+sheet = "characters"
+master = "lf-guardian-robed-2.png"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-17"
+variant = 0
+tile = 5
+sheet = "characters"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-17"
+variant = 1
+tile = 6
+sheet = "characters"
