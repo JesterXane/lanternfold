@@ -1,0 +1,7 @@
+# The robed guardian's base body, edited from his kept picture (DECISIONS.md, 2026-11-18, "The art
+# session", round 13). The owner keeps the one that is rigged like a person.
+format = 1
+id = "guardian-body"
+title = "The guardian's base body: keep one (rigged like a person; his robe goes over it as cloth)"
+per_recipe = 7
+recipes = ["lf-guardian-body"]

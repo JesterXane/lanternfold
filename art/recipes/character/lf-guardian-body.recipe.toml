@@ -1,0 +1,31 @@
+# The robed guardian's base body (DECISIONS.md, 2026-11-18, "The art session", round 13): klein's
+# edit of his kept picture (lf-guardian-robed-1, take 3) with the hooded robe taken off, the same
+# pose, beard, lantern pole and lantern, in a fitted base layer; rigged like a person, his robe and
+# hood cut from the kept picture and simulated as cloth, as Tallow's were. The owner keeps.
+format = 1
+id = "lf-guardian-body"
+kind = "image"
+class = "character"
+place = "roots-below"
+route = "model"
+brief = "The robed guardian exactly as kept (take 3), the same pose, size, hands, boots, beard, lantern pole and lantern, with the hood and long robe taken off, wearing a plain fitted base layer."
+# The first run (seed 9101) let his outstretched far arm drop to his side every time
+# (2026-11-18); the prompt now names it.
+seed = 9101
+
+[model]
+workflow = "templates/flux2-klein-base-4b-edit-cutout.api.json"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+reference = "64f5f9ba0be62a27d4db8cac4153d12b02c86269cbee1c7adf001924cd98ab3b"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents; the same old man in exactly the same pose, the same size and the same place in the picture, the same long white beard, the near hand gripping the tall iron lantern pole in front of him, the far arm stretched out wide behind him to the right with the open hand raised palm up exactly as before, the same boots and unlit lantern, but with the hood and the long robe taken off, now wearing only a plain snug long-sleeved dark tunic and fitted dark leggings that follow the body closely, the head bare showing thin white hair, the arms, shoulders and legs clearly visible and separate, side-on, on a plain flat light grey background"
+negative = "photograph, 3d render, digital painting, airbrush, smooth gradients, lettering, watermark, frame, signature, different pose, moved, arm hanging down, arm at the side, cropped, background scenery, hood, robe, cloak, coat, cape, loose clothing, lit flame, glow, ground, shadow"
+width = 1024
+height = 1024
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }
+reference = { node = "90", input = "image" }
