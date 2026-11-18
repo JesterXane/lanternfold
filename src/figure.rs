@@ -50,8 +50,9 @@ pub fn root_point() -> (f64, f64) {
 
 /// Tallow's draw order, back to front: the far arm's upper half and the far leg behind the body,
 /// the head, then the staff and lantern behind the far hand that holds them, the far sleeve, the
-/// cloak's bands from the hem up, the cape over its back, the hood, and the near arm in its
-/// sleeve in front.
+/// cloak's bands from the hem up, the cape over its back, the hood, and the near sleeve in front.
+/// The base body's near arm is behind the clothes: it is wider than the cloak's sleeve, and drawn
+/// in front its navy showed past the sleeve over the cape.
 pub const TALLOW_DRAW: [&str; 24] = [
     "far-upper-arm",
     "far-thigh",
@@ -61,6 +62,8 @@ pub const TALLOW_DRAW: [&str; 24] = [
     "near-thigh",
     "near-shin",
     "near-foot",
+    "near-upper-arm",
+    "near-forearm",
     "head",
     "staff",
     "lantern",
@@ -72,8 +75,6 @@ pub const TALLOW_DRAW: [&str; 24] = [
     "cape-lower",
     "cape-upper",
     "hood",
-    "near-upper-arm",
-    "near-forearm",
     "sleeve-upper",
     "sleeve-lower",
     "near-hand",
@@ -303,8 +304,9 @@ pub static RIG: LazyLock<Rig> = LazyLock::new(|| {
 /// Tallow's rig ([`tallow`]): the parts of his body and clothes rig files, each with its picture,
 /// parent before child. The parts with hidden areas use the builder's fills, painted whole on the
 /// grey ground (keyed out); the near forearm, near foot, lantern and near hand needed none. The
-/// head, the hood and the far forearm aren't keyed: keying takes out paper-pale paint at an edge,
-/// and their face and hand are that pale (2026-11-18, the owner saw his face black).
+/// head, the far forearm and all the clothes aren't keyed: keying takes out paper-pale paint at an
+/// edge, and his face, his hand and the pale cloak are that pale (2026-11-18: the owner saw his
+/// face black, and the cloak showed what was behind it).
 fn tallow_rig() -> Rig {
     Rig::read(
         "figure",
@@ -380,7 +382,7 @@ fn tallow_rig() -> Rig {
                     part_art!(
                         "tallow-body",
                         "far-forearm",
-                        "masters/character/lf-tallow-body-far-forearm-fill-1.png"
+                        "masters/character/lf-tallow-body-far-forearm-fill-2.png"
                     ),
                     part_art!(
                         "tallow-body",
@@ -406,45 +408,38 @@ fn tallow_rig() -> Rig {
                     part_art!(
                         "tallow-clothes",
                         "cape-upper",
-                        "masters/character/lf-tallow-clothes-cape-upper-fill-1.png"
-                    )
-                    .keying_ground(),
+                        "masters/character/lf-tallow-clothes-cape-upper-fill-2.png"
+                    ),
                     part_art!(
                         "tallow-clothes",
                         "cape-lower",
-                        "masters/character/lf-tallow-clothes-cape-lower-fill-1.png"
-                    )
-                    .keying_ground(),
+                        "masters/character/lf-tallow-clothes-cape-lower-fill-2.png"
+                    ),
                     part_art!(
                         "tallow-clothes",
                         "cloak-top",
-                        "masters/character/lf-tallow-clothes-cloak-top-fill-1.png"
-                    )
-                    .keying_ground(),
+                        "masters/character/lf-tallow-clothes-cloak-top-fill-2.png"
+                    ),
                     part_art!(
                         "tallow-clothes",
                         "cloak-mid",
-                        "masters/character/lf-tallow-clothes-cloak-mid-fill-1.png"
-                    )
-                    .keying_ground(),
+                        "masters/character/lf-tallow-clothes-cloak-mid-fill-2.png"
+                    ),
                     part_art!(
                         "tallow-clothes",
                         "cloak-hem",
-                        "masters/character/lf-tallow-clothes-cloak-hem-fill-1.png"
-                    )
-                    .keying_ground(),
+                        "masters/character/lf-tallow-clothes-cloak-hem-fill-2.png"
+                    ),
                     part_art!(
                         "tallow-clothes",
                         "sleeve-upper",
                         "masters/character/lf-tallow-clothes-sleeve-upper-fill-1.png"
-                    )
-                    .keying_ground(),
+                    ),
                     part_art!(
                         "tallow-clothes",
                         "sleeve-lower",
-                        "masters/character/lf-tallow-clothes-sleeve-lower-fill-1.png"
-                    )
-                    .keying_ground(),
+                        "masters/character/lf-tallow-clothes-sleeve-lower-fill-2.png"
+                    ),
                     part_art!(
                         "tallow-clothes",
                         "near-hand",
@@ -453,9 +448,8 @@ fn tallow_rig() -> Rig {
                     part_art!(
                         "tallow-clothes",
                         "far-sleeve",
-                        "masters/character/lf-tallow-clothes-far-sleeve-fill-1.png"
-                    )
-                    .keying_ground(),
+                        "masters/character/lf-tallow-clothes-far-sleeve-fill-2.png"
+                    ),
                 ],
             ),
         ],
