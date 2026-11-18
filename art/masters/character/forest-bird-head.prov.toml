@@ -1,0 +1,56 @@
+format = 1
+asset = "forest-bird-head"
+recipe_hash = "112c42a6ab63b576"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-bird-head-1.png"
+sha256 = "2f73e0174752ac55d882cf2924b4d1dc0c956a2ec97625f50bacc926a463ca50"
+from = "masters/character/lf-forest-bird-1.png"
+from_sha256 = "6b29fcf659f11db4edd1c1203ef99e74f62c9f9a88a54aeae3f57d92a600ab1d"
+rig = "forest-bird"
+part = "head"
+crop = [509, 194, 312, 215]
+scale = 3
+outline = [[525, 217], [637, 196], [743, 232], [818, 241], [743, 309], [736, 372], [595, 393], [525, 351]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-bird-head-1.png"
+sha256 = "2f73e0174752ac55d882cf2924b4d1dc0c956a2ec97625f50bacc926a463ca50"
+from = "masters/character/lf-forest-bird-1.png"
+from_sha256 = "6b29fcf659f11db4edd1c1203ef99e74f62c9f9a88a54aeae3f57d92a600ab1d"
+rig = "forest-bird"
+part = "head"
+crop = [509, 194, 312, 215]
+scale = 3
+outline = [[525, 217], [637, 196], [743, 232], [818, 241], [743, 309], [736, 372], [595, 393], [525, 351]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-bird-head-1.png"
+sha256 = "2f73e0174752ac55d882cf2924b4d1dc0c956a2ec97625f50bacc926a463ca50"
+from = "masters/character/lf-forest-bird-1.png"
+from_sha256 = "6b29fcf659f11db4edd1c1203ef99e74f62c9f9a88a54aeae3f57d92a600ab1d"
+rig = "forest-bird"
+part = "head"
+crop = [509, 194, 312, 215]
+scale = 3
+outline = [[525, 217], [637, 196], [743, 232], [818, 241], [743, 309], [736, 372], [595, 393], [525, 351]]
+extend = []

@@ -1,0 +1,71 @@
+format = 1
+asset = "peddler-round-far-hand"
+recipe_hash = "67a97c510b6a025d"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "peddler-round-far-hand-1.png"
+sha256 = "5e468980b5d16e94249c189d60beb0b24e724af4cf70a57769c86e1905d6a96f"
+from = "masters/character/lf-peddler-round-1.png"
+from_sha256 = "63c18c63782d6a5a33b580a5bfe43c7729231e82796bd62e1a291fa122f0cf42"
+rig = "peddler-round"
+part = "far-hand"
+crop = [264, 496, 141, 93]
+scale = 7
+outline = [[270, 502], [389, 509], [389, 573], [277, 566]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "peddler-round-far-hand-2.png"
+sha256 = "a219a4675fd46c31006c58ad422c37af89d542fc85e30478d0869dfa6bbc670e"
+from = "masters/character/lf-peddler-round-1.png"
+from_sha256 = "63c18c63782d6a5a33b580a5bfe43c7729231e82796bd62e1a291fa122f0cf42"
+rig = "peddler-round"
+part = "far-hand"
+crop = [264, 496, 141, 93]
+scale = 7
+outline = [[270, 502], [389, 509], [389, 573], [277, 566]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "peddler-round-far-hand-2.png"
+sha256 = "a219a4675fd46c31006c58ad422c37af89d542fc85e30478d0869dfa6bbc670e"
+from = "masters/character/lf-peddler-round-1.png"
+from_sha256 = "63c18c63782d6a5a33b580a5bfe43c7729231e82796bd62e1a291fa122f0cf42"
+rig = "peddler-round"
+part = "far-hand"
+crop = [264, 496, 141, 93]
+scale = 7
+outline = [[270, 502], [389, 509], [389, 573], [277, 566]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "peddler-round-far-hand-2.png"
+sha256 = "a219a4675fd46c31006c58ad422c37af89d542fc85e30478d0869dfa6bbc670e"
+from = "masters/character/lf-peddler-round-1.png"
+from_sha256 = "63c18c63782d6a5a33b580a5bfe43c7729231e82796bd62e1a291fa122f0cf42"
+rig = "peddler-round"
+part = "far-hand"
+crop = [264, 496, 141, 93]
+scale = 7
+outline = [[270, 502], [389, 509], [389, 573], [277, 566]]
+extend = []

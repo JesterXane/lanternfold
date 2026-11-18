@@ -1,0 +1,71 @@
+format = 1
+asset = "forest-mouse-near-leg"
+recipe_hash = "360d39919d9b9e08"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-near-leg-1.png"
+sha256 = "3615cb682888f637bb91a4d824ade59cd1d3bc19c6dbaf360de21b68b5c44edb"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "near-leg"
+crop = [502, 607, 176, 332]
+scale = 3
+outline = [[518, 623], [588, 623], [609, 876], [673, 891], [665, 926], [525, 921]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-near-leg-1.png"
+sha256 = "3615cb682888f637bb91a4d824ade59cd1d3bc19c6dbaf360de21b68b5c44edb"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "near-leg"
+crop = [502, 607, 176, 332]
+scale = 3
+outline = [[518, 623], [588, 623], [609, 876], [673, 891], [665, 926], [525, 921]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-near-leg-1.png"
+sha256 = "3615cb682888f637bb91a4d824ade59cd1d3bc19c6dbaf360de21b68b5c44edb"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "near-leg"
+crop = [502, 607, 176, 332]
+scale = 3
+outline = [[518, 623], [588, 623], [609, 876], [673, 891], [665, 926], [525, 921]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-near-leg-1.png"
+sha256 = "3615cb682888f637bb91a4d824ade59cd1d3bc19c6dbaf360de21b68b5c44edb"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "near-leg"
+crop = [502, 607, 176, 332]
+scale = 3
+outline = [[518, 623], [588, 623], [609, 876], [673, 891], [665, 926], [525, 921]]
+extend = []

@@ -1,0 +1,71 @@
+format = 1
+asset = "forest-mouse-tail"
+recipe_hash = "360d39919d9b9e08"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-tail-1.png"
+sha256 = "9d083507c2d2d96b951f54121c3f4a29cbade7ea3e52b6263932993a77b3999e"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "tail"
+crop = [208, 492, 303, 398]
+scale = 2
+outline = [[214, 484], [249, 484], [249, 717], [305, 857], [390, 829], [474, 632], [495, 660], [404, 886], [291, 900], [207, 745]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-tail-1.png"
+sha256 = "9d083507c2d2d96b951f54121c3f4a29cbade7ea3e52b6263932993a77b3999e"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "tail"
+crop = [208, 492, 303, 398]
+scale = 2
+outline = [[214, 484], [249, 484], [249, 717], [305, 857], [390, 829], [474, 632], [495, 660], [404, 886], [291, 900], [207, 745]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-tail-2.png"
+sha256 = "1927e48425e6fde11d4654602b7f5f7e933b191f834298fa3ec33097791c1f88"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "tail"
+crop = [208, 492, 324, 398]
+scale = 2
+outline = [[199, 477], [263, 477], [263, 717], [312, 843], [382, 815], [467, 625], [516, 653], [411, 900], [284, 914], [192, 752]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-tail-2.png"
+sha256 = "1927e48425e6fde11d4654602b7f5f7e933b191f834298fa3ec33097791c1f88"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "tail"
+crop = [208, 492, 324, 398]
+scale = 2
+outline = [[199, 477], [263, 477], [263, 717], [312, 843], [382, 815], [467, 625], [516, 653], [411, 900], [284, 914], [192, 752]]
+extend = []

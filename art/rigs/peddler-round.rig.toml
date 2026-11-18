@@ -1,0 +1,44 @@
+# The paper peddler (DECISIONS.md, 2026-11-17 and 18, "The art session", rounds 9 and 16: take 1, cut
+# as rigid paper pieces). Facing left, its hands out to haggle; its pack on its back.
+# Outlines and pivots are in the master's pixels (1024 by 1024), drawn by the builder and grown 10%
+# about their middles; parts are listed front to back.
+format = 1
+id = "peddler-round"
+master = "masters/character/lf-peddler-round-1.png"
+master_sha256 = "63c18c63782d6a5a33b580a5bfe43c7729231e82796bd62e1a291fa122f0cf42"
+class = "character"
+
+[[part]]
+id = "near-hand"
+parent = "body"
+pivot = [448, 538]
+outline = [[405, 508], [497, 515], [497, 586], [419, 586]]
+
+[[part]]
+id = "near-leg"
+parent = "body"
+pivot = [512, 666]
+outline = [[470, 646], [554, 646], [547, 790], [477, 790]]
+
+[[part]]
+id = "body"
+pivot = [538, 768]
+outline = [[349, 342], [413, 264], [567, 264], [624, 342], [736, 510], [722, 651], [652, 750], [539, 750], [413, 736], [370, 651], [349, 539]]
+
+[[part]]
+id = "far-hand"
+parent = "body"
+pivot = [371, 538]
+outline = [[270, 502], [389, 509], [389, 573], [277, 566]]
+
+[[part]]
+id = "far-leg"
+parent = "body"
+pivot = [627, 666]
+outline = [[584, 646], [682, 646], [689, 794], [612, 794]]
+
+[[part]]
+id = "pack"
+parent = "body"
+pivot = [589, 358]
+outline = [[522, 298], [536, 199], [607, 157], [719, 157], [790, 185], [818, 382], [832, 551], [776, 720], [691, 791], [607, 551]]

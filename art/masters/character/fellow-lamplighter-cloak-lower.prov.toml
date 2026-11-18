@@ -1,0 +1,41 @@
+format = 1
+asset = "fellow-lamplighter-cloak-lower"
+recipe_hash = "beea0008452eed74"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "fellow-lamplighter-cloak-lower-1.png"
+sha256 = "6eaaa9918ff508338882a1077b0fcc8ebc7cfe7eb1131d0414749ca42271ab21"
+from = "masters/character/lf-fellow-lamplighter-1.png"
+from_sha256 = "9e168cbb92b5e07dc950d76cc572737d0b41dddbf261028cfc8088d3e7251cbd"
+rig = "fellow-lamplighter"
+part = "cloak-lower"
+crop = [306, 545, 416, 412]
+scale = 2
+outline = [[329, 561], [695, 561], [716, 906], [653, 941], [371, 941], [322, 892]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "fellow-lamplighter-cloak-lower-1.png"
+sha256 = "6eaaa9918ff508338882a1077b0fcc8ebc7cfe7eb1131d0414749ca42271ab21"
+from = "masters/character/lf-fellow-lamplighter-1.png"
+from_sha256 = "9e168cbb92b5e07dc950d76cc572737d0b41dddbf261028cfc8088d3e7251cbd"
+rig = "fellow-lamplighter"
+part = "cloak-lower"
+crop = [306, 545, 416, 412]
+scale = 2
+outline = [[329, 561], [695, 561], [716, 906], [653, 941], [371, 941], [322, 892]]
+extend = []

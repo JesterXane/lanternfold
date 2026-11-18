@@ -1,0 +1,71 @@
+format = 1
+asset = "forest-mouse-body"
+recipe_hash = "360d39919d9b9e08"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-body-1.png"
+sha256 = "c6204af6d066ad28cc527c5b74ac80c235ff189e19ed1a07f1bb9a31866c7827"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "body"
+crop = [431, 352, 208, 370]
+scale = 2
+outline = [[447, 368], [580, 368], [623, 424], [623, 678], [566, 706], [454, 692], [439, 579]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-body-2.png"
+sha256 = "88782331091897594024da17c9150b4978ed9301bb51b7f41d80de6b86c186aa"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "body"
+crop = [431, 352, 208, 370]
+scale = 2
+outline = [[447, 368], [580, 368], [623, 424], [623, 678], [566, 706], [454, 692], [439, 579]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-body-2.png"
+sha256 = "88782331091897594024da17c9150b4978ed9301bb51b7f41d80de6b86c186aa"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "body"
+crop = [431, 352, 208, 370]
+scale = 2
+outline = [[447, 368], [580, 368], [623, 424], [623, 678], [566, 706], [454, 692], [439, 579]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "forest-mouse-body-2.png"
+sha256 = "88782331091897594024da17c9150b4978ed9301bb51b7f41d80de6b86c186aa"
+from = "masters/character/lf-forest-mouse-1.png"
+from_sha256 = "1052eae1179f9b07e02b02ac9f4659e547ef0e1be00679d179e270d527a626ad"
+rig = "forest-mouse"
+part = "body"
+crop = [431, 352, 208, 370]
+scale = 2
+outline = [[447, 368], [580, 368], [623, 424], [623, 678], [566, 706], [454, 692], [439, 579]]
+extend = []

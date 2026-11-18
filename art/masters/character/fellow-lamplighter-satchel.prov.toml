@@ -1,0 +1,41 @@
+format = 1
+asset = "fellow-lamplighter-satchel"
+recipe_hash = "beea0008452eed74"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "fellow-lamplighter-satchel-1.png"
+sha256 = "be54e214ea1480d5d57c81c9b28bafaf53e0fc4e39d8ae1692764eee3a70576f"
+from = "masters/character/lf-fellow-lamplighter-1.png"
+from_sha256 = "9e168cbb92b5e07dc950d76cc572737d0b41dddbf261028cfc8088d3e7251cbd"
+rig = "fellow-lamplighter"
+part = "satchel"
+crop = [481, 362, 325, 438]
+scale = 2
+outline = [[539, 488], [722, 361], [793, 502], [804, 685], [750, 784], [525, 784], [497, 671]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "fellow-lamplighter-satchel-1.png"
+sha256 = "be54e214ea1480d5d57c81c9b28bafaf53e0fc4e39d8ae1692764eee3a70576f"
+from = "masters/character/lf-fellow-lamplighter-1.png"
+from_sha256 = "9e168cbb92b5e07dc950d76cc572737d0b41dddbf261028cfc8088d3e7251cbd"
+rig = "fellow-lamplighter"
+part = "satchel"
+crop = [481, 362, 325, 438]
+scale = 2
+outline = [[539, 488], [722, 361], [793, 502], [804, 685], [750, 784], [525, 784], [497, 671]]
+extend = []

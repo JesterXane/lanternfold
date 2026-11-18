@@ -1,0 +1,503 @@
+format = 1
+asset = "lf-forest-mouse-tail-fill"
+recipe_hash = "17acc9337dc03d66"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "5fd00a5b07e081c21905768d7f65c22a04deee2e8b40e6a11433f04301478748"
+seed = "9241164430641942285"
+gpu_seconds = 14.071
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same long thin folded paper tail, blue-grey paper, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, creature, animal, face, head, eyes, hand, fingers, new shapes, outline drawing, sketch lines"
+reference = "1927e48425e6fde11d4654602b7f5f7e933b191f834298fa3ec33097791c1f88"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 656
+height = 800
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "175e0c3a0fb41baa26c53133b919e69a4dd25a68eb97f08c9423c8daf97b6dc7"
+seed = "4777331523681459845"
+gpu_seconds = 10.099
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same long thin folded paper tail, blue-grey paper, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, creature, animal, face, head, eyes, hand, fingers, new shapes, outline drawing, sketch lines"
+reference = "1927e48425e6fde11d4654602b7f5f7e933b191f834298fa3ec33097791c1f88"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 656
+height = 800
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "78ceb0ad65f3f26645c50b05924f72d34a39e135041dcb1fad6dc34ab72e9f07"
+seed = "3315699869663750314"
+gpu_seconds = 10.007
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same long thin folded paper tail, blue-grey paper, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, creature, animal, face, head, eyes, hand, fingers, new shapes, outline drawing, sketch lines"
+reference = "1927e48425e6fde11d4654602b7f5f7e933b191f834298fa3ec33097791c1f88"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 656
+height = 800
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "7237d42c51efeeff9ad4c964bee403ce134ee5269aebec5c6fd7ce3403bb9214"
+seed = "2770764329128424230"
+gpu_seconds = 10.112
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "637ece49d220fb4b74754122dc1ad9bbbe4513b7bde941f027f3f50ecfe70caf"
+prompt = "an ink and watercolour storybook illustration, fine confident ink linework, loose transparent watercolour washes, matching the surrounding painting exactly, seamless, the part painted solid and opaque all the way to its outline, on a plain flat grey background, the same long thin folded paper tail, blue-grey paper, filling the whole shape and reaching every edge of it, no gaps"
+negative = "photograph, 3d render, digital painting, airbrush, paper, cream paper, blank paper, unpainted areas, white gaps, lettering, watermark, frame, signature, hard edge, seam, person, figure, creature, animal, face, head, eyes, hand, fingers, new shapes, outline drawing, sketch lines"
+reference = "1927e48425e6fde11d4654602b7f5f7e933b191f834298fa3ec33097791c1f88"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)"]
+width = 656
+height = 800
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "5fd00a5b07e081c21905768d7f65c22a04deee2e8b40e6a11433f04301478748"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 21736200.0
+lightness_low = 0.04220149868526389
+lightness_high = 0.7848327352817357
+chroma_high = 0.0628892478531318
+pure_black = 0.006335053965274519
+pure_white = 0.0
+share_within = 0.9577663068981699
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "5fd00a5b07e081c21905768d7f65c22a04deee2e8b40e6a11433f04301478748"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.9999223437048209
+masters_hash = "06cfad42926f15f2"
+nearest = "forest-mouse-tail-2.png"
+findings = ["report near_duplicate: nearly the same as `forest-mouse-tail-2.png`: similarity 1.000, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "5fd00a5b07e081c21905768d7f65c22a04deee2e8b40e6a11433f04301478748"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.037564523697794464
+compared = 0.9993753903810119
+lightness = 0.1391841783182276
+distance = 0.15447387307659413
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "5fd00a5b07e081c21905768d7f65c22a04deee2e8b40e6a11433f04301478748"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 85240.0
+box_width = 584.0
+box_height = 732.0
+fill = 0.19939740998577737
+feet_line = 764.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 656 by 800", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "5fd00a5b07e081c21905768d7f65c22a04deee2e8b40e6a11433f04301478748"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.2607550482879719
+cast_hash = "b7f79d64fc8c47e9"
+nearest = "peddler-round-far-leg-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 0
+file = "v000.png"
+sha256 = "5fd00a5b07e081c21905768d7f65c22a04deee2e8b40e6a11433f04301478748"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.48312264086086115
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "175e0c3a0fb41baa26c53133b919e69a4dd25a68eb97f08c9423c8daf97b6dc7"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 21736200.0
+lightness_low = 0.04220149868526389
+lightness_high = 0.7848327352817357
+chroma_high = 0.0628892478531318
+pure_black = 0.0064171750351947445
+pure_white = 0.0
+share_within = 0.9575903331769122
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "175e0c3a0fb41baa26c53133b919e69a4dd25a68eb97f08c9423c8daf97b6dc7"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.9762350382510966
+masters_hash = "06cfad42926f15f2"
+nearest = "forest-mouse-tail-2.png"
+findings = ["report near_duplicate: nearly the same as `forest-mouse-tail-2.png`: similarity 0.976, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "175e0c3a0fb41baa26c53133b919e69a4dd25a68eb97f08c9423c8daf97b6dc7"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.037564523697794464
+compared = 0.9993753903810119
+lightness = 0.14479986815370202
+distance = 0.16363664444462725
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "175e0c3a0fb41baa26c53133b919e69a4dd25a68eb97f08c9423c8daf97b6dc7"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 85240.0
+box_width = 584.0
+box_height = 732.0
+fill = 0.19939740998577737
+feet_line = 764.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 656 by 800", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "175e0c3a0fb41baa26c53133b919e69a4dd25a68eb97f08c9423c8daf97b6dc7"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.2607550482879719
+cast_hash = "b7f79d64fc8c47e9"
+nearest = "peddler-round-far-leg-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+file = "v001.png"
+sha256 = "175e0c3a0fb41baa26c53133b919e69a4dd25a68eb97f08c9423c8daf97b6dc7"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.47108235156632383
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "78ceb0ad65f3f26645c50b05924f72d34a39e135041dcb1fad6dc34ab72e9f07"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 21736200.0
+lightness_low = 0.04220149868526389
+lightness_high = 0.7848327352817357
+chroma_high = 0.0628892478531318
+pure_black = 0.006346785546691694
+pure_white = 0.0
+share_within = 0.957707648991084
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "78ceb0ad65f3f26645c50b05924f72d34a39e135041dcb1fad6dc34ab72e9f07"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.9992713861135964
+masters_hash = "06cfad42926f15f2"
+nearest = "forest-mouse-tail-2.png"
+findings = ["report near_duplicate: nearly the same as `forest-mouse-tail-2.png`: similarity 0.999, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "78ceb0ad65f3f26645c50b05924f72d34a39e135041dcb1fad6dc34ab72e9f07"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.037564523697794464
+compared = 0.9993753903810119
+lightness = 0.14086803101900383
+distance = 0.1559457650676946
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "78ceb0ad65f3f26645c50b05924f72d34a39e135041dcb1fad6dc34ab72e9f07"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 85240.0
+box_width = 584.0
+box_height = 732.0
+fill = 0.19939740998577737
+feet_line = 764.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 656 by 800", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "78ceb0ad65f3f26645c50b05924f72d34a39e135041dcb1fad6dc34ab72e9f07"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.2607550482879719
+cast_hash = "b7f79d64fc8c47e9"
+nearest = "peddler-round-far-leg-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 2
+file = "v002.png"
+sha256 = "78ceb0ad65f3f26645c50b05924f72d34a39e135041dcb1fad6dc34ab72e9f07"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.48272753945553876
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "7237d42c51efeeff9ad4c964bee403ce134ee5269aebec5c6fd7ce3403bb9214"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 21736200.0
+lightness_low = 0.04220149868526389
+lightness_high = 0.7848327352817357
+chroma_high = 0.0628892478531318
+pure_black = 0.00661661191928672
+pure_white = 0.0
+share_within = 0.9567573908962929
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "7237d42c51efeeff9ad4c964bee403ce134ee5269aebec5c6fd7ce3403bb9214"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+ssim = 0.9826060843130721
+masters_hash = "06cfad42926f15f2"
+nearest = "forest-mouse-tail-2.png"
+findings = ["report near_duplicate: nearly the same as `forest-mouse-tail-2.png`: similarity 0.983, at or above 0.950, a starting line that is the builder's guess"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "7237d42c51efeeff9ad4c964bee403ce134ee5269aebec5c6fd7ce3403bb9214"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.037564523697794464
+compared = 0.9993753903810119
+lightness = 0.1414582359770473
+distance = 0.15673235382169734
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "7237d42c51efeeff9ad4c964bee403ce134ee5269aebec5c6fd7ce3403bb9214"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 85240.0
+box_width = 584.0
+box_height = 732.0
+fill = 0.19939740998577737
+feet_line = 764.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 656 by 800", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "7237d42c51efeeff9ad4c964bee403ce134ee5269aebec5c6fd7ce3403bb9214"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.2607550482879719
+cast_hash = "b7f79d64fc8c47e9"
+nearest = "peddler-round-far-leg-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-18"
+variant = 3
+file = "v003.png"
+sha256 = "7237d42c51efeeff9ad4c964bee403ce134ee5269aebec5c6fd7ce3403bb9214"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.4745557112584951
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "picked"
+actor = "agent"
+date = "2026-11-18"
+variant = 1
+master = "lf-forest-mouse-tail-fill-1.png"
+why = "Builder's pick (owner: the builder picks fills): the take that continues the part's own paint with the least ground grey left, measured, and looks right beside it."

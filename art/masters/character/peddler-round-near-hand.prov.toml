@@ -1,0 +1,71 @@
+format = 1
+asset = "peddler-round-near-hand"
+recipe_hash = "67a97c510b6a025d"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "peddler-round-near-hand-1.png"
+sha256 = "7143a117aa7a1a9fda1fb86cdb3109d07adca5f895c8942a03d98a42e5ef0d3c"
+from = "masters/character/lf-peddler-round-1.png"
+from_sha256 = "63c18c63782d6a5a33b580a5bfe43c7729231e82796bd62e1a291fa122f0cf42"
+rig = "peddler-round"
+part = "near-hand"
+crop = [389, 492, 124, 110]
+scale = 8
+outline = [[405, 508], [497, 515], [497, 586], [419, 586]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "peddler-round-near-hand-1.png"
+sha256 = "7143a117aa7a1a9fda1fb86cdb3109d07adca5f895c8942a03d98a42e5ef0d3c"
+from = "masters/character/lf-peddler-round-1.png"
+from_sha256 = "63c18c63782d6a5a33b580a5bfe43c7729231e82796bd62e1a291fa122f0cf42"
+rig = "peddler-round"
+part = "near-hand"
+crop = [389, 492, 124, 110]
+scale = 8
+outline = [[405, 508], [497, 515], [497, 586], [419, 586]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "peddler-round-near-hand-1.png"
+sha256 = "7143a117aa7a1a9fda1fb86cdb3109d07adca5f895c8942a03d98a42e5ef0d3c"
+from = "masters/character/lf-peddler-round-1.png"
+from_sha256 = "63c18c63782d6a5a33b580a5bfe43c7729231e82796bd62e1a291fa122f0cf42"
+rig = "peddler-round"
+part = "near-hand"
+crop = [389, 492, 124, 110]
+scale = 8
+outline = [[405, 508], [497, 515], [497, 586], [419, 586]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "peddler-round-near-hand-1.png"
+sha256 = "7143a117aa7a1a9fda1fb86cdb3109d07adca5f895c8942a03d98a42e5ef0d3c"
+from = "masters/character/lf-peddler-round-1.png"
+from_sha256 = "63c18c63782d6a5a33b580a5bfe43c7729231e82796bd62e1a291fa122f0cf42"
+rig = "peddler-round"
+part = "near-hand"
+crop = [389, 492, 124, 110]
+scale = 8
+outline = [[405, 508], [497, 515], [497, 586], [419, 586]]
+extend = []
