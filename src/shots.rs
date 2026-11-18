@@ -115,6 +115,7 @@ mod native {
             Some("breach") => return breach(),
             Some("figure") => return figure(&gpu, &folder),
             Some("creatures") => return creatures(&gpu, &folder),
+            Some("guardian") => return guardian(&gpu, &folder),
             _ => {}
         }
         let mut renderer = Renderer::with_samples(&gpu, 4)?;
@@ -1169,6 +1170,44 @@ mod native {
             }
             println!("{frames}/{}-*", creature.id);
         }
+        Ok(())
+    }
+
+    /// The robed guardian in motion (the art preview; `lanternfold::guardian`): six seconds of his
+    /// sketched motion at 30 frames a second, his robe swinging, into `frames/guardian-<n>.png`.
+    fn guardian(gpu: &Gpu, folder: &str) -> Result<(), String> {
+        use lanternfold::guardian::{self, Robe, RIG};
+        const TILE: (f64, f64) = (360.0, 440.0);
+        const SCALE: f64 = 0.4;
+        let size = (TILE.0 as u32, TILE.1 as u32);
+        let mut renderer = Renderer::with_samples(gpu, 4)?;
+        renderer.set_hdr(gpu, false)?;
+        RIG.load(gpu, &mut renderer)?;
+        let skeleton = RIG.skeleton();
+        let mut scene = Scene::new();
+        let mut at = Transform::at(TILE.0 * 0.55, TILE.1 - 30.0);
+        at.scale = (SCALE, SCALE);
+        let rig = add_rig(&mut scene, Pass::World, None, 1, at, &skeleton);
+        add_slots(&mut scene, &rig, &RIG.slots(), &[&RIG.skin()]);
+        scene.teleport_view(View::new((TILE.0 * 0.5, TILE.1 * 0.5), 1.0));
+        let frames = format!("{folder}/frames");
+        let mut robe = Robe::new(&skeleton, SCALE);
+        for i in 0..180u32 {
+            let t = f64::from(i) / 30.0;
+            let (mut pose, step) = guardian::pose(&skeleton, t);
+            let mut world = Transform::at(-step * SCALE, 0.0);
+            world.scale = (SCALE, SCALE);
+            robe.step(&skeleton, &mut pose, world.matrix(), 1.0 / 30.0);
+            for (node, local) in rig.bones.iter().zip(&pose.local) {
+                scene.teleport(*node, *local);
+            }
+            let mut root = at;
+            root.translation.0 -= step * SCALE;
+            scene.teleport(rig.root, root);
+            let rgba = shoot(gpu, &mut renderer, &mut scene, size)?;
+            save(&format!("{frames}/guardian-{i:03}.png"), size, rgba)?;
+        }
+        println!("{frames}/guardian-*");
         Ok(())
     }
 

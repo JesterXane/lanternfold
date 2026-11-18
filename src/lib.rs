@@ -9,6 +9,7 @@
 pub mod creatures;
 pub mod cutout;
 pub mod figure;
+pub mod guardian;
 pub mod lantern;
 pub mod map;
 pub mod movement;
