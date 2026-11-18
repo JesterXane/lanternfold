@@ -118,8 +118,8 @@ pub static WISP: LazyLock<Rig> = LazyLock::new(|| {
             rig_file!("shade-wisp"),
             vec![
                 creature_art!("shade-wisp", "head", "masters/creature/shade-wisp-head-3.png"),
-                creature_art!("shade-wisp", "tail-near", "masters/creature/lf-shade-wisp-tail-near-fill-1.png"),
-                creature_art!("shade-wisp", "tail-far", "masters/creature/lf-shade-wisp-tail-far-fill-1.png"),
+                creature_art!("shade-wisp", "tail-near", "masters/creature/lf-shade-wisp-tail-near-fill-1.png").keying_ground(),
+                creature_art!("shade-wisp", "tail-far", "masters/creature/lf-shade-wisp-tail-far-fill-1.png").keying_ground(),
             ],
         )],
     )
