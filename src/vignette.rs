@@ -444,7 +444,10 @@ const FAR_LEG: [&str; 3] = ["far-thigh", "far-shin", "far-foot"];
 /// air, left behind where they rose as the wanderer walks on.
 const EMBER_LAYER: i32 = MOTE_LAYER;
 /// The lantern's glass in its part's bone (master pixels from the lantern's pivot).
-const LANTERN_GLASS: (f64, f64) = (4.0, 73.0);
+static LANTERN_GLASS: std::sync::LazyLock<(f64, f64)> = std::sync::LazyLock::new(|| {
+    // Tallow's lantern hangs from its hook, its glass further below (the art preview).
+    if figure::tallow() { (30.0, 150.0) } else { (4.0, 73.0) }
+});
 /// The beetle's thorn light, from its body's pivot.
 const THORNS: (f64, f64) = (0.0, -230.0);
 /// Drifting motes: their layer, just in front of the playfield's characters.
@@ -881,7 +884,7 @@ pub fn build(tryout: bool) -> Built {
             &mut scene,
             lantern_bone,
             HERO_LAYER,
-            LANTERN_GLASS,
+            *LANTERN_GLASS,
             lantern_light(0.0),
         );
         scene.add(
@@ -1705,7 +1708,7 @@ impl Ctx<'_> {
         pose_rig(scene, rigs, root, &w.hero.pose);
         // The embers rise from the lantern's glass, wherever the walk has swung it.
         let bones = w.skeleton.world(&w.hero.pose, root.matrix());
-        let glass = bones[figure::RIG.index("lantern")].apply(LANTERN_GLASS);
+        let glass = bones[figure::RIG.index("lantern")].apply(*LANTERN_GLASS);
         set(scene, pc.lamp.embers, Transform::at(glass.0, glass.1));
         pc.lamp.glass = glass;
         // Blinks five times a second of scaled time while safe.

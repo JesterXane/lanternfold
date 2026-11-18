@@ -32,6 +32,53 @@ use std::sync::LazyLock;
 
 /// The ground point under the figure in the master's pixels: the rig's root.
 pub const ROOT: (f64, f64) = (380.0, 990.0);
+/// Tallow's ground point: the rig's root when [`tallow`] is on.
+pub const TALLOW_ROOT: (f64, f64) = (470.0, 970.0);
+
+/// Whether the art preview shows Tallow in the wanderer's place (`LANTERNFOLD_PREVIEW=1`; the
+/// art session, `DECISIONS.md`, 2026-11-17, rounds 7 and 11): his body and clothes rigs, cut from
+/// the owner's keeps and filled with the builder's picks, moved by the same pose and clothes.
+/// Without it the figure is the bar test's wanderer, as before.
+pub fn tallow() -> bool {
+    std::env::var("LANTERNFOLD_PREVIEW").is_ok_and(|v| v == "1")
+}
+
+/// The figure's ground point in its master's pixels: [`ROOT`], or [`TALLOW_ROOT`].
+pub fn root_point() -> (f64, f64) {
+    if tallow() { TALLOW_ROOT } else { ROOT }
+}
+
+/// Tallow's draw order, back to front: the far arm's upper half and the far leg behind the body,
+/// the head, then the staff and lantern behind the far hand that holds them, the far sleeve, the
+/// cloak's bands from the hem up, the cape over its back, the hood, and the near arm in its
+/// sleeve in front.
+pub const TALLOW_DRAW: [&str; 24] = [
+    "far-upper-arm",
+    "far-thigh",
+    "far-shin",
+    "far-foot",
+    "torso",
+    "near-thigh",
+    "near-shin",
+    "near-foot",
+    "head",
+    "staff",
+    "lantern",
+    "far-forearm",
+    "far-sleeve",
+    "cloak-hem",
+    "cloak-mid",
+    "cloak-top",
+    "cape-lower",
+    "cape-upper",
+    "hood",
+    "near-upper-arm",
+    "near-forearm",
+    "sleeve-upper",
+    "sleeve-lower",
+    "near-hand",
+];
+
 /// The first texture id its parts use.
 pub const TEXTURES: u32 = 7_300;
 
@@ -115,6 +162,9 @@ fn body_rig() -> String {
 /// here, parent before child (the skeleton's order and their textures' offsets), each with the
 /// picture it uses.
 pub static RIG: LazyLock<Rig> = LazyLock::new(|| {
+    if tallow() {
+        return tallow_rig();
+    }
     Rig::read(
         "figure",
         ROOT,
@@ -249,6 +299,171 @@ pub static RIG: LazyLock<Rig> = LazyLock::new(|| {
     .and_then(|rig| rig.with_draw(&DRAW))
     .unwrap_or_else(|e| panic!("the figure's rig: {e}"))
 });
+
+/// Tallow's rig ([`tallow`]): the parts of his body and clothes rig files, each with its picture,
+/// parent before child. The parts with hidden areas use the builder's fills, painted whole on the
+/// grey ground (keyed out); the near forearm, near foot, lantern and near hand needed none.
+fn tallow_rig() -> Rig {
+    Rig::read(
+        "figure",
+        TALLOW_ROOT,
+        TEXTURES,
+        vec![
+            RigFile::new(
+                rig_file!("tallow-body"),
+                vec![
+                    part_art!(
+                        "tallow-body",
+                        "torso",
+                        "masters/character/lf-tallow-body-torso-fill-1.png"
+                    )
+                    .keying_ground(),
+                    part_art!(
+                        "tallow-body",
+                        "head",
+                        "masters/character/lf-tallow-body-head-fill-1.png"
+                    )
+                    .keying_ground(),
+                    part_art!(
+                        "tallow-body",
+                        "near-thigh",
+                        "masters/character/lf-tallow-body-near-thigh-fill-1.png"
+                    )
+                    .keying_ground(),
+                    part_art!(
+                        "tallow-body",
+                        "near-shin",
+                        "masters/character/lf-tallow-body-near-shin-fill-1.png"
+                    )
+                    .keying_ground(),
+                    part_art!(
+                        "tallow-body",
+                        "near-foot",
+                        "masters/character/tallow-body-near-foot-1.png"
+                    ),
+                    part_art!(
+                        "tallow-body",
+                        "far-thigh",
+                        "masters/character/lf-tallow-body-far-thigh-fill-1.png"
+                    )
+                    .keying_ground(),
+                    part_art!(
+                        "tallow-body",
+                        "far-shin",
+                        "masters/character/lf-tallow-body-far-shin-fill-1.png"
+                    )
+                    .keying_ground(),
+                    part_art!(
+                        "tallow-body",
+                        "far-foot",
+                        "masters/character/lf-tallow-body-far-foot-fill-1.png"
+                    )
+                    .keying_ground(),
+                    part_art!(
+                        "tallow-body",
+                        "near-upper-arm",
+                        "masters/character/lf-tallow-body-near-upper-arm-fill-1.png"
+                    )
+                    .keying_ground(),
+                    part_art!(
+                        "tallow-body",
+                        "near-forearm",
+                        "masters/character/tallow-body-near-forearm-2.png"
+                    ),
+                    part_art!(
+                        "tallow-body",
+                        "far-upper-arm",
+                        "masters/character/lf-tallow-body-far-upper-arm-fill-1.png"
+                    )
+                    .keying_ground(),
+                    part_art!(
+                        "tallow-body",
+                        "far-forearm",
+                        "masters/character/lf-tallow-body-far-forearm-fill-1.png"
+                    )
+                    .keying_ground(),
+                    part_art!(
+                        "tallow-body",
+                        "staff",
+                        "masters/character/lf-tallow-body-staff-fill-1.png"
+                    )
+                    .keying_ground(),
+                    part_art!(
+                        "tallow-body",
+                        "lantern",
+                        "masters/character/tallow-body-lantern-1.png"
+                    ),
+                ],
+            ),
+            RigFile::new(
+                rig_file!("tallow-clothes"),
+                vec![
+                    part_art!(
+                        "tallow-clothes",
+                        "hood",
+                        "masters/character/lf-tallow-clothes-hood-fill-1.png"
+                    )
+                    .keying_ground(),
+                    part_art!(
+                        "tallow-clothes",
+                        "cape-upper",
+                        "masters/character/lf-tallow-clothes-cape-upper-fill-1.png"
+                    )
+                    .keying_ground(),
+                    part_art!(
+                        "tallow-clothes",
+                        "cape-lower",
+                        "masters/character/lf-tallow-clothes-cape-lower-fill-1.png"
+                    )
+                    .keying_ground(),
+                    part_art!(
+                        "tallow-clothes",
+                        "cloak-top",
+                        "masters/character/lf-tallow-clothes-cloak-top-fill-1.png"
+                    )
+                    .keying_ground(),
+                    part_art!(
+                        "tallow-clothes",
+                        "cloak-mid",
+                        "masters/character/lf-tallow-clothes-cloak-mid-fill-1.png"
+                    )
+                    .keying_ground(),
+                    part_art!(
+                        "tallow-clothes",
+                        "cloak-hem",
+                        "masters/character/lf-tallow-clothes-cloak-hem-fill-1.png"
+                    )
+                    .keying_ground(),
+                    part_art!(
+                        "tallow-clothes",
+                        "sleeve-upper",
+                        "masters/character/lf-tallow-clothes-sleeve-upper-fill-1.png"
+                    )
+                    .keying_ground(),
+                    part_art!(
+                        "tallow-clothes",
+                        "sleeve-lower",
+                        "masters/character/lf-tallow-clothes-sleeve-lower-fill-1.png"
+                    )
+                    .keying_ground(),
+                    part_art!(
+                        "tallow-clothes",
+                        "near-hand",
+                        "masters/character/tallow-clothes-near-hand-1.png"
+                    ),
+                    part_art!(
+                        "tallow-clothes",
+                        "far-sleeve",
+                        "masters/character/lf-tallow-clothes-far-sleeve-fill-1.png"
+                    )
+                    .keying_ground(),
+                ],
+            ),
+        ],
+    )
+    .and_then(|rig| rig.with_draw(&TALLOW_DRAW))
+    .unwrap_or_else(|e| panic!("Tallow's rig: {e}"))
+}
 
 /// How it moves this step.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -488,8 +703,9 @@ pub fn pose(skeleton: &Skeleton, motion: &Motion) -> Pose {
             )
         };
         let (hip, knee, ankle) = (part(leg.thigh), part(leg.shin), part(leg.foot));
-        let sole = ROOT.1 - ankle.1;
-        let rest = (ankle.0 - ROOT.0, ankle.1 - ROOT.1);
+        let ground = root_point();
+        let sole = ground.1 - ankle.1;
+        let rest = (ankle.0 - ground.0, ankle.1 - ground.1);
         // Rolling onto the toe lifts the ankle.
         let lifted = if p < g.stance {
             60.0 * roll.max(0.0)
@@ -676,10 +892,17 @@ impl Clothes {
                 ]
             })
             .collect();
+        // Where each chain ends in the master's pixels: the hem's, the cape's, the hood's and the
+        // lantern's lowest or farthest point, the wanderer's or Tallow's.
+        let [hem, cape, hood, lantern] = if tallow() {
+            [(470.0, 872.0), (330.0, 790.0), (380.0, 220.0), (655.0, 322.0)]
+        } else {
+            [(355.0, 872.0), (262.0, 846.0), (300.0, 90.0), (452.0, 706.0)]
+        };
         let chains = vec![
             chain(
                 &["cloak-mid", "cloak-hem"],
-                (355.0, 872.0),
+                hem,
                 Settings {
                     stiffness: 0.06,
                     damping: 0.1,
@@ -690,7 +913,7 @@ impl Clothes {
             .with_colliders(knees),
             chain(
                 &["cape-upper", "cape-lower"],
-                (262.0, 846.0),
+                cape,
                 Settings {
                     stiffness: 0.06,
                     damping: 0.1,
@@ -700,7 +923,7 @@ impl Clothes {
             ),
             chain(
                 &["hood"],
-                (300.0, 90.0),
+                hood,
                 Settings {
                     stiffness: 0.5,
                     damping: 0.2,
@@ -710,7 +933,7 @@ impl Clothes {
             ),
             chain(
                 &["lantern"],
-                (452.0, 706.0),
+                lantern,
                 Settings {
                     stiffness: 0.03,
                     damping: 0.1,
