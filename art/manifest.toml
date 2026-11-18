@@ -18,9 +18,9 @@ id = "tallow"
 class = "character"
 purpose = "Tallow, the wanderer: the player"
 source = "Design doc, Abilities and Combat; every room"
-recipes = ["lf-tallow-cloak"]
-masters = ["masters/character/lf-tallow-cloak-1.png"]
-rig = "rigs/tallow.rig.toml"
+recipes = ["lf-tallow-cloak", "lf-tallow-dressed", "lf-tallow-body"]
+masters = ["masters/character/lf-tallow-cloak-1.png", "masters/character/lf-tallow-dressed-1.png", "masters/character/lf-tallow-body-1.png"]
+rig = ["rigs/tallow-body.rig.toml", "rigs/tallow-clothes.rig.toml"]
 motions = ["idle", "run", "jump", "fall", "land", "double-jump", "wall-cling", "wall-jump", "dash", "glide", "swing-forward", "swing-up", "swing-down", "pogo", "charged-swing", "lantern-throw", "light-slam", "flare", "hurt", "defeat", "rest-at-shrine", "relight-lamp"]
 size = [56, 120]
 scale = 0.14
@@ -29,7 +29,7 @@ depth = 0
 pivot = [0.5, 1.0]
 states = ["rest"]
 status = "kept"
-notes = "The hooded cloak, take 2 (art round 5). Next: his rig file, cut and fills. ASK: whether the glide's spread cloak and the double jump's paper burst are painted parts or code."
+notes = "The hooded cloak, take 2 (art round 5); his cape repainted hanging (round 10) and his base body (round 11). Rigged as the bar test's wanderer: tallow-body (14 parts) and tallow-clothes (10 parts, cloth bands), cut, every hidden area filled (the builder's picks, lf-tallow-*-fill-1). Next: seen in motion in the preview. ASK: whether the glide's spread cloak and the double jump's paper burst are painted parts or code."
 
 [[asset]]
 id = "guardian"

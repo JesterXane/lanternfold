@@ -1,0 +1,41 @@
+format = 1
+asset = "tallow-body-far-upper-arm"
+recipe_hash = "678aa639a24f3a0f"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "tallow-body-far-upper-arm-1.png"
+sha256 = "c4c0ae619ecdf5ae36d10192d675d40d39b5824d0e8d8689cadaab297f676c71"
+from = "masters/character/lf-tallow-body-1.png"
+from_sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+rig = "tallow-body"
+part = "far-upper-arm"
+crop = [469, 352, 104, 211]
+scale = 4
+outline = [[485, 368], [542, 368], [557, 520], [547, 547], [515, 547], [490, 460]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "tallow-body-far-upper-arm-1.png"
+sha256 = "c4c0ae619ecdf5ae36d10192d675d40d39b5824d0e8d8689cadaab297f676c71"
+from = "masters/character/lf-tallow-body-1.png"
+from_sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+rig = "tallow-body"
+part = "far-upper-arm"
+crop = [469, 352, 104, 211]
+scale = 4
+outline = [[485, 368], [542, 368], [557, 520], [547, 547], [515, 547], [490, 460]]
+extend = []

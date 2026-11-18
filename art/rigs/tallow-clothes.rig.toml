@@ -1,0 +1,72 @@
+# Tallow's clothes (DECISIONS.md, 2026-11-17, "The art session", rounds 7 and 10): cut from the
+# owner's keep of his cape-hanging picture, painted over the base body in the same pose, and hung
+# on bones of the body's rig (parents named here are tallow-body's: head, torso, near-upper-arm,
+# near-forearm, far-forearm). The cape and the cloak are bands on bone chains that the engine's
+# secondary motion swings; each lower band runs up under the one above, so a bend shows painted
+# cloth. The cape drapes over the cloak's back. Outlines and pivots are in the master's pixels
+# (1024 by 1024); parts are listed front to back. The staff and lantern are the body's.
+format = 1
+id = "tallow-clothes"
+master = "masters/character/lf-tallow-dressed-1.png"
+master_sha256 = "0592f50ba35373691889ebe41319ac802ade7578e1b1967900b6efbe6860dcad"
+class = "character"
+
+[[part]]
+id = "near-hand"
+parent = "near-forearm"
+pivot = [478, 715]
+outline = [[451, 708], [502, 708], [510, 740], [496, 757], [463, 754], [451, 735]]
+
+[[part]]
+id = "sleeve-lower"
+parent = "near-forearm"
+pivot = [480, 550]
+outline = [[446, 538], [514, 538], [518, 732], [448, 732]]
+
+[[part]]
+id = "sleeve-upper"
+parent = "near-upper-arm"
+pivot = [470, 390]
+outline = [[453, 372], [507, 372], [514, 562], [448, 562]]
+
+[[part]]
+id = "hood"
+parent = "head"
+pivot = [470, 370]
+outline = [[363, 210], [410, 193], [480, 190], [537, 203], [568, 215], [575, 260], [572, 330], [560, 350], [552, 368], [542, 388], [450, 392], [400, 372], [368, 342], [360, 270]]
+
+[[part]]
+id = "cape-upper"
+parent = "torso"
+pivot = [420, 360]
+outline = [[378, 332], [467, 338], [457, 562], [358, 562], [366, 440]]
+
+[[part]]
+id = "cape-lower"
+parent = "cape-upper"
+pivot = [410, 550]
+outline = [[358, 538], [457, 538], [452, 788], [314, 795], [333, 660]]
+
+[[part]]
+id = "cloak-top"
+parent = "torso"
+pivot = [490, 380]
+outline = [[443, 356], [542, 356], [557, 400], [572, 490], [582, 562], [438, 562]]
+
+[[part]]
+id = "cloak-mid"
+parent = "cloak-top"
+pivot = [490, 545]
+outline = [[438, 538], [584, 538], [588, 742], [438, 742]]
+
+[[part]]
+id = "cloak-hem"
+parent = "cloak-mid"
+pivot = [480, 705]
+outline = [[438, 718], [588, 718], [590, 842], [582, 872], [358, 872], [348, 820], [358, 778], [438, 778]]
+
+[[part]]
+id = "far-sleeve"
+parent = "far-forearm"
+pivot = [560, 515]
+outline = [[548, 503], [604, 508], [607, 567], [553, 567]]

@@ -1,0 +1,41 @@
+format = 1
+asset = "tallow-body-near-shin"
+recipe_hash = "678aa639a24f3a0f"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "tallow-body-near-shin-1.png"
+sha256 = "99c8f3162441ebfb720dbd7360d07f1fa4a257ed0bc5a6a2ac2aecb60c5febc7"
+from = "masters/character/lf-tallow-body-1.png"
+from_sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+rig = "tallow-body"
+part = "near-shin"
+crop = [397, 764, 106, 144]
+scale = 7
+outline = [[413, 780], [487, 780], [478, 892], [413, 892]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "tallow-body-near-shin-1.png"
+sha256 = "99c8f3162441ebfb720dbd7360d07f1fa4a257ed0bc5a6a2ac2aecb60c5febc7"
+from = "masters/character/lf-tallow-body-1.png"
+from_sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+rig = "tallow-body"
+part = "near-shin"
+crop = [397, 764, 106, 144]
+scale = 7
+outline = [[413, 780], [487, 780], [478, 892], [413, 892]]
+extend = []

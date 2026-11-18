@@ -1,0 +1,41 @@
+format = 1
+asset = "tallow-body-near-thigh"
+recipe_hash = "678aa639a24f3a0f"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "tallow-body-near-thigh-1.png"
+sha256 = "dbea912fa8b290a6ad6a7d0a3c917dcf2f554cc317e471fc8f159e3c4b6902b5"
+from = "masters/character/lf-tallow-body-1.png"
+from_sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+rig = "tallow-body"
+part = "near-thigh"
+crop = [394, 596, 114, 235]
+scale = 4
+outline = [[410, 612], [492, 612], [490, 800], [435, 815], [416, 740]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "tallow-body-near-thigh-2.png"
+sha256 = "bd16186369dbfdc05fdb2eebfb207e02e6373b4166ece5808bf23bae05ab6c1e"
+from = "masters/character/lf-tallow-body-1.png"
+from_sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+rig = "tallow-body"
+part = "near-thigh"
+crop = [394, 596, 114, 235]
+scale = 4
+outline = [[410, 612], [492, 612], [490, 800], [435, 815], [416, 740]]
+extend = []

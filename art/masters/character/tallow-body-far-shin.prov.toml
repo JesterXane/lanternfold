@@ -1,0 +1,41 @@
+format = 1
+asset = "tallow-body-far-shin"
+recipe_hash = "678aa639a24f3a0f"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "tallow-body-far-shin-1.png"
+sha256 = "94fba33270bc7e5b3282cf0dee1e135bcd9c20dd4f17cf2096948edc0de1b606"
+from = "masters/character/lf-tallow-body-1.png"
+from_sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+rig = "tallow-body"
+part = "far-shin"
+crop = [457, 774, 91, 134]
+scale = 7
+outline = [[473, 790], [542, 790], [537, 892], [476, 892]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "tallow-body-far-shin-1.png"
+sha256 = "94fba33270bc7e5b3282cf0dee1e135bcd9c20dd4f17cf2096948edc0de1b606"
+from = "masters/character/lf-tallow-body-1.png"
+from_sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+rig = "tallow-body"
+part = "far-shin"
+crop = [457, 774, 91, 134]
+scale = 7
+outline = [[473, 790], [542, 790], [537, 892], [476, 892]]
+extend = []

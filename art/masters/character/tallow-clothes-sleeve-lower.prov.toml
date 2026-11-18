@@ -1,0 +1,41 @@
+format = 1
+asset = "tallow-clothes-sleeve-lower"
+recipe_hash = "9d6f7d4c4ec1b02c"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "tallow-clothes-sleeve-lower-1.png"
+sha256 = "e0ac6cc2e98aa63f029045d22d0aedc691c6afeb25fb4e9c7251c2c3dbffa796"
+from = "masters/character/lf-tallow-dressed-1.png"
+from_sha256 = "0592f50ba35373691889ebe41319ac802ade7578e1b1967900b6efbe6860dcad"
+rig = "tallow-clothes"
+part = "sleeve-lower"
+crop = [430, 522, 104, 226]
+scale = 4
+outline = [[446, 538], [514, 538], [518, 732], [448, 732]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "tallow-clothes-sleeve-lower-1.png"
+sha256 = "e0ac6cc2e98aa63f029045d22d0aedc691c6afeb25fb4e9c7251c2c3dbffa796"
+from = "masters/character/lf-tallow-dressed-1.png"
+from_sha256 = "0592f50ba35373691889ebe41319ac802ade7578e1b1967900b6efbe6860dcad"
+rig = "tallow-clothes"
+part = "sleeve-lower"
+crop = [430, 522, 104, 226]
+scale = 4
+outline = [[446, 538], [514, 538], [518, 732], [448, 732]]
+extend = []

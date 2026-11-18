@@ -1,0 +1,41 @@
+format = 1
+asset = "tallow-clothes-hood"
+recipe_hash = "9d6f7d4c4ec1b02c"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "tallow-clothes-hood-1.png"
+sha256 = "c2ff08475876c8ebf3ae9bddc0f82d9e699f104274397559ac1efbfc28e14e14"
+from = "masters/character/lf-tallow-dressed-1.png"
+from_sha256 = "0592f50ba35373691889ebe41319ac802ade7578e1b1967900b6efbe6860dcad"
+rig = "tallow-clothes"
+part = "hood"
+crop = [348, 174, 225, 234]
+scale = 4
+outline = [[363, 210], [410, 193], [480, 190], [537, 203], [557, 240], [552, 257], [537, 270], [532, 340], [552, 368], [542, 388], [450, 392], [400, 372], [368, 342], [360, 270]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "tallow-clothes-hood-2.png"
+sha256 = "36abee47cd48ac15e2864a24d8aa6be4fe566e53e731f1088a54cf27f737129f"
+from = "masters/character/lf-tallow-dressed-1.png"
+from_sha256 = "0592f50ba35373691889ebe41319ac802ade7578e1b1967900b6efbe6860dcad"
+rig = "tallow-clothes"
+part = "hood"
+crop = [348, 174, 230, 234]
+scale = 4
+outline = [[363, 210], [410, 193], [480, 190], [537, 203], [568, 215], [575, 260], [572, 330], [560, 350], [552, 368], [542, 388], [450, 392], [400, 372], [368, 342], [360, 270]]
+extend = []

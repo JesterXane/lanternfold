@@ -1,0 +1,41 @@
+format = 1
+asset = "tallow-body-far-foot"
+recipe_hash = "678aa639a24f3a0f"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "tallow-body-far-foot-1.png"
+sha256 = "15a1db2ba2131e09b7147e7d561573ba98a5dfe90d51dc51aba79983b7d29b6c"
+from = "masters/character/lf-tallow-body-1.png"
+from_sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+rig = "tallow-body"
+part = "far-foot"
+crop = [456, 846, 149, 120]
+scale = 6
+outline = [[470, 862], [537, 862], [590, 910], [592, 950], [473, 950]]
+extend = []
+
+[[event]]
+kind = "cut"
+actor = "tool"
+date = "2026-11-18"
+master = "tallow-body-far-foot-1.png"
+sha256 = "15a1db2ba2131e09b7147e7d561573ba98a5dfe90d51dc51aba79983b7d29b6c"
+from = "masters/character/lf-tallow-body-1.png"
+from_sha256 = "fed0c36a0563eefd32b713c7919cb9665a878b3757e0a960df892c72401b88ec"
+rig = "tallow-body"
+part = "far-foot"
+crop = [456, 846, 149, 120]
+scale = 6
+outline = [[470, 862], [537, 862], [590, 910], [592, 950], [473, 950]]
+extend = []
