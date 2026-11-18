@@ -1,0 +1,7 @@
+# The robed guardian repainted with his far arm down (DECISIONS.md, 2026-11-18, "The art session",
+# round 14). The owner keeps the one his robe and hood are cut from.
+format = 1
+id = "guardian-dressed"
+title = "The guardian, robed, far arm down: keep one (his robe and hood are cut from it)"
+per_recipe = 4
+recipes = ["lf-guardian-dressed"]
