@@ -309,10 +309,10 @@ layer = "playfield"
 depth = 0
 pivot = [0.5, 0.5]
 status = "planned"
-recipes = ["lf-ember", "lf-oil-flask", "lf-glass-fragment", "lf-health-charm", "lf-oil-vessel"]
-masters = ["masters/pickup/lf-ember-1.png", "masters/pickup/lf-oil-flask-1.png", "masters/pickup/lf-glass-fragment-1.png", "masters/pickup/lf-health-charm-1.png", "masters/pickup/lf-oil-vessel-1.png"]
+recipes = ["lf-ember", "lf-oil-flask", "lf-glass-fragment", "lf-health-charm", "lf-oil-vessel", "lf-staff-charm"]
+masters = ["masters/pickup/lf-ember-1.png", "masters/pickup/lf-oil-flask-1.png", "masters/pickup/lf-glass-fragment-1.png", "masters/pickup/lf-health-charm-1.png", "masters/pickup/lf-oil-vessel-1.png", "masters/pickup/lf-staff-charm-1.png"]
 status = "kept"
-notes = "Folded-paper charms (round 23). Kept: the ember core lf-ember-1 (round 21; code sparks and glow), the oil droplet lf-oil-flask-1 and the paper star lf-glass-fragment-1 (round 24). The health heart lf-health-charm-1 and the paper lantern-jar lf-oil-vessel-1 (round 25). ASK: the staff upgrade's look; sizes."
+notes = "Folded-paper charms (round 23). Kept: the ember core lf-ember-1 (round 21; code sparks and glow), the oil droplet lf-oil-flask-1 and the paper star lf-glass-fragment-1 (round 24). The health heart lf-health-charm-1 and the paper lantern-jar lf-oil-vessel-1 (round 25). The staff upgrade is a paper charm for the staff, lf-staff-charm-1 (rounds 26 and 29). ASK: sizes."
 
 [[asset]]
 id = "dropped-remains"
@@ -407,6 +407,7 @@ purpose = "Health hearts (full, empty), the oil gauge in a little lantern icon, 
 source = "Design doc, Look (HUD)"
 layer = "screen"
 states = ["mask-full", "mask-empty"]
+recipes = ["lf-hud-heart", "lf-hud-lantern"]
 size = "hearts about 48 px tall at 1080p, the lantern gauge about 96 px; painted at 4x"
 status = "planned"
 notes = "Health masks are folded-paper hearts in the kept health charm's teal paper (art round 26); empty is the same heart unfolded flat, uncoloured (round 27). The ember count uses lf-ember-1 and IM Fell English numbers."
@@ -418,6 +419,7 @@ purpose = "Pause screen panels: resume, return to title, quit; inventory and wic
 source = "Design doc, Look (Pause)"
 layer = "screen"
 status = "planned"
+recipes = ["lf-pause-tab"]
 notes = "An open storybook spread with tabs on the page edge for Inventory, Wicks, Album and Settings; text in IM Fell English; paper edges by code (art round 27)."
 
 [[asset]]
@@ -425,6 +427,8 @@ id = "title"
 class = "interface"
 purpose = "A painted title page, the painted logotype, a painted cursor, painted button prompts"
 source = "Art rounds 26 and 27"
+recipes = ["lf-title-page", "lf-logo", "lf-cursor", "lf-button-key", "lf-button-key-wide", "lf-button-pad", "lf-button-shoulder"]
+masters = ["masters/interface/lf-title-page-1.png", "masters/interface/lf-logo-1.png", "masters/interface/lf-button-key-1.png", "masters/interface/lf-button-key-2.png", "masters/interface/lf-button-key-wide-1.png", "masters/interface/lf-button-pad-1.png", "masters/interface/lf-button-pad-2.png", "masters/interface/lf-button-shoulder-1.png"]
 layer = "screen"
 status = "planned"
 notes = "The logotype \"lanternfold\" is hand-lettered ink and watercolour (round 26). The typeface is IM Fell English (SIL OFL), downloaded, not painted. Button prompts are painted blank paper keys and buttons; the glyph on each is set in IM Fell by code, since the model letters poorly."

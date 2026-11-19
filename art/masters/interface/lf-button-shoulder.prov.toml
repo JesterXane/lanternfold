@@ -1,0 +1,548 @@
+format = 1
+asset = "lf-button-shoulder"
+recipe_hash = "2fab8a4be00968c5"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-19"
+variant = 0
+file = "v000.png"
+sha256 = "f8794f1f4cfab73f2e786ab5c9b63ade903e9f238a9873599a1119724e40ee55"
+seed = "12907195428475795083"
+gpu_seconds = 21.393
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, 2D game art, a single blank long rounded game controller shoulder bumper button made of stiff folded cream paper, seen from the front, its face plain and empty, a clear chunky silhouette that reads at a small size, flat watercolour colour on the paper, fine ink edges, centred, small in the frame, one single object alone, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, watermark, frame, signature, cropped, background scenery, people, hands, ground, grass, drop shadow, paper border, white border, cream square, card, glow halo, light rays, sparkles, paper crane, origami bird, origami animal, second object, lettering, letters, numbers, symbols, writing, text, controller, gamepad, multiple buttons"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1344
+height = 768
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-19"
+variant = 1
+file = "v001.png"
+sha256 = "7d1356ceed2de86679cd9b7e851e44fc2cb079530dd8e3590be2693a8f9ce76d"
+seed = "11653222744720338950"
+gpu_seconds = 17.681
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, 2D game art, a single blank long rounded game controller shoulder bumper button made of stiff folded cream paper, seen from the front, its face plain and empty, a clear chunky silhouette that reads at a small size, flat watercolour colour on the paper, fine ink edges, centred, small in the frame, one single object alone, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, watermark, frame, signature, cropped, background scenery, people, hands, ground, grass, drop shadow, paper border, white border, cream square, card, glow halo, light rays, sparkles, paper crane, origami bird, origami animal, second object, lettering, letters, numbers, symbols, writing, text, controller, gamepad, multiple buttons"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1344
+height = 768
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-19"
+variant = 2
+file = "v002.png"
+sha256 = "0fe872283ee6ccc16ad1e8fd08be24174058dcae4c9e4c6a954d5f1b4a26e7c6"
+seed = "2481636061196760522"
+gpu_seconds = 17.627
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, 2D game art, a single blank long rounded game controller shoulder bumper button made of stiff folded cream paper, seen from the front, its face plain and empty, a clear chunky silhouette that reads at a small size, flat watercolour colour on the paper, fine ink edges, centred, small in the frame, one single object alone, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, watermark, frame, signature, cropped, background scenery, people, hands, ground, grass, drop shadow, paper border, white border, cream square, card, glow halo, light rays, sparkles, paper crane, origami bird, origami animal, second object, lettering, letters, numbers, symbols, writing, text, controller, gamepad, multiple buttons"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1344
+height = 768
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-19"
+variant = 3
+file = "v003.png"
+sha256 = "4b669fb5440f3c26624371fde697670d6a4c57f65580027629ac05992c9fefea"
+seed = "10965733401164440880"
+gpu_seconds = 17.616
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, 2D game art, a single blank long rounded game controller shoulder bumper button made of stiff folded cream paper, seen from the front, its face plain and empty, a clear chunky silhouette that reads at a small size, flat watercolour colour on the paper, fine ink edges, centred, small in the frame, one single object alone, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, watermark, frame, signature, cropped, background scenery, people, hands, ground, grass, drop shadow, paper border, white border, cream square, card, glow halo, light rays, sparkles, paper crane, origami bird, origami animal, second object, lettering, letters, numbers, symbols, writing, text, controller, gamepad, multiple buttons"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1344
+height = 768
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 0
+file = "v000.png"
+sha256 = "f8794f1f4cfab73f2e786ab5c9b63ade903e9f238a9873599a1119724e40ee55"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 30641598.0
+lightness_low = 0.19568030585406632
+lightness_high = 0.9552815780394907
+chroma_high = 0.12839180428569835
+pure_black = 0.0
+pure_white = 0.0
+share_within = 0.9744527684228479
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 0
+file = "v000.png"
+sha256 = "f8794f1f4cfab73f2e786ab5c9b63ade903e9f238a9873599a1119724e40ee55"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.6340772493395375
+masters_hash = "7bee94d3f467ae30"
+nearest = "bt-ink-sky-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 0
+file = "v000.png"
+sha256 = "f8794f1f4cfab73f2e786ab5c9b63ade903e9f238a9873599a1119724e40ee55"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.012568567735925521
+compared = 0.9731305226149704
+lightness = 0.04493133306208759
+distance = 0.10611849774889186
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 0
+file = "v000.png"
+sha256 = "f8794f1f4cfab73f2e786ab5c9b63ade903e9f238a9873599a1119724e40ee55"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 120612.0
+box_width = 285.0
+box_height = 549.0
+fill = 0.770856102003643
+feet_line = 655.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1344 by 768", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 0
+file = "v000.png"
+sha256 = "f8794f1f4cfab73f2e786ab5c9b63ade903e9f238a9873599a1119724e40ee55"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.8468368479467259
+cast_hash = "ed03fc27838a9ebb"
+nearest = "lf-tallow-body-near-upper-arm-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 0
+file = "v000.png"
+sha256 = "f8794f1f4cfab73f2e786ab5c9b63ade903e9f238a9873599a1119724e40ee55"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.7708499806052064
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 1
+file = "v001.png"
+sha256 = "7d1356ceed2de86679cd9b7e851e44fc2cb079530dd8e3590be2693a8f9ce76d"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 29219362.0
+lightness_low = 0.11935300583353516
+lightness_high = 0.9808228103818072
+chroma_high = 0.05639831657580937
+pure_black = 0.0013254909535670217
+pure_white = 8.692866052311477e-6
+share_within = 0.9951666980271506
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 1
+file = "v001.png"
+sha256 = "7d1356ceed2de86679cd9b7e851e44fc2cb079530dd8e3590be2693a8f9ce76d"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.6340634603121368
+masters_hash = "7bee94d3f467ae30"
+nearest = "bt-ink-sky-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 1
+file = "v001.png"
+sha256 = "7d1356ceed2de86679cd9b7e851e44fc2cb079530dd8e3590be2693a8f9ce76d"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.011820586637038824
+compared = 0.9995917658299314
+lightness = 0.0686187463685882
+distance = 0.2870570897885619
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 1
+file = "v001.png"
+sha256 = "7d1356ceed2de86679cd9b7e851e44fc2cb079530dd8e3590be2693a8f9ce76d"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 115006.0
+box_width = 229.0
+box_height = 553.0
+fill = 0.9081548046779377
+feet_line = 656.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1344 by 768", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 1
+file = "v001.png"
+sha256 = "7d1356ceed2de86679cd9b7e851e44fc2cb079530dd8e3590be2693a8f9ce76d"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.8901234567901235
+cast_hash = "ed03fc27838a9ebb"
+nearest = "bt-wanderer-clothes-lantern-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 1
+file = "v001.png"
+sha256 = "7d1356ceed2de86679cd9b7e851e44fc2cb079530dd8e3590be2693a8f9ce76d"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.815350815312403
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 2
+file = "v002.png"
+sha256 = "0fe872283ee6ccc16ad1e8fd08be24174058dcae4c9e4c6a954d5f1b4a26e7c6"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 21605351.0
+lightness_low = 0.13076214226021832
+lightness_high = 0.9526362055075485
+chroma_high = 0.12356126701951177
+pure_black = 0.0001645888557885498
+pure_white = 0.0
+share_within = 0.9548642371049654
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 2
+file = "v002.png"
+sha256 = "0fe872283ee6ccc16ad1e8fd08be24174058dcae4c9e4c6a954d5f1b4a26e7c6"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.6202284489554226
+masters_hash = "7bee94d3f467ae30"
+nearest = "bt-ink-sky-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 2
+file = "v002.png"
+sha256 = "0fe872283ee6ccc16ad1e8fd08be24174058dcae4c9e4c6a954d5f1b4a26e7c6"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.030525076866374446
+compared = 0.9976163941137671
+lightness = 0.053475177552442875
+distance = 0.12207598905040797
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 2
+file = "v002.png"
+sha256 = "0fe872283ee6ccc16ad1e8fd08be24174058dcae4c9e4c6a954d5f1b4a26e7c6"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 85083.0
+box_width = 321.0
+box_height = 546.0
+fill = 0.48545068638526584
+feet_line = 671.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1344 by 768", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 2
+file = "v002.png"
+sha256 = "0fe872283ee6ccc16ad1e8fd08be24174058dcae4c9e4c6a954d5f1b4a26e7c6"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.5892537313432836
+cast_hash = "ed03fc27838a9ebb"
+nearest = "guardian-clothes-lining-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 2
+file = "v002.png"
+sha256 = "0fe872283ee6ccc16ad1e8fd08be24174058dcae4c9e4c6a954d5f1b4a26e7c6"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6463898043177817
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 3
+file = "v003.png"
+sha256 = "4b669fb5440f3c26624371fde697670d6a4c57f65580027629ac05992c9fefea"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 9816019.0
+lightness_low = 0.12707687146365484
+lightness_high = 0.9673162620827663
+chroma_high = 0.11516370942870988
+pure_black = 0.00010330053354623702
+pure_white = 0.0
+share_within = 0.9764733544219912
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 3
+file = "v003.png"
+sha256 = "4b669fb5440f3c26624371fde697670d6a4c57f65580027629ac05992c9fefea"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.6504264844817301
+masters_hash = "7bee94d3f467ae30"
+nearest = "bt-ink-sky-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 3
+file = "v003.png"
+sha256 = "4b669fb5440f3c26624371fde697670d6a4c57f65580027629ac05992c9fefea"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.045978007988778345
+compared = 0.9994394233815843
+lightness = 0.162326477831733
+distance = 0.18543190907487928
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 3
+file = "v003.png"
+sha256 = "4b669fb5440f3c26624371fde697670d6a4c57f65580027629ac05992c9fefea"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 38620.0
+box_width = 297.0
+box_height = 358.0
+fill = 0.3632225419934917
+feet_line = 571.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1344 by 768", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 3
+file = "v003.png"
+sha256 = "4b669fb5440f3c26624371fde697670d6a4c57f65580027629ac05992c9fefea"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.4606879606879607
+cast_hash = "ed03fc27838a9ebb"
+nearest = "guardian-clothes-far-sleeve-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 3
+file = "v003.png"
+sha256 = "4b669fb5440f3c26624371fde697670d6a4c57f65580027629ac05992c9fefea"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.7502804232946908
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-19"
+variant = 0
+tile = 22
+sheet = "round-28"
+
+[[event]]
+kind = "selected"
+actor = "owner"
+date = "2026-11-19"
+variant = 0
+sheet = "round-28"
+master = "lf-button-shoulder-1.png"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-19"
+variant = 1
+tile = 23
+sheet = "round-28"
+
+[[event]]
+kind = "rejected"
+actor = "owner"
+date = "2026-11-19"
+variant = 1
+sheet = "round-28"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-19"
+variant = 2
+tile = 24
+sheet = "round-28"
+
+[[event]]
+kind = "rejected"
+actor = "owner"
+date = "2026-11-19"
+variant = 2
+sheet = "round-28"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-19"
+variant = 3
+tile = 25
+sheet = "round-28"
+
+[[event]]
+kind = "rejected"
+actor = "owner"
+date = "2026-11-19"
+variant = 3
+sheet = "round-28"
