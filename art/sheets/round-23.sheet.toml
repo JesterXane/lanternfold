@@ -1,0 +1,7 @@
+# The art session's round 23 (DECISIONS.md, 2026-11-18, "The art session", round 23): the pickups
+# again, as folded-paper charms. The owner keeps.
+format = 1
+id = "round-23"
+title = "lanternfold: the pickups as folded-paper charms"
+per_recipe = 5
+recipes = ["lf-lost-page", "lf-oil-flask", "lf-health-charm", "lf-oil-vessel", "lf-glass-fragment", "lf-dropped-lantern", "lf-wick-slow-burn", "lf-wick-ember", "lf-wick-wide-flare", "lf-wick-mentor"]
