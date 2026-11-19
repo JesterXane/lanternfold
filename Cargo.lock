@@ -568,6 +568,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "engine-testkit"
+version = "0.1.0"
+dependencies = [
+ "engine-agent",
+ "engine-audio",
+ "engine-core",
+ "engine-platform",
+ "engine-render",
+ "js-sys",
+ "png",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+]
+
+[[package]]
 name = "equivalent"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -968,6 +984,7 @@ dependencies = [
  "engine-platform",
  "engine-platformer",
  "engine-render",
+ "engine-testkit",
 ]
 
 [[package]]

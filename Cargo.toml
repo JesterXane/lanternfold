@@ -47,3 +47,8 @@ engine-platformer = { path = "../AgenticEngine/engine/platformer" }
 # Assets by name (AgenticEngine track P step 4).
 engine-assets = { path = "../AgenticEngine/engine/assets" }
 
+
+[dev-dependencies]
+# Room 1's pixel golden on WARP (AgenticEngine DECISIONS.md, 2026-11-19, "Track E step 5,
+# lanternfold's room 1 as data").
+engine-testkit = { path = "../AgenticEngine/engine/testkit" }
