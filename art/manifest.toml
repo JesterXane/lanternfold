@@ -295,8 +295,10 @@ source = "Design doc, Teaching"
 layer = "playfield"
 depth = 0
 pivot = [0.5, 0.5]
-status = "planned"
-notes = "ASK: its pickup look."
+recipes = ["lf-lost-page"]
+masters = ["masters/pickup/lf-lost-page-1.png"]
+status = "kept"
+notes = "A torn page folded small with an inked spiral glyph (rounds 22 and 23), kept round 24; the game adds glow and bob. ASK: its size."
 
 [[asset]]
 id = "pickups"
@@ -307,7 +309,10 @@ layer = "playfield"
 depth = 0
 pivot = [0.5, 0.5]
 status = "planned"
-notes = "Six pieces, one entry each once their looks are answered. Embers are both (round 17): the painted core lf-ember-1 (round 21) with code sparks and glow. ASK: the other pieces' looks."
+recipes = ["lf-ember", "lf-oil-flask", "lf-glass-fragment", "lf-health-charm", "lf-oil-vessel"]
+masters = ["masters/pickup/lf-ember-1.png", "masters/pickup/lf-oil-flask-1.png", "masters/pickup/lf-glass-fragment-1.png"]
+status = "in-progress"
+notes = "Folded-paper charms (round 23). Kept: the ember core lf-ember-1 (round 21; code sparks and glow), the oil droplet lf-oil-flask-1 and the paper star lf-glass-fragment-1 (round 24). Open: the health heart and the oil vessel (round-23 takes left unmarked). ASK: the staff upgrade's look; sizes."
 
 [[asset]]
 id = "dropped-remains"
@@ -316,8 +321,10 @@ purpose = "The oil and embers dropped where Tallow fell"
 source = "Design doc, Combat (its look is Open)"
 layer = "playfield"
 depth = 0
-status = "planned"
-notes = "ASK: its look."
+recipes = ["lf-dropped-lantern"]
+masters = ["masters/pickup/lf-dropped-lantern-1.png"]
+status = "kept"
+notes = "Tallow's crumpled paper lantern tipped over with embers beside it (round 23), kept round 24."
 
 [[asset]]
 id = "wicks"
@@ -325,7 +332,8 @@ class = "pickup"
 purpose = "Slow Burn, Ember Wick, Wide Flare, Mentor's Flame: an icon each, and a world object where found"
 source = "Design doc, NPCs, upgrades and quests"
 status = "planned"
-notes = "Four icons, plus up to three world objects. ASK: their look."
+recipes = ["lf-wick-slow-burn", "lf-wick-ember", "lf-wick-wide-flare", "lf-wick-mentor"]
+notes = "Four icons, plus up to three world objects. Paper twists (round 23); the round-23 takes were left unmarked. ASK: their look again."
 
 [[asset]]
 id = "spore-vent"
