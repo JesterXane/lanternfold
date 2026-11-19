@@ -7,14 +7,15 @@ class = "pickup"
 place = "dusk-forest"
 route = "model"
 brief = "Mentor's Flame: a little folded paper candle. Each take a different one."
-seed = 14001
+# Round 24: the owner left the round-23 takes unmarked and asked for new takes of the same idea.
+seed = 14601
 gpu_seconds = 60
 
 [model]
 workflow = "templates/flux2-klein-base-4b-cutout.api.json"
 workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
-prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game art, a short stout candle folded from honey-coloured paper with a tiny paper wick and a folded drip down its side, a small bold whimsical origami charm made of folded paper, crisp simple folds, a clear chunky silhouette that reads at a small size, flat watercolour colour on the paper, fine ink edges, centred, small in the frame, isolated on a plain flat light grey background, no ground, no shadow"
-negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, hands, ground, grass, puddle, drop shadow, paper border, white border, glow halo, light rays, sparkles, wax, flame, fire, metal, realistic, multiple candles"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game art, a short stout candle folded from honey-coloured paper with a tiny paper wick and a folded drip down its side, a small bold whimsical origami charm made of folded paper, crisp simple folds, a clear chunky silhouette that reads at a small size, one single object alone, flat watercolour colour on the paper, fine ink edges, centred, small in the frame, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, hands, ground, grass, puddle, drop shadow, paper border, white border, glow halo, light rays, sparkles, wax, flame, fire, metal, realistic, multiple candles, paper crane, origami bird, origami animal, snail, second object, flame, fire, candle flame"
 width = 1024
 height = 1024
 
