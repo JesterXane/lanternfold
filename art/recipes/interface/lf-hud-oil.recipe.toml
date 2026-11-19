@@ -1,0 +1,29 @@
+# The HUD oil gauge: the kept oil droplet (lf-oil-flask-1) as a larger icon, its body pale and even so
+# code can fill it amber from the bottom (DECISIONS.md, 2026-11-19, "The art session", round 30). About
+# 96 px tall at 1080p, painted at 4x. The owner keeps.
+format = 1
+id = "lf-hud-oil"
+kind = "image"
+class = "interface"
+place = "dusk-forest"
+route = "model"
+brief = "The HUD oil gauge: the kept paper oil droplet as an icon, its body pale cream so code can fill it. Each take a different one."
+seed = 16201
+gpu_seconds = 60
+
+[model]
+workflow = "templates/flux2-klein-base-4b-edit-cutout.api.json"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+reference = "6805d406bcfb68ff473fd11fcb75ce9c67160c90676a6d42cdeb979501f73d36"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, 2D game art, the same folded paper oil droplet shape and folds, simplified into a small game icon, a bolder ink outline, its paper pale even cream with only faint amber at the very tip, front view, centred, small in the frame, one single object alone, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, watermark, frame, signature, cropped, background scenery, people, hands, ground, grass, drop shadow, paper border, white border, cream square, card, glow halo, light rays, sparkles, paper crane, origami bird, origami animal, second object, lettering, letters, numbers, symbols, writing, text, multiple drops, glass, bottle, metal, realistic"
+width = 1024
+height = 1024
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }
+reference = { node = "90", input = "image" }

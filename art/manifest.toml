@@ -403,14 +403,14 @@ notes = "Shows the pictured pages; ASK: its frame's look."
 [[asset]]
 id = "hud"
 class = "interface"
-purpose = "Health hearts (full, empty), the oil gauge in a little lantern icon, the ember count; top-left, hides when idle"
+purpose = "Health lanterns (full, empty), the oil gauge as a paper oil droplet, the ember count; top-left, hides when idle"
 source = "Design doc, Look (HUD)"
 layer = "screen"
 states = ["mask-full", "mask-empty"]
-recipes = ["lf-hud-heart", "lf-hud-lantern"]
-size = "hearts about 48 px tall at 1080p, the lantern gauge about 96 px; painted at 4x"
+recipes = ["lf-hud-lantern", "lf-hud-oil"]
+size = "health lanterns about 48 px tall at 1080p, the oil droplet about 96 px; painted at 4x"
 status = "planned"
-notes = "Health masks are folded-paper hearts in the kept health charm's teal paper (art round 26); empty is the same heart unfolded flat, uncoloured (round 27). The ember count uses lf-ember-1 and IM Fell English numbers."
+notes = "Health is a row of small folded-paper lanterns, a lost point an unlit, crumpled one (art round 30, replacing round 26's hearts and round 27's unfolded heart); the empty lantern is painted from the kept full one. The oil gauge is the kept oil droplet made larger; code fills it amber from the bottom (round 30). The ember count uses lf-ember-1 and IM Fell English numbers."
 
 [[asset]]
 id = "pause"
@@ -419,19 +419,18 @@ purpose = "Pause screen panels: resume, return to title, quit; inventory and wic
 source = "Design doc, Look (Pause)"
 layer = "screen"
 status = "planned"
-recipes = ["lf-pause-tab"]
-notes = "An open storybook spread with tabs on the page edge for Inventory, Wicks, Album and Settings; text in IM Fell English; paper edges by code (art round 27)."
+notes = "An open storybook spread with tabs on the page edge for Inventory, Wicks, Album and Settings; text in IM Fell English; paper edges and the tabs by code (art rounds 27 and 30). Nothing painted."
 
 [[asset]]
 id = "title"
 class = "interface"
-purpose = "A painted title page, the painted logotype, a painted cursor, painted button prompts"
+purpose = "A painted title page, the painted logotype, painted button prompts (no cursor, round 30)"
 source = "Art rounds 26 and 27"
-recipes = ["lf-title-page", "lf-logo", "lf-cursor", "lf-button-key", "lf-button-key-wide", "lf-button-pad", "lf-button-shoulder"]
+recipes = ["lf-title-page", "lf-logo", "lf-button-key", "lf-button-key-wide", "lf-button-pad", "lf-button-shoulder"]
 masters = ["masters/interface/lf-title-page-1.png", "masters/interface/lf-logo-1.png", "masters/interface/lf-button-key-1.png", "masters/interface/lf-button-key-2.png", "masters/interface/lf-button-key-wide-1.png", "masters/interface/lf-button-pad-1.png", "masters/interface/lf-button-pad-2.png", "masters/interface/lf-button-shoulder-1.png"]
 layer = "screen"
 status = "planned"
-notes = "The logotype \"lanternfold\" is hand-lettered ink and watercolour (round 26). The typeface is IM Fell English (SIL OFL), downloaded, not painted. Button prompts are painted blank paper keys and buttons; the glyph on each is set in IM Fell by code, since the model letters poorly."
+notes = "The logotype \"lanternfold\" is hand-lettered ink and watercolour (round 26), one word (round 30); lf-logo-1 reads \"Lantern fold\" and stays until a one-word take is kept. The typeface is IM Fell English (SIL OFL), downloaded, not painted. Button prompts are painted blank paper keys and buttons; the glyph on each is set in IM Fell by code, since the model letters poorly."
 
 # ---------------------------------------------------------------- environments, chapter 1, the Dusk Wood
 
