@@ -13,6 +13,7 @@ pub mod lantern;
 pub mod map;
 pub mod movement;
 pub mod paper;
+pub mod room;
 pub mod sound;
 pub mod textures;
 pub mod thorn_beetle;

@@ -91,9 +91,6 @@ const SKY_LAYER: i32 = -400;
 const FAR_LAYER: i32 = -200;
 const DISTANT_LAYER: i32 = -150;
 const MID_LAYER: i32 = -100;
-const GROUND_LAYER: i32 = 0;
-/// The mound stands just behind the floor, which overlaps its foot.
-const MOUND_LAYER: i32 = -2;
 const HERO_LAYER: i32 = 40;
 const NEAR_LAYER: i32 = 150;
 
@@ -158,42 +155,17 @@ pub fn bind(map: &mut ActionMap<Action>) {
     }
 }
 
-/// The level's solids for the engine's physics (`docs/plan.md`, step 3): walls at the start and
-/// at the end wall, and the ground (the floor, with the mound's outline read from its picture) as
-/// one ground line, a point every 8 units, so the mound's slopes are walked as slopes (lanternfold's
-/// `DECISIONS.md`, Nov 16: slopes in the engine).
+/// The level's solids for the engine's physics (`docs/plan.md`, step 3): room 1's walls, ceiling and
+/// ground line, from its data file (`crate::room`; AgenticEngine track E step 5). The ground line
+/// is the floor with the mound's outline, a point every 8 units, so its slopes are walked as slopes
+/// (lanternfold's `DECISIONS.md`, Nov 16: slopes in the engine).
 pub fn level_solids(ground: &Ground) -> engine_physics::Solids {
     with_pieces(ground, &[])
 }
 
-/// Room 1's fixed solids (the walls and the ceiling) and its ground line's points, as the physics
-/// takes them (AgenticEngine track E step 5: room 1 as data).
-pub fn static_solids(ground: &Ground) -> (Vec<SolidBox>, Vec<IVec2>) {
-    let wall = |x: f64, w: f64| SolidBox {
-        aabb: Aabb::new(IVec2::new(x as i32, -1000), IVec2::new(w as i32, 2000)),
-        layer: 1,
-        height: None,
-    };
-    let mut points = vec![IVec2::new(-400, FLOOR as i32)];
-    for x in (0..=WIDTH as i32).step_by(8) {
-        points.push(IVec2::new(x, ground.at(f64::from(x)).round() as i32));
-    }
-    points.push(IVec2::new(WIDTH as i32 + 400, FLOOR as i32));
-    // The ceiling, just above the view: nothing is climbed out of the room over its top.
-    let ceiling = SolidBox {
-        aabb: Aabb::new(
-            IVec2::new(-400, CEILING as i32 - 1000),
-            IVec2::new(WIDTH as i32 + 800, 1000),
-        ),
-        layer: 1,
-        height: None,
-    };
-    (vec![wall(-200.0, 200.0), wall(END, 400.0), ceiling], points)
-}
-
 /// The level's solids with `pieces` (boxes: unfolded paper, shut doors) among them.
-pub fn with_pieces(ground: &Ground, pieces: &[lantern::Rect]) -> engine_physics::Solids {
-    let (mut boxes, points) = static_solids(ground);
+pub fn with_pieces(_ground: &Ground, pieces: &[lantern::Rect]) -> engine_physics::Solids {
+    let (mut boxes, points) = crate::room::static_solids();
     boxes.extend(pieces.iter().map(|r| SolidBox {
         aabb: Aabb::new(
             IVec2::new(r.x.round() as i32, r.y.round() as i32),
@@ -206,7 +178,7 @@ pub fn with_pieces(ground: &Ground, pieces: &[lantern::Rect]) -> engine_physics:
 }
 
 /// Whether every power is on to try (`LANTERNFOLD_MOVES=all`): the movement, the paper power, and
-/// the first room's try-out pieces (`paper::tryout`).
+/// the first room's try-out pieces (`crate::room::tryout`, from room 1's data).
 pub fn trying() -> bool {
     std::env::var("LANTERNFOLD_MOVES").is_ok_and(|v| v == "all")
 }
@@ -339,9 +311,9 @@ pub struct Beetle {
 }
 
 impl Beetle {
-    fn new(ground: &Ground, vitals: Vitals) -> Beetle {
+    fn new(_ground: &Ground, vitals: Vitals) -> Beetle {
         Beetle {
-            x: ground.top.0 + (ground.top.1 - ground.top.0) * 0.6,
+            x: crate::room::beetle_x(),
             facing: -1.0,
             patrol: 0.0,
             turning: None,
@@ -754,9 +726,6 @@ const FLARE_FLASH: f64 = 0.3;
 /// y 0).
 pub const CEILING: f64 = -150.0;
 
-/// Where the wanderer starts: a little in from the left, on the floor.
-pub const START: (f64, f64) = (240.0, FLOOR - HERO_SIZE.1);
-
 /// The camera's rig: a window and push zone along x with a spring, the level's bounds.
 fn camera_rig() -> CameraRig {
     CameraRig {
@@ -792,10 +761,10 @@ fn new_camera(center: (f64, f64)) -> Camera {
 
 fn hero_at_start(skeleton: &Skeleton) -> Hero {
     Hero {
-        pos: START,
+        pos: crate::room::start(),
         vel: (0.0, 0.0),
         on_ground: true,
-        body: Body::new(START, HERO_SIZE),
+        body: Body::new(crate::room::start(), HERO_SIZE),
         facing: 1.0,
         phase: 0.0,
         urge: 0.0,
@@ -952,7 +921,7 @@ pub fn build(tryout: bool) -> Built {
         motes(&mut scene);
         set_atmosphere(&mut scene);
         let (folds, doors) = if tryout {
-            paper::tryout(FLOOR, CEILING)
+            crate::room::tryout()
         } else {
             (Vec::new(), Vec::new())
         };
@@ -1061,7 +1030,7 @@ pub fn build(tryout: bool) -> Built {
             lamp: Lamp {
                 lamp: Lantern::default(),
                 tuning: lantern::tuning(),
-                glass: START,
+                glass: crate::room::start(),
                 paper: tryout,
                 light: lantern,
                 embers,
@@ -1148,7 +1117,7 @@ impl Ctx<'_> {
         // them before port step P5): the lantern's next step finds it again.
         self.heard.push(Heard {
             sound: Sound::Restart,
-            x: START.0,
+            x: crate::room::start().0,
             strength: 1.0,
         });
         for (node, _) in self.stage.sparks.drain(..) {
@@ -2435,16 +2404,11 @@ impl Piece {
         tex(&piece_name(self.path))
     }
 }
-const MOUND_SIZE: (f64, f64) = (1536.0, 640.0);
 /// How far the far bands overlap at their ragged ends.
 const OVERLAP: f64 = 70.0;
 /// How far the floor's strips overlap: wide, so one meadow blends into the next (its grass, its
 /// flowers, the depth of its soil) rather than meeting it at a line.
 const STRIP_OVERLAP: f64 = 240.0;
-/// The earth under the floor: its colour, from the strips' dark earth.
-fn earth() -> Color {
-    Color::srgb8(26, 34, 44, 255)
-}
 
 /// The pictures cut as paper (`DECISIONS.md`, 2026-11-15, "a pop-up book look"), each with its
 /// shadow named `<piece>-shadow`: all but the sky and the far bands, whose soft tops would
@@ -2480,7 +2444,7 @@ pub(crate) fn texture_names() -> Vec<String> {
     out.push(format!("{mound}-shadow"));
     out.push(mound);
     out.extend([WHITE, GRAIN, PAGES, GUTTER, FACING, RING].map(String::from));
-    let (folds, doors) = paper::tryout(FLOOR, CEILING);
+    let (folds, doors) = crate::room::tryout();
     out.extend((0..folds.len()).map(|i| format!("card/fold-{i}")));
     out.extend((0..doors.len()).map(|i| format!("card/door-{i}")));
     out
@@ -2511,17 +2475,7 @@ fn card_scale(depth: f64) -> f64 {
     DISTANCE / (DISTANCE + depth)
 }
 
-/// The y in a card at scale `s` that shows at `screen_y` (the camera's y never moves).
-fn card_y(screen_y: f64, s: f64) -> f64 {
-    VIEW.1 * 0.5 + (screen_y - VIEW.1 * 0.5) / s
-}
 
-/// The x range a card at scale `s` shows as the camera crosses the level, with `margin` either
-/// side (in card units).
-fn card_span(s: f64, margin: f64) -> (f64, f64) {
-    let half = VIEW.0 * 0.5;
-    (half - half / s - margin, WIDTH - half + half / s + margin)
-}
 
 /// How far left of the level the camera may see: the book's edge, past the page.
 const MARGIN: f64 = 260.0;
@@ -2749,9 +2703,6 @@ fn book(scene: &mut Scene) {
     );
 }
 
-/// Where on the ferns' card the first clump may stand (its hinge): its left edge then meets the
-/// book's edge as the camera starts.
-const FERN_START: f64 = 700.0;
 
 /// How far up (0 flat, 1 standing) a piece hinged at screen x `x`, `half` screen pixels wide each
 /// way, stands: up as it comes `FOLD_BAND` in from either side of the screen (its own half width
@@ -2774,16 +2725,7 @@ const BEETLE_HALF: f64 = 80.0;
 const FOLD_BAND: f64 = 300.0;
 const FOLD_FLAT: f64 = 0.02;
 
-/// The trunks' size on screen against their pictures': the mid card's, and the distant card's.
-const TREE_SIZE: f64 = 0.62;
-const DISTANT_TREE_SIZE: f64 = 0.4;
-/// Where the distant trunks' feet show on screen: behind the floor, so they rise out of the
-/// mist beyond it.
-const DISTANT_FEET: f64 = 960.0;
 
-/// Where the trunks' feet show on screen: below the floor's grass line (900) by their root flares'
-/// height, so the floor covers their roots and mushrooms and the trunks rise out of the ground.
-const TRUNK_FEET: f64 = 1040.0;
 
 /// A piece of scenery standing on a card: its node, its hinge (its base, in its card's units), its
 /// sprite's scale, its card's scale, and its half width (card units); whether it folds up into view.
@@ -2938,210 +2880,6 @@ pub struct Placement {
     pub folds: bool,
 }
 
-/// A piece's placement.
-#[allow(clippy::too_many_arguments)]
-fn piece_card(
-    p: &Piece,
-    source: (f64, f64, f64, f64),
-    anchor: (f64, f64),
-    layer: i32,
-    at: (f64, f64),
-    scale: f64,
-    mirror: bool,
-    depth: f64,
-    folds: bool,
-) -> Placement {
-    Placement {
-        picture: piece_name(p.path),
-        source,
-        anchor,
-        tint: Color::WHITE,
-        layer,
-        at,
-        scale,
-        mirror,
-        size: None,
-        depth,
-        folds,
-    }
-}
-
-/// Room 1's backdrop, back to front, as placed by code.
-pub fn placements() -> Vec<Placement> {
-    let mut out = Vec::new();
-    let source = |p: &Piece| (p.bbox.0, p.bbox.1, p.bbox.2 - p.bbox.0, p.bbox.3 - p.bbox.1);
-    // The sky's painted middle, scaled to cover the view, still; its amber low, behind the far
-    // bands' feet.
-    let (sx, sy, sw, sh) = source(&SKY_PIECE);
-    let cover = (VIEW.0 / sw).max(VIEW.1 / sh) * 1.05;
-    out.push(piece_card(
-        &SKY_PIECE,
-        (sx, sy, sw, sh),
-        (0.5, 0.5),
-        SKY_LAYER,
-        (0.0, VIEW.1 * 0.5),
-        cover,
-        false,
-        0.0,
-        false,
-    ));
-
-    // The far card: the two bands in turn, overlapping, their feet at y 905. A continuous band:
-    // folding one would open a gap at its neighbour.
-    let s = card_scale(FAR_DEPTH);
-    let scale = 1.0 / s;
-    let widest = FARS.iter().map(|p| source(p).2).fold(0.0, f64::max);
-    let (from, to) = card_span(s, widest * scale);
-    let mut x = from;
-    let mut i = 0;
-    while x < to {
-        let p = &FARS[i % FARS.len()];
-        let (_, _, w, _) = source(p);
-        let hinge = (x + w * scale * 0.5, card_y(905.0, s));
-        out.push(piece_card(
-            p,
-            source(p),
-            (0.5, 1.0),
-            FAR_LAYER,
-            hinge,
-            scale,
-            i % 3 == 2,
-            FAR_DEPTH,
-            false,
-        ));
-        x += (w - OVERLAP) * scale;
-        i += 1;
-    }
-
-    // The distant card: the trunks again, smaller and the other way round, a row of forest half
-    // lost in the mist between the far bands and the mid card.
-    let s = card_scale(DISTANT_DEPTH);
-    let scale = DISTANT_TREE_SIZE / s;
-    let (from, to) = card_span(s, 0.0);
-    let count = TREES.len();
-    for (k, p) in TREES.iter().rev().enumerate() {
-        let hinge = (
-            from + (to - from) * (k as f64 + 0.15) / count as f64,
-            card_y(DISTANT_FEET, s),
-        );
-        out.push(piece_card(
-            p,
-            source(p),
-            (0.5, 1.0),
-            DISTANT_LAYER,
-            hinge,
-            scale,
-            k % 2 == 0,
-            DISTANT_DEPTH,
-            true,
-        ));
-    }
-
-    // The mid card: every trunk once, rising from behind the floor, at `TREE_SIZE` of its picture
-    // so the crowns leave the sky open.
-    let s = card_scale(MID_DEPTH);
-    let scale = TREE_SIZE / s;
-    let (from, to) = card_span(s, 0.0);
-    let count = TREES.len();
-    for (k, p) in TREES.iter().enumerate() {
-        let hinge = (
-            from + (to - from) * (k as f64 + 0.5) / count as f64,
-            card_y(TRUNK_FEET, s),
-        );
-        out.push(piece_card(
-            p,
-            source(p),
-            (0.5, 1.0),
-            MID_LAYER,
-            hinge,
-            scale,
-            k % 2 == 1,
-            MID_DEPTH,
-            true,
-        ));
-    }
-
-    // The playfield: dark earth under the floor, then the strips in turn, overlapping, each grass
-    // line at the floor.
-    out.push(Placement {
-        picture: WHITE.to_string(),
-        source: (1.0, 1.0, 2.0, 2.0),
-        anchor: (0.0, 0.0),
-        tint: earth(),
-        layer: GROUND_LAYER - 1,
-        at: (-MARGIN, FLOOR + 40.0),
-        scale: 1.0,
-        mirror: false,
-        size: Some((WIDTH + 2.0 * MARGIN, 400.0)),
-        depth: 0.0,
-        folds: false,
-    });
-    let mut x = -STRIP_OVERLAP;
-    let mut i = 0;
-    while x < WIDTH + STRIP_OVERLAP {
-        let (p, grass) = &STRIPS[i % STRIPS.len()];
-        let (sx, sy, w, h) = source(p);
-        out.push(piece_card(
-            p,
-            (sx, sy, w, h),
-            (0.0, (grass - sy) / h),
-            GROUND_LAYER,
-            (x, FLOOR),
-            1.0,
-            false,
-            0.0,
-            false,
-        ));
-        x += w - STRIP_OVERLAP;
-        i += 1;
-    }
-    // The mound, just behind the floor, its base below the floor's grass line.
-    let (mw, mh) = MOUND_SIZE;
-    out.push(Placement {
-        picture: piece_name(MOUND_PATH),
-        source: (0.0, 0.0, mw, mh),
-        anchor: (0.0, 0.0),
-        tint: Color::WHITE,
-        layer: MOUND_LAYER,
-        at: (MOUND_X, FLOOR + MOUND_SINK - MOUND_BASE),
-        scale: 1.0,
-        mirror: false,
-        size: None,
-        depth: 0.0,
-        folds: false,
-    });
-
-    // The near card: every clump once, rising from below the frame, its top just over the floor.
-    // Kept inside the page: a clump left of `FERN_START` would hang past the book's edge when the
-    // camera is at the start.
-    let s = card_scale(NEAR_DEPTH);
-    let scale = 1.0 / s;
-    let (from, to) = card_span(s, 0.0);
-    let from = from.max(FERN_START);
-    let clumps = BUSHES.len();
-    for (k, p) in BUSHES.iter().enumerate() {
-        let (_, _, _, h) = source(p);
-        // Its top shows a little above the floor, at y 860 to 900 in turn.
-        let top = 860.0 + 20.0 * (k % 3) as f64;
-        let hinge = (
-            from + (to - from) * (k as f64 + 0.3) / clumps as f64,
-            card_y(top + h, s),
-        );
-        out.push(piece_card(
-            p,
-            source(p),
-            (0.5, 1.0),
-            NEAR_LAYER,
-            hinge,
-            scale,
-            k % 3 == 1,
-            NEAR_DEPTH,
-            true,
-        ));
-    }
-    out
-}
-
 /// The scene's cards from `placements`, back to front (`DECISIONS.md`, 2026-11-15: the builder's
 /// picks of the owner's kept takes, and "a pop-up book look"). Each with a depth is a pop-up card,
 /// returned to fold up into view (when it folds) and to scroll by its depth.
@@ -3174,9 +2912,9 @@ fn build_backdrop(scene: &mut Scene, placements: &[Placement]) -> Vec<Card> {
     cards
 }
 
-/// The scene's cards, as room 1 places them.
+/// The scene's cards, from room 1's data file.
 fn backdrop(scene: &mut Scene) -> Vec<Card> {
-    build_backdrop(scene, &placements())
+    build_backdrop(scene, &crate::room::placements())
 }
 
 /// Loads every picture the vignette draws, and its layer groups: the wanderer's parts and the
@@ -3231,7 +2969,7 @@ pub fn load(gpu: &Gpu, renderer: &mut Renderer) -> Result<(), String> {
     named_add(&mut named, GUTTER, gutter()?)?;
     named_add(&mut named, FACING, facing()?)?;
     named_add(&mut named, RING, paper::ring()?)?;
-    let (folds, doors) = paper::tryout(FLOOR, CEILING);
+    let (folds, doors) = crate::room::tryout();
     for (i, f) in folds.iter().enumerate() {
         let card = paper::card(
             f.rect.w.round() as u32,
