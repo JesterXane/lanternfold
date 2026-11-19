@@ -1,20 +1,20 @@
-# A pickup (DECISIONS.md, 2026-11-18, "The art session", round 22). No glow is painted; the game adds
-# it. The owner keeps.
+# A pickup (DECISIONS.md, 2026-11-18, "The art session", rounds 22 and 23): a folded-paper charm (round
+# 23 replaced round 22's lantern-glass looks). No glow is painted; the game adds it. The owner keeps.
 format = 1
 id = "lf-lost-page"
 kind = "image"
 class = "pickup"
 place = "dusk-forest"
 route = "model"
-brief = "The lost page: a single torn storybook page folded into a little square with an inked glyph of a power on it. Each take a different one."
-seed = 12101
+brief = "The lost page: a single torn storybook page folded small into a paper square with an inked glyph of a power. Each take a different one."
+seed = 13101
 gpu_seconds = 60
 
 [model]
 workflow = "templates/flux2-klein-base-4b-cutout.api.json"
 workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
-prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game art, a single torn old storybook page folded into a small neat square packet, its torn edge showing, a simple bold inked glyph of a spiral and an arrow on its front, cream paper with faint ink writing lines, centred, small in the frame, isolated on a plain flat light grey background, no ground, no shadow"
-negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, hands, ground, grass, puddle, drop shadow, paper border, white border, glow halo, light rays, sparkles, book, open book, envelope, multiple pages, scroll"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, side-on 2D game art, a single torn storybook page folded small into a thin flat paper square, one corner torn, a bold inked spiral glyph on its face, cream paper with faint writing lines, a small bold whimsical origami charm made of folded paper, crisp simple folds, a clear chunky silhouette that reads at a small size, flat watercolour colour on the paper, fine ink edges, centred, small in the frame, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, lettering, watermark, frame, signature, cropped, background scenery, people, hands, ground, grass, puddle, drop shadow, paper border, white border, glow halo, light rays, sparkles, book, thick block, box, envelope, multiple pages, scroll"
 width = 1024
 height = 1024
 
