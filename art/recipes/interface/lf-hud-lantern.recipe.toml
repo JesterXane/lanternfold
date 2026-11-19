@@ -1,0 +1,26 @@
+# The HUD oil gauge: a little paper lantern icon with an empty window the code fills.
+# (DECISIONS.md, 2026-11-19, "The art session", rounds 26 and 27.) The owner keeps.
+format = 1
+id = "lf-hud-lantern"
+kind = "image"
+class = "interface"
+place = "dusk-forest"
+route = "model"
+brief = "The HUD oil gauge: a little paper lantern icon with an empty window the code fills. Each take a different one."
+seed = 15301
+gpu_seconds = 60
+
+[model]
+workflow = "templates/flux2-klein-base-4b-cutout.api.json"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, 2D game art, a little upright folded paper lantern icon, front view, a cream and amber paper frame around one tall empty window of plain pale paper in its middle, a small paper loop on top, a clear chunky silhouette that reads at a small size, flat watercolour colour on the paper, fine ink edges, centred, small in the frame, one single object alone, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, watermark, frame, signature, cropped, background scenery, people, hands, ground, grass, drop shadow, paper border, white border, cream square, card, glow halo, light rays, sparkles, paper crane, origami bird, origami animal, second object, lettering, letters, numbers, symbols, writing, text, flame, fire, candle, glass, metal, realistic, multiple lanterns"
+width = 1024
+height = 1024
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }

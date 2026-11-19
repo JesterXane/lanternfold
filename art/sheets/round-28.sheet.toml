@@ -1,0 +1,7 @@
+# The art session's round 28 (DECISIONS.md, 2026-11-19, "The art session", rounds 26 and 27): the
+# staff upgrade charm and the interface. The owner keeps.
+format = 1
+id = "round-28"
+title = "lanternfold: the staff charm, the HUD, the cursor, button prompts, the pause tab, the logo and the title page"
+per_recipe = 6
+recipes = ["lf-staff-charm", "lf-hud-heart", "lf-hud-lantern", "lf-cursor", "lf-button-key", "lf-button-key-wide", "lf-button-pad", "lf-button-shoulder", "lf-pause-tab", "lf-logo", "lf-title-page"]

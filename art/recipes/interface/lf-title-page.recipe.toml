@@ -1,0 +1,26 @@
+# The painted title page behind the logo: Tallow's lantern at the forest edge at dusk, open sky left clear for the logo.
+# (DECISIONS.md, 2026-11-19, "The art session", rounds 26 and 27.) The owner keeps.
+format = 1
+id = "lf-title-page"
+kind = "image"
+class = "interface"
+place = "dusk-forest"
+route = "model"
+brief = "The painted title page behind the logo: Tallow's lantern at the forest edge at dusk, open sky left clear for the logo. Each take a different one."
+seed = 16101
+gpu_seconds = 60
+
+[model]
+workflow = "templates/flux2-klein-base-4b.api.json"
+workflow_sha256 = "291be701711d583a3ce24920a6874c1a59a63092a186b40339bbfa46d0e38dd9"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, the edge of a dark forest at dusk, tall indigo trunks framing the sides, a narrow mossy path leading in, a single small paper lantern resting on a mossy stone at the path's start, its window warm amber, a wide open dusky teal sky in the upper half left clear and calm, quiet and inviting, the whole picture filling the frame"
+negative = "photograph, 3d render, watermark, frame, signature, cropped, drop shadow, paper border, white border, glow halo, light rays, sparkles, lettering, letters, title, text, people, figure, creature"
+width = 1344
+height = 768
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }

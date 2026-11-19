@@ -1,0 +1,27 @@
+# The title logotype: the word "lanternfold" hand-lettered in ink and watercolour.
+# (DECISIONS.md, 2026-11-19, "The art session", rounds 26 and 27.) The owner keeps.
+format = 1
+id = "lf-logo"
+kind = "image"
+class = "interface"
+place = "dusk-forest"
+route = "model"
+brief = "The title logotype: the word \"lanternfold\" hand-lettered in ink and watercolour. Each take a different one."
+# Round 28: every first take misspelled the word (lanterrfold, lanteirfold, lantern fold); more takes, the letters spelled out.
+seed = 16051
+gpu_seconds = 100
+
+[model]
+workflow = "templates/flux2-klein-base-4b-cutout.api.json"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, 2D game art, the single word \"lanternfold\" hand-lettered in bold whimsical storybook ink lettering, all lowercase, deep indigo ink letters filled with teal and amber watercolour washes, centred, isolated on a plain flat light grey background, no shadow"
+negative = "photograph, 3d render, watermark, frame, signature, cropped, background scenery, people, hands, ground, grass, drop shadow, paper border, white border, cream square, card, glow halo, light rays, sparkles, paper crane, origami bird, origami animal, second object, other words, misspelled word, extra letters, banner, ribbon, picture"
+width = 1536
+height = 640
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }
