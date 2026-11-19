@@ -7,12 +7,14 @@
 //! `DECISIONS.md` or the bar test's design without a path mean the engine's.
 
 pub mod cutout;
+pub mod data;
 pub mod figure;
 pub mod lantern;
 pub mod map;
 pub mod movement;
 pub mod paper;
 pub mod sound;
+pub mod textures;
 pub mod thorn_beetle;
 pub mod vignette;
 pub mod wanderer;

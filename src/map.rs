@@ -20,7 +20,10 @@
 use engine_agent::doc::{self, Entry, Item, Table};
 
 /// The map's data, built in.
-pub const MAP: &str = include_str!("../data/map.toml");
+/// The map, built in: `map/vignette` in [`crate::data`].
+pub fn map_text() -> &'static str {
+    crate::data::text("map/vignette")
+}
 
 /// A set of moves, by their index in [`Map::moves`].
 pub type Moves = u32;
@@ -82,7 +85,7 @@ pub struct Walk {
 
 /// The built-in map.
 pub fn map() -> Map {
-    read(MAP).expect("data/map.toml reads")
+    read(map_text()).expect("data/map.toml reads")
 }
 
 /// Reads a map from its TOML.

@@ -20,8 +20,6 @@ use std::sync::LazyLock;
 /// The ground point under the beetle's body in the master's pixels: the rig's root. Its x is the
 /// body's pivot's, so the turn flips the beetle in place.
 pub const ROOT: (f64, f64) = (450.0, 812.0);
-/// The first texture id the beetle's parts use.
-pub const TEXTURES: u32 = 7_100;
 /// How fast the patrol carries the beetle, in master pixels a second: its stance legs sweep about
 /// 54 pixels at the foot each half cycle of 0.9 s.
 pub const PATROL_SPEED: f64 = 120.0;
@@ -52,11 +50,13 @@ pub const DRAW: [&str; 14] = [
 /// parent and pivot, and its latest cut's crop and scale. The parts are in the order given
 /// here, parent before child (the skeleton's order and their textures' offsets), each with the
 /// picture it uses.
-pub static RIG: LazyLock<Rig> = LazyLock::new(|| {
+/// The rig as read, its textures not yet named ([`crate::textures`] names them: AgenticEngine track P
+/// step 4).
+pub fn rig_unnamed() -> Rig {
     Rig::read(
         "thorn-beetle",
         ROOT,
-        TEXTURES,
+        0,
         vec![RigFile::new(
             rig_file!("thorn-beetle"),
             vec![
@@ -135,6 +135,14 @@ pub static RIG: LazyLock<Rig> = LazyLock::new(|| {
     )
     .and_then(|rig| rig.with_draw(&DRAW))
     .unwrap_or_else(|e| panic!("the thorn-beetle's rig: {e}"))
+}
+
+/// The rig, its textures by name.
+pub static RIG: LazyLock<Rig> = LazyLock::new(|| {
+    let mut rig = rig_unnamed();
+    rig.use_names(&crate::textures::REGISTRY)
+        .unwrap_or_else(|e| panic!("the thorn-beetle's textures: {e}"));
+    rig
 });
 
 // ---- Clips ----

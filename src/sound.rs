@@ -75,8 +75,23 @@ const TENSE_RMS: f64 = 0.12;
 const BED_RMS: f64 = 0.08;
 const PEAK: f64 = 0.97;
 
-/// The bed's buffer in the PCM arena, and room for it at up to 96 kHz with space to spare.
-const BED_BUFFER: PcmId = PcmId(0);
+/// The sound buffers by name (AgenticEngine track P step 4): the bed's, streamed into a reserved
+/// buffer, so it is numbered by its own registry rather than added through `NamedSounds`.
+static BUFFERS: std::sync::LazyLock<engine_assets::Registry<engine_assets::Sound>> =
+    std::sync::LazyLock::new(|| {
+        engine_assets::Registry::build([("music/bed", "the vignette's sound")])
+            .unwrap_or_else(|e| panic!("lanternfold's sound buffers: {e:?}"))
+    });
+
+/// The bed's buffer.
+fn bed_buffer() -> PcmId {
+    PcmId(
+        BUFFERS
+            .get("music/bed")
+            .unwrap_or_else(|e| panic!("lanternfold's sound buffers: {e}"))
+            .id(),
+    )
+}
 /// The most of the bed's samples sent a step: about half a second of it, so it is in within a
 /// second or so and the score's feeders always find room in the queue (all at once, it filled
 /// the queue for the first steps and the score's ring ran dry).
@@ -513,7 +528,7 @@ impl Audio {
             .map(|(samples, from)| at_rate(&samples, from, rate))
             .map_err(|e| eprintln!("lanternfold: no forest bed ({e})"))
             .ok()
-            .filter(|samples| sender.pcm_reserve(BED_BUFFER, (samples.len() / 2) as u32, 2))
+            .filter(|samples| sender.pcm_reserve(bed_buffer(), (samples.len() / 2) as u32, 2))
             .map(|samples| Bed::Loading { samples, sent: 0 });
         Ok(Audio {
             sender,
@@ -615,13 +630,17 @@ impl Audio {
         };
         if *sent < samples.len() {
             let end = (*sent + BED_SHARE).min(samples.len());
-            *sent +=
-                self.sender
-                    .pcm_write_leaving_room(BED_BUFFER, *sent as u32, &samples[*sent..end]);
+            *sent += self.sender.pcm_write_leaving_room(
+                bed_buffer(),
+                *sent as u32,
+                &samples[*sent..end],
+            );
         }
-        if *sent == samples.len() && self.sender.pcm_ready(BED_BUFFER) {
+        if *sent == samples.len() && self.sender.pcm_ready(bed_buffer()) {
             self.sender.play(
-                Source::PcmLoop { buffer: BED_BUFFER },
+                Source::PcmLoop {
+                    buffer: bed_buffer(),
+                },
                 self.ambient,
                 Gain::UNITY,
                 None,

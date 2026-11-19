@@ -32,9 +32,6 @@ use std::sync::LazyLock;
 
 /// The ground point under the figure in the master's pixels: the rig's root.
 pub const ROOT: (f64, f64) = (380.0, 990.0);
-/// The first texture id its parts use.
-pub const TEXTURES: u32 = 7_300;
-
 /// Draw order, back to front: the body (the arms behind the cloak), the cloak's bands from the hem
 /// up, the cape over it, the hood, then the lantern and the hands in front.
 pub const DRAW: [&str; 21] = [
@@ -114,11 +111,13 @@ fn body_rig() -> String {
 /// parent and pivot, and its latest cut's crop and scale. The parts are in the order given
 /// here, parent before child (the skeleton's order and their textures' offsets), each with the
 /// picture it uses.
-pub static RIG: LazyLock<Rig> = LazyLock::new(|| {
+/// The rig as read, its textures not yet named ([`crate::textures`] names them: AgenticEngine track P
+/// step 4).
+pub fn rig_unnamed() -> Rig {
     Rig::read(
         "figure",
         ROOT,
-        TEXTURES,
+        0,
         vec![
             RigFile::new(
                 body_rig(),
@@ -248,6 +247,14 @@ pub static RIG: LazyLock<Rig> = LazyLock::new(|| {
     )
     .and_then(|rig| rig.with_draw(&DRAW))
     .unwrap_or_else(|e| panic!("the figure's rig: {e}"))
+}
+
+/// The rig, its textures by name.
+pub static RIG: LazyLock<Rig> = LazyLock::new(|| {
+    let mut rig = rig_unnamed();
+    rig.use_names(&crate::textures::REGISTRY)
+        .unwrap_or_else(|e| panic!("the figure's textures: {e}"));
+    rig
 });
 
 /// How it moves this step.

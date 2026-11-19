@@ -5,7 +5,7 @@
 
 use lanternfold::lantern::tuning;
 use lanternfold::vignette::{
-    BEETLE_COMBAT, Ctx, WANDERER_COMBAT, build, combat_shapes, flare_hit, fresh_vitals,
+    Ctx, beetle_combat, build, combat_shapes, flare_hit, fresh_vitals, wanderer_combat,
 };
 
 const STURDY: &str = include_str!("data/sturdy_beetle.combat.toml");
@@ -13,8 +13,8 @@ const DT: f64 = 1.0 / 60.0;
 
 #[test]
 fn the_beetle_and_the_wanderer_read_their_files() {
-    let beetle = combat_shapes(BEETLE_COMBAT);
-    let wanderer = combat_shapes(WANDERER_COMBAT);
+    let beetle = combat_shapes(beetle_combat());
+    let wanderer = combat_shapes(wanderer_combat());
     assert_eq!(
         fresh_vitals(&wanderer).health(),
         12,
@@ -61,7 +61,7 @@ fn flared(file: &str, steps: usize) -> (f64, bool) {
 
 #[test]
 fn a_second_creature_differs_from_the_beetle_only_in_its_data() {
-    let (beetle_moved, beetle_stunned) = flared(BEETLE_COMBAT, 30);
+    let (beetle_moved, beetle_stunned) = flared(beetle_combat(), 30);
     let (sturdy_moved, sturdy_stunned) = flared(STURDY, 30);
     assert!(beetle_stunned && !sturdy_stunned, "a flare doesn't stun it");
     assert!(
@@ -79,7 +79,7 @@ fn a_second_creature_differs_from_the_beetle_only_in_its_data() {
         .into_iter()
         .find(|p| p.name == "thorns")
         .unwrap();
-    let mut wanderer = fresh_vitals(&combat_shapes(WANDERER_COMBAT));
+    let mut wanderer = fresh_vitals(&combat_shapes(wanderer_combat()));
     let out = wanderer
         .take_hit("thorns", &bite.effect.unwrap(), 0.0, 10.0)
         .unwrap();

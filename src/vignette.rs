@@ -11,6 +11,7 @@
 use crate::cutout::{self, PaperRig, Rig};
 use crate::figure::{self, Clothes, Motion};
 use crate::sound::{self, Audio};
+use crate::textures::tex;
 use crate::thorn_beetle;
 use engine_audio::{Clock, Report, Sender};
 use engine_combat::{CombatShapes, HitEffect, Layers, Vitals, meets};
@@ -30,6 +31,7 @@ use engine_render::gpu::Gpu;
 use engine_render::groups::{DepthBlur, LayerGroup};
 use engine_render::image::Image;
 use engine_render::light::{Light, PointLight, point_light_sample};
+use engine_render::named::NamedAtlas;
 use engine_render::particles::{Emitter, FireLights, Spawn};
 use engine_render::probe::{self, LightArea, LightProbe, LightReading};
 use engine_render::ramp::LayerRamp;
@@ -95,21 +97,16 @@ const MOUND_LAYER: i32 = -2;
 const HERO_LAYER: i32 = 40;
 const NEAR_LAYER: i32 = 150;
 
-/// The backdrop's textures, and the first id they use.
-const TEXTURES: u32 = 8_000;
-/// A small white picture, tinted for the fade.
-const WHITE: TextureId = TextureId(TEXTURES + 8);
-/// The book (`DECISIONS.md`, 2026-11-15, "a pop-up book look"), drawn at load: the paper's grain
-/// over the whole view, the stack of pages at the level's start, the gutter's shadow at its end.
-const GRAIN: TextureId = TextureId(TEXTURES + 9);
-const PAGES: TextureId = TextureId(TEXTURES + 10);
-const GUTTER: TextureId = TextureId(TEXTURES + 11);
-const FACING: TextureId = TextureId(TEXTURES + 12);
-/// The flare's ring, and the try-out pieces' cards (a fold's at its index past `FOLD_CARDS`, a
-/// door's past `DOOR_CARDS`).
-const RING: TextureId = TextureId(TEXTURES + 60);
-const FOLD_CARDS: u32 = TEXTURES + 61;
-const DOOR_CARDS: u32 = TEXTURES + 81;
+/// The textures drawn here by name (`crate::textures`; AgenticEngine track P step 4): a small white
+/// picture, tinted for the fade; the book (`DECISIONS.md`, 2026-11-15, "a pop-up book look"),
+/// drawn at load: the paper's grain over the whole view, the stack of pages at the level's start,
+/// the gutter's shadow at its end and the facing page; and the flare's ring.
+const WHITE: &str = "book/white";
+const GRAIN: &str = "book/grain";
+const PAGES: &str = "book/pages";
+const GUTTER: &str = "book/gutter";
+const FACING: &str = "book/facing";
+const RING: &str = "effect/ring";
 
 macro_rules! art {
     ($path:literal) => {
@@ -382,8 +379,14 @@ pub fn combat_layers() -> Layers {
 }
 
 /// The beetle's and the wanderer's combat files, built in.
-pub const BEETLE_COMBAT: &str = include_str!("../data/beetle.combat.toml");
-pub const WANDERER_COMBAT: &str = include_str!("../data/wanderer.combat.toml");
+/// The beetle's combat file: `combat/beetle` in [`crate::data`].
+pub fn beetle_combat() -> &'static str {
+    crate::data::text("combat/beetle")
+}
+/// The wanderer's combat file: `combat/wanderer` in [`crate::data`].
+pub fn wanderer_combat() -> &'static str {
+    crate::data::text("combat/wanderer")
+}
 
 /// A figure's combat shapes from its file's `text`.
 pub fn combat_shapes(text: &str) -> CombatShapes {
@@ -954,7 +957,7 @@ pub fn build(tryout: bool) -> Built {
                 add_piece(
                     &mut scene,
                     FOLD_LAYER,
-                    TextureId(FOLD_CARDS + i as u32),
+                    tex(&format!("card/fold-{i}")),
                     f.rect,
                 )
             })
@@ -966,7 +969,7 @@ pub fn build(tryout: bool) -> Built {
                 let (card, shadow) = add_piece(
                     &mut scene,
                     DOOR_LAYER,
-                    TextureId(DOOR_CARDS + i as u32),
+                    tex(&format!("card/door-{i}")),
                     d.rect,
                 );
                 let light = scene.add(
@@ -995,7 +998,10 @@ pub fn build(tryout: bool) -> Built {
             })
             .collect();
         let hero = hero_at_start(&w_skeleton);
-        let (w_combat, b_combat) = (combat_shapes(WANDERER_COMBAT), combat_shapes(BEETLE_COMBAT));
+        let (w_combat, b_combat) = (
+            combat_shapes(wanderer_combat()),
+            combat_shapes(beetle_combat()),
+        );
         let camera = new_camera(hero.center());
         let mut wanderer = Wanderer {
             hero,
@@ -1548,7 +1554,7 @@ impl Ctx<'_> {
                 HERO_LAYER + 2,
                 self.run.time,
                 t.flare_radius,
-                RING,
+                tex(RING),
             );
             self.stage.sparks.push((node, ends));
             self.heard.push(Heard {
@@ -2189,7 +2195,7 @@ fn set_ambient(scene: &mut Scene, night: f64) {
 /// `NIGHT_WASH`, over the whole mid card and past it (in its units, at its scale).
 fn night_visual(night: f64) -> Visual {
     Visual::Sprite(Sprite {
-        texture: WHITE,
+        texture: tex(WHITE),
         source: Rect {
             x: 1.0,
             y: 1.0,
@@ -2210,7 +2216,7 @@ fn night_visual(night: f64) -> Visual {
 /// The fade: the night sky's colour over the whole view at `amount` (0 clear, 1 opaque).
 fn fade_visual(amount: f64) -> Visual {
     Visual::Sprite(Sprite {
-        texture: WHITE,
+        texture: tex(WHITE),
         source: Rect {
             x: 1.0,
             y: 1.0,
@@ -2225,7 +2231,7 @@ fn fade_visual(amount: f64) -> Visual {
 
 /// A life's lantern icon on the screen: the wanderer's own lantern part, small, top-left.
 fn add_icon(scene: &mut Scene, i: u32) -> NodeId {
-    let (index, part) = figure::RIG.part("lantern");
+    let (_, part) = figure::RIG.part("lantern");
     let (w, h) = (f64::from(part.crop.2), f64::from(part.crop.3));
     let mut at = Transform::at(ICON_AT.0 + f64::from(i) * w * ICON_SCALE * 1.4, ICON_AT.1);
     at.scale = (ICON_SCALE, ICON_SCALE);
@@ -2234,7 +2240,7 @@ fn add_icon(scene: &mut Scene, i: u32) -> NodeId {
         None,
         0,
         Visual::Sprite(Sprite {
-            texture: TextureId(figure::TEXTURES + index as u32),
+            texture: tex(&format!("figure/{}", part.id)),
             source: Rect {
                 x: 0.0,
                 y: 0.0,
@@ -2253,15 +2259,17 @@ fn add_icon(scene: &mut Scene, i: u32) -> NodeId {
 /// repainted in ink and watercolour" and "more varied scenery"): each a single piece, the builder's
 /// picks. With each: its texture, the picture, and its opaque box in it (x0, y0, x1, y1).
 struct Piece {
-    texture: TextureId,
+    /// Its art, under `art/`: its texture is named for it ([`piece_name`]).
+    path: &'static str,
     png: &'static [u8],
     bbox: (f64, f64, f64, f64),
 }
 
 macro_rules! piece {
     ($n:expr, $file:literal, $bbox:expr) => {
+        // (`$n`, once its texture's place, is kept to leave the lists as they were.)
         Piece {
-            texture: TextureId(TEXTURES + 20 + $n),
+            path: $file,
             png: art!($file),
             bbox: $bbox,
         }
@@ -2401,8 +2409,26 @@ const STRIPS: [(Piece, f64); 3] = [
     ),
 ];
 /// The mound's picture, and its size.
-const MOUND: TextureId = TextureId(TEXTURES + 42);
+const MOUND_PATH: &str = "masters/backdrop/bt-ink-mound-1.png";
 const MOUND_PNG: &[u8] = art!("masters/backdrop/bt-ink-mound-1.png");
+
+/// The mound's texture.
+fn mound() -> TextureId {
+    tex(&piece_name(MOUND_PATH))
+}
+
+/// A piece's texture name, from its art's path: `masters/backdrop/bt-ink-sky-1.png` is
+/// `backdrop/bt-ink-sky-1`.
+fn piece_name(path: &str) -> String {
+    let path = path.strip_prefix("masters/").unwrap_or(path);
+    path.strip_suffix(".png").unwrap_or(path).to_string()
+}
+
+impl Piece {
+    fn texture(&self) -> TextureId {
+        tex(&piece_name(self.path))
+    }
+}
 const MOUND_SIZE: (f64, f64) = (1536.0, 640.0);
 /// How far the far bands overlap at their ragged ends.
 const OVERLAP: f64 = 70.0;
@@ -2415,23 +2441,53 @@ fn earth() -> Color {
 }
 
 /// The pictures cut as paper (`DECISIONS.md`, 2026-11-15, "a pop-up book look"), each with its
-/// shadow `PAPER_SHADOW` past its texture: all but the sky and the far bands, whose soft tops would
+/// shadow named `<piece>-shadow`: all but the sky and the far bands, whose soft tops would
 /// take a hard rim.
 fn papered(id: TextureId) -> bool {
-    id == MOUND
-        || TREES.iter().chain(&BUSHES).any(|p| p.texture == id)
-        || STRIPS.iter().any(|(p, _)| p.texture == id)
+    id == mound()
+        || TREES.iter().chain(&BUSHES).any(|p| p.texture() == id)
+        || STRIPS.iter().any(|(p, _)| p.texture() == id)
 }
 
 /// Every piece's texture and picture.
+/// The vignette's own textures' names, for `crate::textures` (AgenticEngine track P step 4): each
+/// piece (with its shadow where papered), the book's, the flare's ring and the try-out's cards.
+pub(crate) fn texture_names() -> Vec<String> {
+    let papered_piece = |p: &Piece| {
+        TREES.iter().chain(&BUSHES).any(|q| q.path == p.path)
+            || STRIPS.iter().any(|(q, _)| q.path == p.path)
+    };
+    let mut out = Vec::new();
+    let all = std::iter::once(&SKY_PIECE)
+        .chain(&FARS)
+        .chain(&TREES)
+        .chain(&BUSHES)
+        .chain(STRIPS.iter().map(|(p, _)| p));
+    for p in all {
+        let name = piece_name(p.path);
+        if papered_piece(p) {
+            out.push(format!("{name}-shadow"));
+        }
+        out.push(name);
+    }
+    let mound = piece_name(MOUND_PATH);
+    out.push(format!("{mound}-shadow"));
+    out.push(mound);
+    out.extend([WHITE, GRAIN, PAGES, GUTTER, FACING, RING].map(String::from));
+    let (folds, doors) = paper::tryout(FLOOR, CEILING);
+    out.extend((0..folds.len()).map(|i| format!("card/fold-{i}")));
+    out.extend((0..doors.len()).map(|i| format!("card/door-{i}")));
+    out
+}
+
 fn pieces() -> Vec<(TextureId, &'static [u8])> {
     std::iter::once(&SKY_PIECE)
         .chain(&FARS)
         .chain(&TREES)
         .chain(&BUSHES)
         .chain(STRIPS.iter().map(|(p, _)| p))
-        .map(|p| (p.texture, p.png))
-        .chain([(MOUND, MOUND_PNG)])
+        .map(|p| (p.texture(), p.png))
+        .chain([(mound(), MOUND_PNG)])
         .collect()
 }
 
@@ -2590,7 +2646,7 @@ fn facing() -> Result<Image, String> {
 fn book(scene: &mut Scene) {
     let tall = VIEW.1 + 200.0;
     let table = Visual::Sprite(Sprite {
-        texture: WHITE,
+        texture: tex(WHITE),
         source: Rect {
             x: 1.0,
             y: 1.0,
@@ -2614,7 +2670,7 @@ fn book(scene: &mut Scene) {
         None,
         BOOK_LAYER,
         Visual::Sprite(Sprite {
-            texture: PAGES,
+            texture: tex(PAGES),
             source: Rect {
                 x: 0.0,
                 y: 0.0,
@@ -2633,7 +2689,7 @@ fn book(scene: &mut Scene) {
         None,
         BOOK_LAYER,
         Visual::Sprite(Sprite {
-            texture: GUTTER,
+            texture: tex(GUTTER),
             source: Rect {
                 x: 0.0,
                 y: 1.0,
@@ -2653,7 +2709,7 @@ fn book(scene: &mut Scene) {
         None,
         BOOK_LAYER,
         Visual::Sprite(Sprite {
-            texture: FACING,
+            texture: tex(FACING),
             source: Rect {
                 x: 0.0,
                 y: 1.0,
@@ -2672,7 +2728,7 @@ fn book(scene: &mut Scene) {
         None,
         GRAIN_LAYER,
         Visual::Sprite(Sprite {
-            texture: GRAIN,
+            texture: tex(GRAIN),
             source: Rect {
                 x: 0.0,
                 y: 0.0,
@@ -2794,8 +2850,6 @@ fn placed(at: (f64, f64), scale: f64, mirror: bool) -> Transform {
     t
 }
 
-/// How far past a paper piece's texture its shadow's is.
-const PAPER_SHADOW: u32 = 100;
 /// The backdrop's paper rim, in its pictures' pixels (they show at about their own size).
 const BACKDROP_RIM: u32 = 3;
 /// Each rig's paper rim, in its master's pixels: about 2 on screen at its scale.
@@ -2842,7 +2896,7 @@ fn add_card(
         Visual::Sprite(sprite) if papered(sprite.texture) => {
             let s = scale_of(layer);
             let mut shade = *sprite;
-            shade.texture = TextureId(sprite.texture.0 + PAPER_SHADOW);
+            shade.texture = crate::textures::derived(sprite.texture, "-shadow");
             shade.source = Rect {
                 x: sprite.source.x * 0.5,
                 y: sprite.source.y * 0.5,
@@ -2879,7 +2933,7 @@ fn backdrop(scene: &mut Scene) -> Vec<Card> {
     add_card(
         scene,
         SKY_LAYER,
-        sprite(SKY_PIECE.texture, (sx, sy, sw, sh), (0.5, 0.5)),
+        sprite(SKY_PIECE.texture(), (sx, sy, sw, sh), (0.5, 0.5)),
         sky,
     );
 
@@ -2897,7 +2951,7 @@ fn backdrop(scene: &mut Scene) -> Vec<Card> {
         let (node, shadow) = add_card(
             scene,
             FAR_LAYER,
-            sprite(p.texture, source(p), (0.5, 1.0)),
+            sprite(p.texture(), source(p), (0.5, 1.0)),
             placed(hinge, scale, i % 3 == 2),
         );
         cards.push(Card {
@@ -2930,7 +2984,7 @@ fn backdrop(scene: &mut Scene) -> Vec<Card> {
         let (node, shadow) = add_card(
             scene,
             DISTANT_LAYER,
-            sprite(p.texture, source(p), (0.5, 1.0)),
+            sprite(p.texture(), source(p), (0.5, 1.0)),
             placed(hinge, scale, k % 2 == 0),
         );
         cards.push(Card {
@@ -2960,7 +3014,7 @@ fn backdrop(scene: &mut Scene) -> Vec<Card> {
         let (node, shadow) = add_card(
             scene,
             MID_LAYER,
-            sprite(p.texture, source(p), (0.5, 1.0)),
+            sprite(p.texture(), source(p), (0.5, 1.0)),
             placed(hinge, scale, k % 2 == 1),
         );
         cards.push(Card {
@@ -2982,7 +3036,7 @@ fn backdrop(scene: &mut Scene) -> Vec<Card> {
         None,
         GROUND_LAYER - 1,
         Visual::Sprite(Sprite {
-            texture: WHITE,
+            texture: tex(WHITE),
             source: Rect {
                 x: 1.0,
                 y: 1.0,
@@ -3003,7 +3057,7 @@ fn backdrop(scene: &mut Scene) -> Vec<Card> {
         add_card(
             scene,
             GROUND_LAYER,
-            sprite(p.texture, (sx, sy, w, h), (0.0, (grass - sy) / h)),
+            sprite(p.texture(), (sx, sy, w, h), (0.0, (grass - sy) / h)),
             placed((x, FLOOR), 1.0, false),
         );
         x += w - STRIP_OVERLAP;
@@ -3014,7 +3068,7 @@ fn backdrop(scene: &mut Scene) -> Vec<Card> {
     add_card(
         scene,
         MOUND_LAYER,
-        sprite(MOUND, (0.0, 0.0, mw, mh), (0.0, 0.0)),
+        sprite(mound(), (0.0, 0.0, mw, mh), (0.0, 0.0)),
         Transform::at(MOUND_X, FLOOR + MOUND_SINK - MOUND_BASE),
     );
 
@@ -3037,7 +3091,7 @@ fn backdrop(scene: &mut Scene) -> Vec<Card> {
         let (node, shadow) = add_card(
             scene,
             NEAR_LAYER,
-            sprite(p.texture, source(p), (0.5, 1.0)),
+            sprite(p.texture(), source(p), (0.5, 1.0)),
             placed(hinge, scale, k % 3 == 1),
         );
         cards.push(Card {
@@ -3057,10 +3111,17 @@ fn backdrop(scene: &mut Scene) -> Vec<Card> {
 /// Loads every picture the vignette draws, and its layer groups: the wanderer's parts and the
 /// backdrop.
 pub fn load(gpu: &Gpu, renderer: &mut Renderer) -> Result<(), String> {
+    // Every picture by name (AgenticEngine track P step 4), numbered as `crate::textures` numbers
+    // them; the atlas's names are checked against its list at the end.
     let rigs: [&Rig; 2] = [&figure::RIG, &thorn_beetle::RIG];
-    let mut atlas = AtlasBuilder::default();
+    let mut named = NamedAtlas::new(crate::textures::BASE);
+    let named_add = |named: &mut NamedAtlas, name: &str, image: Image| {
+        named
+            .add(name, "the vignette", image)
+            .map_err(|e| e.to_string())
+    };
     for (rig, rim) in rigs.into_iter().zip(RIMS) {
-        rig.add_paper_to(&mut atlas, rim)?;
+        rig.add_paper_to(&mut named, rim)?;
     }
     for (id, png) in pieces() {
         let image = Image::decode_png(png)?;
@@ -3076,7 +3137,7 @@ pub fn load(gpu: &Gpu, renderer: &mut Renderer) -> Result<(), String> {
             .iter()
             .map(|p| (p, OVERLAP))
             .chain(STRIPS.iter().map(|(p, _)| (p, STRIP_OVERLAP)))
-            .find(|(p, _)| p.texture == id)
+            .find(|(p, _)| p.texture() == id)
             .map(|(p, overlap)| (p.bbox, overlap));
         let image = match ends {
             Some(((x0, _, x1, _), overlap)) => fade(&image, |x, _| {
@@ -3085,16 +3146,20 @@ pub fn load(gpu: &Gpu, renderer: &mut Renderer) -> Result<(), String> {
             None => image,
         };
         if papered(id) {
-            atlas.add(TextureId(id.0 + PAPER_SHADOW), cutout::shadow(&image)?);
+            named_add(
+                &mut named,
+                &format!("{}-shadow", crate::textures::name_of(id)),
+                cutout::shadow(&image)?,
+            )?;
         }
-        atlas.add(id, image);
+        named_add(&mut named, crate::textures::name_of(id), image)?;
     }
-    atlas.add(WHITE, Image::new((4, 4), vec![255; 64])?);
-    atlas.add(GRAIN, grain()?);
-    atlas.add(PAGES, pages()?);
-    atlas.add(GUTTER, gutter()?);
-    atlas.add(FACING, facing()?);
-    atlas.add(RING, paper::ring()?);
+    named_add(&mut named, WHITE, Image::new((4, 4), vec![255; 64])?)?;
+    named_add(&mut named, GRAIN, grain()?)?;
+    named_add(&mut named, PAGES, pages()?)?;
+    named_add(&mut named, GUTTER, gutter()?)?;
+    named_add(&mut named, FACING, facing()?)?;
+    named_add(&mut named, RING, paper::ring()?)?;
     let (folds, doors) = paper::tryout(FLOOR, CEILING);
     for (i, f) in folds.iter().enumerate() {
         let card = paper::card(
@@ -3104,7 +3169,7 @@ pub fn load(gpu: &Gpu, renderer: &mut Renderer) -> Result<(), String> {
             (0.0, 0.0),
             0x9a9e_0000 + i as u32,
         )?;
-        atlas.add(TextureId(FOLD_CARDS + i as u32), card);
+        named_add(&mut named, &format!("card/fold-{i}"), card)?;
     }
     for (i, d) in doors.iter().enumerate() {
         let card = paper::card(
@@ -3114,7 +3179,19 @@ pub fn load(gpu: &Gpu, renderer: &mut Renderer) -> Result<(), String> {
             (d.seal.0 - d.rect.x, d.seal.1 - d.rect.y),
             0xd002_0000 + i as u32,
         )?;
-        atlas.add(TextureId(DOOR_CARDS + i as u32), card);
+        named_add(&mut named, &format!("card/door-{i}"), card)?;
+    }
+    let mut atlas = AtlasBuilder::default();
+    let registry = named.finish(&mut atlas)?;
+    let (got, want): (Vec<_>, Vec<_>) = (
+        registry.iter().map(|(h, n)| (h.id(), n.clone())).collect(),
+        crate::textures::REGISTRY
+            .iter()
+            .map(|(h, n)| (h.id(), n.clone()))
+            .collect(),
+    );
+    if got != want {
+        return Err("the atlas's textures differ from crate::textures' names".into());
     }
     renderer.load_atlas(gpu, &atlas)?;
     renderer.set_groups(groups())?;

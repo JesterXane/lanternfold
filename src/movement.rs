@@ -6,9 +6,12 @@
 pub use engine_platformer::{Body, Controls, Event, Powers, Reach, Tuning, reach, read_tuning};
 
 /// The tuning, built in.
-pub const TUNING: &str = include_str!("../data/movement.toml");
+/// The tuning, built in: `tuning/movement` in [`crate::data`].
+pub fn tuning_text() -> &'static str {
+    crate::data::text("tuning/movement")
+}
 
 /// The built-in tuning.
 pub fn tuning() -> Tuning {
-    read_tuning(TUNING).expect("data/movement.toml reads")
+    read_tuning(tuning_text()).expect("data/movement.toml reads")
 }

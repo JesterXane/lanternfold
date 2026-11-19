@@ -8,7 +8,10 @@
 use engine_agent::doc::{self, Item};
 
 /// The tuning, built in.
-pub const TUNING: &str = include_str!("../data/lantern.toml");
+/// The tuning, built in: `tuning/lantern` in [`crate::data`].
+pub fn tuning_text() -> &'static str {
+    crate::data::text("tuning/lantern")
+}
 
 /// The lantern's numbers (see `data/lantern.toml` for what each is).
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -27,7 +30,7 @@ pub struct Tuning {
 
 /// The built-in tuning.
 pub fn tuning() -> Tuning {
-    read_tuning(TUNING).expect("data/lantern.toml reads")
+    read_tuning(tuning_text()).expect("data/lantern.toml reads")
 }
 
 /// Reads a tuning from its TOML.

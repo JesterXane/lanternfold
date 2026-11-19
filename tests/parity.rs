@@ -128,23 +128,23 @@ fn walk_run() -> Vec<(u32, u64)> {
 /// (the play didn't change: a dump before and after track H step 5 matched line for line). Each
 /// `(step, hash)`.
 const TRYOUT: [(u32, u64); 9] = [
-    (100, 0x955abf197730908f),
-    (200, 0xf481de4778826f59),
-    (300, 0x91b31e757e516fe1),
-    (400, 0x66f999c9597594fe),
-    (500, 0xe22b5d42a957d1a3),
-    (600, 0x80942731e53cfe29),
-    (700, 0x397f02579bd3d8b8),
-    (800, 0x637fc89c753f382c),
-    (820, 0xb068ee5d97e207e3),
+    (100, 0x9e70d37d2107473c),
+    (200, 0x1d53733bb3b96758),
+    (300, 0xdd444ba8b7abae32),
+    (400, 0x5e741155d4bcd6f9),
+    (500, 0xbb3b9f85182841a9),
+    (600, 0x25e5f912899755cd),
+    (700, 0x0c230d7982b84ae7),
+    (800, 0xde22c20185488e8f),
+    (820, 0x64753983c14ffec7),
 ];
 const WALK: [(u32, u64); 6] = [
-    (100, 0xaf1e80de8758aa38),
-    (200, 0xa0ef05cf67ff54d7),
-    (300, 0x28c0f8376b9d8a46),
-    (400, 0xa9a75d311c6632e3),
-    (500, 0xba59bc009c6b5e69),
-    (600, 0xbf1d8177ea336d1e),
+    (100, 0xab42a4b1c062d45e),
+    (200, 0xcd48839f2027fca7),
+    (300, 0xcd82908fd885fcb4),
+    (400, 0xc10222d3427d8b39),
+    (500, 0x1dc0d6e6669b1470),
+    (600, 0x3b4445e87b1aaec5),
 ];
 
 #[test]

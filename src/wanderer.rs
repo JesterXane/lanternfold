@@ -23,8 +23,6 @@ use std::sync::LazyLock;
 
 /// The ground point under the wanderer in the master's pixels: the rig's root.
 pub const ROOT: (f64, f64) = (530.0, 990.0);
-/// The first texture id the wanderer's parts use.
-pub const TEXTURES: u32 = 7_000;
 
 /// Draw order, back to front: the boots behind the body (the cloak's hem covers their painted
 /// tops), the near hand in front of the lantern (its fingers over the handle).
@@ -46,11 +44,13 @@ pub const DRAW: [&str; 9] = [
 /// parent and pivot, the joints, and its latest cut's crop and scale. The parts are in the order given
 /// here, parent before child (the skeleton's order and their textures' offsets), each with the
 /// picture it uses.
-pub static RIG: LazyLock<Rig> = LazyLock::new(|| {
+/// The rig as read, its textures not yet named ([`crate::textures`] names them: AgenticEngine track P
+/// step 4).
+pub fn rig_unnamed() -> Rig {
     Rig::read(
         "wanderer",
         ROOT,
-        TEXTURES,
+        0,
         vec![RigFile::new(
             rig_file!("wanderer"),
             vec![
@@ -100,6 +100,14 @@ pub static RIG: LazyLock<Rig> = LazyLock::new(|| {
     )
     .and_then(|rig| rig.with_draw(&DRAW))
     .unwrap_or_else(|e| panic!("the wanderer's rig: {e}"))
+}
+
+/// The rig, its textures by name.
+pub static RIG: LazyLock<Rig> = LazyLock::new(|| {
+    let mut rig = rig_unnamed();
+    rig.use_names(&TEXTURE_NAMES)
+        .unwrap_or_else(|e| panic!("the wanderer's textures: {e}"));
+    rig
 });
 
 /// The wanderer's skeleton: a bone a part at its pivot, unrotated.
@@ -406,3 +414,16 @@ pub fn timing() -> [Clip<(), ()>; 4] {
 pub fn pose_at(skeleton: &Skeleton, clips: &[BoneClip; 4], clip: ClipId, time: f64) -> Pose {
     clips[clip.0 as usize].pose_at(skeleton, time)
 }
+
+/// The wanderer's own textures by name (it loads in an atlas of its own, [`Rig::load`]),
+/// numbered from 900, clear of the engine's own ids and of [`crate::textures::BASE`]'s.
+pub static TEXTURE_NAMES: LazyLock<engine_assets::Registry<engine_assets::Texture>> =
+    LazyLock::new(|| {
+        let names = rig_unnamed().texture_names();
+        let mut b = engine_assets::RegistryBuilder::new();
+        for n in &names {
+            b.add(n, "the wanderer's rig")
+                .unwrap_or_else(|e| panic!("the wanderer's textures: {e}"));
+        }
+        b.finish_at(900)
+    });

@@ -44,4 +44,6 @@ engine-glue = { path = "../AgenticEngine/engine/glue" }
 engine-combat = { path = "../AgenticEngine/engine/combat" }
 # The platformer controller, ported from src/movement.rs (AgenticEngine track C step 1).
 engine-platformer = { path = "../AgenticEngine/engine/platformer" }
+# Assets by name (AgenticEngine track P step 4).
+engine-assets = { path = "../AgenticEngine/engine/assets" }
 

@@ -410,9 +410,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "engine-assets"
+version = "0.1.0"
+
+[[package]]
 name = "engine-audio"
 version = "0.1.0"
 dependencies = [
+ "engine-assets",
  "engine-core",
  "libm",
 ]
@@ -451,6 +456,7 @@ name = "engine-cutout"
 version = "0.1.0"
 dependencies = [
  "engine-agent",
+ "engine-assets",
  "engine-core",
  "engine-render",
 ]
@@ -549,6 +555,7 @@ dependencies = [
 name = "engine-render"
 version = "0.1.0"
 dependencies = [
+ "engine-assets",
  "engine-core",
  "engine-platform",
  "lyon_tessellation",
@@ -948,6 +955,7 @@ name = "lanternfold"
 version = "0.1.0"
 dependencies = [
  "engine-agent",
+ "engine-assets",
  "engine-audio",
  "engine-audio-decode",
  "engine-combat",

@@ -4,11 +4,11 @@
 //! 2026-11-15, "a pop-up book look").
 
 pub use engine_cutout::{Part, PartArt, Rig, RigFile, picture, track};
-use engine_render::atlas::AtlasBuilder;
 use engine_render::color::Color;
 use engine_render::image::Image;
+use engine_render::named::NamedAtlas;
 use engine_render::rig::Skin;
-use engine_render::scene::{TextureId, Visual};
+use engine_render::scene::Visual;
 
 /// The art for part `$id` of rig file `$rig` (`art/rigs/$rig.rig.toml`), embedded: the picture
 /// named (under `art/`), the cutter's mask and the part's log.
@@ -55,10 +55,10 @@ pub(crate) use rig_file;
 pub trait PaperRig {
     /// Adds the parts' pictures to `atlas` with what makes the rig a paper puppet (`DECISIONS.md`,
     /// 2026-11-15, "a pop-up book look"): each part's silhouette grown by `rim_px` pixels
-    /// ([`rim`]), `RIMS` past its texture, and its shadow ([`shadow`]), `SHADOWS` past it. Drawn
+    /// ([`rim`]), named `<part>-rim`, and its shadow ([`shadow`]), `<part>-shadow`. Drawn
     /// as copies of the rig behind it, the rims show only round the whole figure, as if it were
     /// cut in one piece.
-    fn add_paper_to(&self, atlas: &mut AtlasBuilder, rim_px: u32) -> Result<(), String>;
+    fn add_paper_to(&self, atlas: &mut NamedAtlas, rim_px: u32) -> Result<(), String>;
 
     /// The parts' rims, as [`Rig::skin`] places their pictures, tinted `tint`: for a copy of the
     /// rig drawn just behind it.
@@ -70,35 +70,37 @@ pub trait PaperRig {
 }
 
 impl PaperRig for Rig {
-    fn add_paper_to(&self, atlas: &mut AtlasBuilder, rim_px: u32) -> Result<(), String> {
-        for (i, part) in self.parts.iter().enumerate() {
+    fn add_paper_to(&self, atlas: &mut NamedAtlas, rim_px: u32) -> Result<(), String> {
+        let origin = format!("rig {}", self.name);
+        for (name, part) in self.texture_names().iter().zip(&self.parts) {
             let image = picture(part)?;
             let grown = rim(&image, rim_px)?;
-            atlas.add(
-                TextureId(self.textures + SHADOWS + i as u32),
-                shadow(&grown)?,
-            );
-            atlas.add(TextureId(self.textures + RIMS + i as u32), grown);
-            atlas.add(TextureId(self.textures + i as u32), image);
+            let add = |atlas: &mut NamedAtlas, name: &str, image| {
+                atlas.add(name, &origin, image).map_err(|e| e.to_string())
+            };
+            add(atlas, &format!("{name}-shadow"), shadow(&grown)?)?;
+            add(atlas, &format!("{name}-rim"), grown)?;
+            add(atlas, name, image)?;
         }
         Ok(())
     }
 
     fn rim_skin(&self, tint: Color) -> Skin {
-        copy_skin(self, "rim", RIMS, 1.0, tint)
+        copy_skin(self, "rim", "-rim", 1.0, tint)
     }
 
     fn shadow_skin(&self, tint: Color) -> Skin {
-        copy_skin(self, "shadow", SHADOWS, 0.5, tint)
+        copy_skin(self, "shadow", "-shadow", 0.5, tint)
     }
 }
 
-/// [`Rig::skin`] with each texture `offset` on, read at `resolution` of the part's size.
-fn copy_skin(rig: &Rig, what: &str, offset: u32, resolution: f64, tint: Color) -> Skin {
+/// [`Rig::skin`] with each texture swapped for the one named from it with `suffix`, read at
+/// `resolution` of the part's size.
+fn copy_skin(rig: &Rig, what: &str, suffix: &str, resolution: f64, tint: Color) -> Skin {
     let mut skin = rig.skin();
     for entry in &mut skin.entries {
         if let Visual::Sprite(sprite) = &mut entry.visual {
-            sprite.texture = TextureId(sprite.texture.0 + offset);
+            sprite.texture = crate::textures::derived(sprite.texture, suffix);
             sprite.source.width *= resolution;
             sprite.source.height *= resolution;
             sprite.tint = tint;
@@ -108,9 +110,6 @@ fn copy_skin(rig: &Rig, what: &str, offset: u32, resolution: f64, tint: Color) -
     skin
 }
 
-/// How far past a part's texture its rim's and its shadow's are.
-pub const RIMS: u32 = 25;
-pub const SHADOWS: u32 = 50;
 /// The paper's colour: a warm cream.
 const PAPER: [f64; 3] = [236.0, 226.0, 200.0];
 
