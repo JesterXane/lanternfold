@@ -2913,31 +2913,75 @@ fn add_card(
     };
     (scene.add(Pass::World, None, layer, visual, at), shadow)
 }
+/// One backdrop picture as room 1 places it (AgenticEngine track E step 5): its picture by name,
+/// the part of it shown, its anchor and tint, its scene layer, where its node stands, its scale
+/// and mirror, a size when it stretches, and, for a pop-up card, its depth (0 for none) and
+/// whether it folds up into view.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Placement {
+    pub picture: String,
+    pub source: (f64, f64, f64, f64),
+    pub anchor: (f64, f64),
+    pub tint: Color,
+    pub layer: i32,
+    pub at: (f64, f64),
+    pub scale: f64,
+    pub mirror: bool,
+    pub size: Option<(f64, f64)>,
+    pub depth: f64,
+    pub folds: bool,
+}
 
-/// The scene's cards, back to front (`DECISIONS.md`, 2026-11-15: the builder's picks of the
-/// owner's kept takes, and "a pop-up book look"): sky-2, flat and still, filling the view; the far
-/// card, far-trees-2 tiled with mirrored joins on a strip of ground-2 tinted deep blue; the mid
-/// card, the six trunks of both mid-tree pictures standing along a strip of ground-4 tinted pale;
-/// the playfield, its floor of ground-2 and its ledge cut from ground-4; and the ferns' card in
-/// front, clumps of near-foliage 3 and 1 rising from the frame's bottom. Each piece of scenery on
-/// the far, mid and near cards is returned to fold up into view.
-fn backdrop(scene: &mut Scene) -> Vec<Card> {
-    let mut cards = Vec::new();
+/// A piece's placement.
+#[allow(clippy::too_many_arguments)]
+fn piece_card(
+    p: &Piece,
+    source: (f64, f64, f64, f64),
+    anchor: (f64, f64),
+    layer: i32,
+    at: (f64, f64),
+    scale: f64,
+    mirror: bool,
+    depth: f64,
+    folds: bool,
+) -> Placement {
+    Placement {
+        picture: piece_name(p.path),
+        source,
+        anchor,
+        tint: Color::WHITE,
+        layer,
+        at,
+        scale,
+        mirror,
+        size: None,
+        depth,
+        folds,
+    }
+}
+
+/// Room 1's backdrop, back to front, as placed by code.
+pub fn placements() -> Vec<Placement> {
+    let mut out = Vec::new();
     let source = |p: &Piece| (p.bbox.0, p.bbox.1, p.bbox.2 - p.bbox.0, p.bbox.3 - p.bbox.1);
     // The sky's painted middle, scaled to cover the view, still; its amber low, behind the far
     // bands' feet.
     let (sx, sy, sw, sh) = source(&SKY_PIECE);
-    let mut sky = Transform::at(0.0, VIEW.1 * 0.5);
     let cover = (VIEW.0 / sw).max(VIEW.1 / sh) * 1.05;
-    sky.scale = (cover, cover);
-    add_card(
-        scene,
+    out.push(piece_card(
+        &SKY_PIECE,
+        (sx, sy, sw, sh),
+        (0.5, 0.5),
         SKY_LAYER,
-        sprite(SKY_PIECE.texture(), (sx, sy, sw, sh), (0.5, 0.5)),
-        sky,
-    );
+        (0.0, VIEW.1 * 0.5),
+        cover,
+        false,
+        0.0,
+        false,
+    ));
 
-    // The far card: the two bands in turn, overlapping, their feet at y 905.
+    // The far card: the two bands in turn, overlapping, their feet at y 905. A continuous band:
+    // folding one would open a gap at its neighbour.
     let s = card_scale(FAR_DEPTH);
     let scale = 1.0 / s;
     let widest = FARS.iter().map(|p| source(p).2).fold(0.0, f64::max);
@@ -2948,23 +2992,17 @@ fn backdrop(scene: &mut Scene) -> Vec<Card> {
         let p = &FARS[i % FARS.len()];
         let (_, _, w, _) = source(p);
         let hinge = (x + w * scale * 0.5, card_y(905.0, s));
-        let (node, shadow) = add_card(
-            scene,
+        out.push(piece_card(
+            p,
+            source(p),
+            (0.5, 1.0),
             FAR_LAYER,
-            sprite(p.texture(), source(p), (0.5, 1.0)),
-            placed(hinge, scale, i % 3 == 2),
-        );
-        cards.push(Card {
-            node,
-            shadow,
             hinge,
             scale,
-            card: s,
-            half: w * scale * 0.5,
-            mirror: i % 3 == 2,
-            // A continuous band: folding one would open a gap at its neighbour.
-            folds: false,
-        });
+            i % 3 == 2,
+            FAR_DEPTH,
+            false,
+        ));
         x += (w - OVERLAP) * scale;
         i += 1;
     }
@@ -2976,27 +3014,21 @@ fn backdrop(scene: &mut Scene) -> Vec<Card> {
     let (from, to) = card_span(s, 0.0);
     let count = TREES.len();
     for (k, p) in TREES.iter().rev().enumerate() {
-        let (_, _, w, _) = source(p);
         let hinge = (
             from + (to - from) * (k as f64 + 0.15) / count as f64,
             card_y(DISTANT_FEET, s),
         );
-        let (node, shadow) = add_card(
-            scene,
+        out.push(piece_card(
+            p,
+            source(p),
+            (0.5, 1.0),
             DISTANT_LAYER,
-            sprite(p.texture(), source(p), (0.5, 1.0)),
-            placed(hinge, scale, k % 2 == 0),
-        );
-        cards.push(Card {
-            node,
-            shadow,
             hinge,
             scale,
-            card: s,
-            half: w * scale * 0.5,
-            mirror: k % 2 == 0,
-            folds: true,
-        });
+            k % 2 == 0,
+            DISTANT_DEPTH,
+            true,
+        ));
     }
 
     // The mid card: every trunk once, rising from behind the floor, at `TREE_SIZE` of its picture
@@ -3006,106 +3038,139 @@ fn backdrop(scene: &mut Scene) -> Vec<Card> {
     let (from, to) = card_span(s, 0.0);
     let count = TREES.len();
     for (k, p) in TREES.iter().enumerate() {
-        let (_, _, w, _) = source(p);
         let hinge = (
             from + (to - from) * (k as f64 + 0.5) / count as f64,
             card_y(TRUNK_FEET, s),
         );
-        let (node, shadow) = add_card(
-            scene,
+        out.push(piece_card(
+            p,
+            source(p),
+            (0.5, 1.0),
             MID_LAYER,
-            sprite(p.texture(), source(p), (0.5, 1.0)),
-            placed(hinge, scale, k % 2 == 1),
-        );
-        cards.push(Card {
-            node,
-            shadow,
             hinge,
             scale,
-            card: s,
-            half: w * scale * 0.5,
-            mirror: k % 2 == 1,
-            folds: true,
-        });
+            k % 2 == 1,
+            MID_DEPTH,
+            true,
+        ));
     }
 
     // The playfield: dark earth under the floor, then the strips in turn, overlapping, each grass
     // line at the floor.
-    scene.add(
-        Pass::World,
-        None,
-        GROUND_LAYER - 1,
-        Visual::Sprite(Sprite {
-            texture: tex(WHITE),
-            source: Rect {
-                x: 1.0,
-                y: 1.0,
-                width: 2.0,
-                height: 2.0,
-            },
-            size: (WIDTH + 2.0 * MARGIN, 400.0),
-            anchor: (0.0, 0.0),
-            tint: earth(),
-        }),
-        Transform::at(-MARGIN, FLOOR + 40.0),
-    );
+    out.push(Placement {
+        picture: WHITE.to_string(),
+        source: (1.0, 1.0, 2.0, 2.0),
+        anchor: (0.0, 0.0),
+        tint: earth(),
+        layer: GROUND_LAYER - 1,
+        at: (-MARGIN, FLOOR + 40.0),
+        scale: 1.0,
+        mirror: false,
+        size: Some((WIDTH + 2.0 * MARGIN, 400.0)),
+        depth: 0.0,
+        folds: false,
+    });
     let mut x = -STRIP_OVERLAP;
     let mut i = 0;
     while x < WIDTH + STRIP_OVERLAP {
         let (p, grass) = &STRIPS[i % STRIPS.len()];
         let (sx, sy, w, h) = source(p);
-        add_card(
-            scene,
+        out.push(piece_card(
+            p,
+            (sx, sy, w, h),
+            (0.0, (grass - sy) / h),
             GROUND_LAYER,
-            sprite(p.texture(), (sx, sy, w, h), (0.0, (grass - sy) / h)),
-            placed((x, FLOOR), 1.0, false),
-        );
+            (x, FLOOR),
+            1.0,
+            false,
+            0.0,
+            false,
+        ));
         x += w - STRIP_OVERLAP;
         i += 1;
     }
     // The mound, just behind the floor, its base below the floor's grass line.
     let (mw, mh) = MOUND_SIZE;
-    add_card(
-        scene,
-        MOUND_LAYER,
-        sprite(mound(), (0.0, 0.0, mw, mh), (0.0, 0.0)),
-        Transform::at(MOUND_X, FLOOR + MOUND_SINK - MOUND_BASE),
-    );
+    out.push(Placement {
+        picture: piece_name(MOUND_PATH),
+        source: (0.0, 0.0, mw, mh),
+        anchor: (0.0, 0.0),
+        tint: Color::WHITE,
+        layer: MOUND_LAYER,
+        at: (MOUND_X, FLOOR + MOUND_SINK - MOUND_BASE),
+        scale: 1.0,
+        mirror: false,
+        size: None,
+        depth: 0.0,
+        folds: false,
+    });
 
     // The near card: every clump once, rising from below the frame, its top just over the floor.
+    // Kept inside the page: a clump left of `FERN_START` would hang past the book's edge when the
+    // camera is at the start.
     let s = card_scale(NEAR_DEPTH);
     let scale = 1.0 / s;
     let (from, to) = card_span(s, 0.0);
-    // Kept inside the page: a clump left of this would hang past the book's edge when the
-    // camera is at the start.
     let from = from.max(FERN_START);
     let clumps = BUSHES.len();
     for (k, p) in BUSHES.iter().enumerate() {
-        let (_, _, w, h) = source(p);
+        let (_, _, _, h) = source(p);
         // Its top shows a little above the floor, at y 860 to 900 in turn.
         let top = 860.0 + 20.0 * (k % 3) as f64;
         let hinge = (
             from + (to - from) * (k as f64 + 0.3) / clumps as f64,
             card_y(top + h, s),
         );
-        let (node, shadow) = add_card(
-            scene,
+        out.push(piece_card(
+            p,
+            source(p),
+            (0.5, 1.0),
             NEAR_LAYER,
-            sprite(p.texture(), source(p), (0.5, 1.0)),
-            placed(hinge, scale, k % 3 == 1),
-        );
-        cards.push(Card {
-            node,
-            shadow,
             hinge,
             scale,
-            card: s,
-            half: w * scale * 0.5,
-            mirror: k % 3 == 1,
-            folds: true,
-        });
+            k % 3 == 1,
+            NEAR_DEPTH,
+            true,
+        ));
+    }
+    out
+}
+
+/// The scene's cards from `placements`, back to front (`DECISIONS.md`, 2026-11-15: the builder's
+/// picks of the owner's kept takes, and "a pop-up book look"). Each with a depth is a pop-up card,
+/// returned to fold up into view (when it folds) and to scroll by its depth.
+fn build_backdrop(scene: &mut Scene, placements: &[Placement]) -> Vec<Card> {
+    let mut cards = Vec::new();
+    for p in placements {
+        let mut visual = sprite_tinted(tex(&p.picture), p.source, p.anchor, p.tint);
+        if let (Some(size), Visual::Sprite(s)) = (p.size, &mut visual) {
+            s.size = size;
+        }
+        let at = if p.scale == 1.0 && !p.mirror {
+            Transform::at(p.at.0, p.at.1)
+        } else {
+            placed(p.at, p.scale, p.mirror)
+        };
+        let (node, shadow) = add_card(scene, p.layer, visual, at);
+        if p.depth != 0.0 {
+            cards.push(Card {
+                node,
+                shadow,
+                hinge: p.at,
+                scale: p.scale,
+                card: card_scale(p.depth),
+                half: p.source.2 * p.scale * 0.5,
+                mirror: p.mirror,
+                folds: p.folds,
+            });
+        }
     }
     cards
+}
+
+/// The scene's cards, as room 1 places them.
+fn backdrop(scene: &mut Scene) -> Vec<Card> {
+    build_backdrop(scene, &placements())
 }
 
 /// Loads every picture the vignette draws, and its layer groups: the wanderer's parts and the
