@@ -403,12 +403,13 @@ notes = "Shows the pictured pages; ASK: its frame's look."
 [[asset]]
 id = "hud"
 class = "interface"
-purpose = "Glass masks (full, empty), the oil gauge in a little lantern icon, the ember count; top-left, hides when idle"
+purpose = "Health hearts (full, empty), the oil gauge in a little lantern icon, the ember count; top-left, hides when idle"
 source = "Design doc, Look (HUD)"
 layer = "screen"
 states = ["mask-full", "mask-empty"]
+size = "hearts about 48 px tall at 1080p, the lantern gauge about 96 px; painted at 4x"
 status = "planned"
-notes = "ASK: on-screen sizes."
+notes = "Health masks are folded-paper hearts in the kept health charm's teal paper (art round 26); empty is the same heart unfolded flat, uncoloured (round 27). The ember count uses lf-ember-1 and IM Fell English numbers."
 
 [[asset]]
 id = "pause"
@@ -417,16 +418,16 @@ purpose = "Pause screen panels: resume, return to title, quit; inventory and wic
 source = "Design doc, Look (Pause)"
 layer = "screen"
 status = "planned"
-notes = "ASK: panel look."
+notes = "An open storybook spread with tabs on the page edge for Inventory, Wicks, Album and Settings; text in IM Fell English; paper edges by code (art round 27)."
 
 [[asset]]
 id = "title"
 class = "interface"
-purpose = "A title screen, a logo, a cursor, button prompts"
-source = "Not in the design doc"
+purpose = "A painted title page, the painted logotype, a painted cursor, painted button prompts"
+source = "Art rounds 26 and 27"
 layer = "screen"
 status = "planned"
-notes = "ASK: whether each is wanted; the logo's look. Fonts are not made by the image model: ASK where they come from."
+notes = "The logotype \"lanternfold\" is hand-lettered ink and watercolour (round 26). The typeface is IM Fell English (SIL OFL), downloaded, not painted. Button prompts are painted blank paper keys and buttons; the glyph on each is set in IM Fell by code, since the model letters poorly."
 
 # ---------------------------------------------------------------- environments, chapter 1, the Dusk Wood
 
