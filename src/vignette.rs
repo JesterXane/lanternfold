@@ -166,8 +166,9 @@ pub fn level_solids(ground: &Ground) -> engine_physics::Solids {
     with_pieces(ground, &[])
 }
 
-/// The level's solids with `pieces` (boxes: unfolded paper, shut doors) among them.
-pub fn with_pieces(ground: &Ground, pieces: &[lantern::Rect]) -> engine_physics::Solids {
+/// Room 1's fixed solids (the walls and the ceiling) and its ground line's points, as the physics
+/// takes them (AgenticEngine track E step 5: room 1 as data).
+pub fn static_solids(ground: &Ground) -> (Vec<SolidBox>, Vec<IVec2>) {
     let wall = |x: f64, w: f64| SolidBox {
         aabb: Aabb::new(IVec2::new(x as i32, -1000), IVec2::new(w as i32, 2000)),
         layer: 1,
@@ -187,7 +188,12 @@ pub fn with_pieces(ground: &Ground, pieces: &[lantern::Rect]) -> engine_physics:
         layer: 1,
         height: None,
     };
-    let mut boxes = vec![wall(-200.0, 200.0), wall(END, 400.0), ceiling];
+    (vec![wall(-200.0, 200.0), wall(END, 400.0), ceiling], points)
+}
+
+/// The level's solids with `pieces` (boxes: unfolded paper, shut doors) among them.
+pub fn with_pieces(ground: &Ground, pieces: &[lantern::Rect]) -> engine_physics::Solids {
+    let (mut boxes, points) = static_solids(ground);
     boxes.extend(pieces.iter().map(|r| SolidBox {
         aabb: Aabb::new(
             IVec2::new(r.x.round() as i32, r.y.round() as i32),
@@ -749,7 +755,7 @@ const FLARE_FLASH: f64 = 0.3;
 pub const CEILING: f64 = -150.0;
 
 /// Where the wanderer starts: a little in from the left, on the floor.
-const START: (f64, f64) = (240.0, FLOOR - HERO_SIZE.1);
+pub const START: (f64, f64) = (240.0, FLOOR - HERO_SIZE.1);
 
 /// The camera's rig: a window and push zone along x with a spring, the level's bounds.
 fn camera_rig() -> CameraRig {
