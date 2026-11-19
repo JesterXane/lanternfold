@@ -1,0 +1,7 @@
+# The art session's round 30 sheet (DECISIONS.md, 2026-11-19, "The art session", round 30): the HUD
+# health lantern, the oil droplet gauge and the one-word logo. The owner keeps.
+format = 1
+id = "round-30"
+title = "lanternfold: the health lantern, the oil gauge and the one-word logo"
+per_recipe = 16
+recipes = ["lf-hud-lantern", "lf-hud-oil", "lf-logo"]
