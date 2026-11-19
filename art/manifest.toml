@@ -310,9 +310,9 @@ depth = 0
 pivot = [0.5, 0.5]
 status = "planned"
 recipes = ["lf-ember", "lf-oil-flask", "lf-glass-fragment", "lf-health-charm", "lf-oil-vessel"]
-masters = ["masters/pickup/lf-ember-1.png", "masters/pickup/lf-oil-flask-1.png", "masters/pickup/lf-glass-fragment-1.png"]
-status = "in-progress"
-notes = "Folded-paper charms (round 23). Kept: the ember core lf-ember-1 (round 21; code sparks and glow), the oil droplet lf-oil-flask-1 and the paper star lf-glass-fragment-1 (round 24). Open: the health heart and the oil vessel (round-23 takes left unmarked). ASK: the staff upgrade's look; sizes."
+masters = ["masters/pickup/lf-ember-1.png", "masters/pickup/lf-oil-flask-1.png", "masters/pickup/lf-glass-fragment-1.png", "masters/pickup/lf-health-charm-1.png", "masters/pickup/lf-oil-vessel-1.png"]
+status = "kept"
+notes = "Folded-paper charms (round 23). Kept: the ember core lf-ember-1 (round 21; code sparks and glow), the oil droplet lf-oil-flask-1 and the paper star lf-glass-fragment-1 (round 24). The health heart lf-health-charm-1 and the paper lantern-jar lf-oil-vessel-1 (round 25). ASK: the staff upgrade's look; sizes."
 
 [[asset]]
 id = "dropped-remains"
@@ -333,7 +333,9 @@ purpose = "Slow Burn, Ember Wick, Wide Flare, Mentor's Flame: an icon each, and 
 source = "Design doc, NPCs, upgrades and quests"
 status = "planned"
 recipes = ["lf-wick-slow-burn", "lf-wick-ember", "lf-wick-wide-flare", "lf-wick-mentor"]
-notes = "Four icons, plus up to three world objects. Paper twists (round 23); the round-23 takes were left unmarked. ASK: their look again."
+masters = ["masters/pickup/lf-wick-slow-burn-1.png", "masters/pickup/lf-wick-ember-1.png", "masters/pickup/lf-wick-wide-flare-1.png", "masters/pickup/lf-wick-mentor-1.png"]
+status = "kept"
+notes = "Four paper-twist charms (round 23), kept round 25; lf-wick-slow-burn-2 is also kept but unused. Each serves as the icon and the world object where found. ASK: sizes."
 
 [[asset]]
 id = "spore-vent"
