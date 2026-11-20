@@ -408,9 +408,10 @@ source = "Design doc, Look (HUD)"
 layer = "screen"
 states = ["mask-full", "mask-empty"]
 recipes = ["lf-hud-lantern", "lf-hud-oil"]
+masters = ["masters/interface/lf-hud-lantern-1.png", "masters/interface/lf-hud-oil-1.png"]
 size = "health lanterns about 48 px tall at 1080p, the oil droplet about 96 px; painted at 4x"
 status = "planned"
-notes = "Health is a row of small folded-paper lanterns, a lost point an unlit, crumpled one (art round 30, replacing round 26's hearts and round 27's unfolded heart); the empty lantern is painted from the kept full one. The oil gauge is the kept oil droplet made larger; code fills it amber from the bottom (round 30). The ember count uses lf-ember-1 and IM Fell English numbers."
+notes = "Health is a row of small folded-paper lanterns, a lost point an unlit, crumpled one (art round 30, replacing round 26's hearts and round 27's unfolded heart); the full one is lf-hud-lantern-1 (round 31); the empty lantern is painted from it (not yet made). The oil gauge is the kept oil droplet made larger, lf-hud-oil-1 (round 31); code fills it amber from the bottom (round 30). The ember count uses lf-ember-1 and IM Fell English numbers."
 
 [[asset]]
 id = "pause"
@@ -430,7 +431,7 @@ recipes = ["lf-title-page", "lf-logo", "lf-button-key", "lf-button-key-wide", "l
 masters = ["masters/interface/lf-title-page-1.png", "masters/interface/lf-logo-1.png", "masters/interface/lf-button-key-1.png", "masters/interface/lf-button-key-2.png", "masters/interface/lf-button-key-wide-1.png", "masters/interface/lf-button-pad-1.png", "masters/interface/lf-button-pad-2.png", "masters/interface/lf-button-shoulder-1.png"]
 layer = "screen"
 status = "planned"
-notes = "The logotype \"lanternfold\" is hand-lettered ink and watercolour (round 26), one word (round 30); lf-logo-1 reads \"Lantern fold\" and stays until a one-word take is kept. The typeface is IM Fell English (SIL OFL), downloaded, not painted. Button prompts are painted blank paper keys and buttons; the glyph on each is set in IM Fell by code, since the model letters poorly."
+notes = "The logotype \"lanternfold\" is hand-lettered ink and watercolour (round 26), lf-logo-1 reads \"Lantern fold\", two words, kept (rounds 29 and 31; round 31 replaces round 30's one-word answer). The typeface is IM Fell English (SIL OFL), downloaded, not painted. Button prompts are painted blank paper keys and buttons; the glyph on each is set in IM Fell by code, since the model letters poorly."
 
 # ---------------------------------------------------------------- environments, chapter 1, the Dusk Wood
 

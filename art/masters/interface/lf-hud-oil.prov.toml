@@ -1,0 +1,276 @@
+format = 1
+asset = "lf-hud-oil"
+recipe_hash = "da5b43c9feaa4af9"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-19"
+variant = 0
+file = "v000.png"
+sha256 = "08a88b9ce9fa15f5213ef3e26fdcc8038f5cf741adc8dd25284fa25cad2c460f"
+seed = "17913482273103768868"
+gpu_seconds = 44.954
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, 2D game art, the same folded paper oil droplet shape and folds, simplified into a small game icon, a bolder ink outline, its paper pale even cream with only faint amber at the very tip, front view, centred, small in the frame, one single object alone, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, watermark, frame, signature, cropped, background scenery, people, hands, ground, grass, drop shadow, paper border, white border, cream square, card, glow halo, light rays, sparkles, paper crane, origami bird, origami animal, second object, lettering, letters, numbers, symbols, writing, text, multiple drops, glass, bottle, metal, realistic"
+reference = "6805d406bcfb68ff473fd11fcb75ce9c67160c90676a6d42cdeb979501f73d36"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-19"
+variant = 1
+file = "v001.png"
+sha256 = "f0254a70402f548a34f93e6535484ae7595f9ff29773a2e6a17a44df57a6a25e"
+seed = "5421695090124972219"
+gpu_seconds = 37.069
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, 2D game art, the same folded paper oil droplet shape and folds, simplified into a small game icon, a bolder ink outline, its paper pale even cream with only faint amber at the very tip, front view, centred, small in the frame, one single object alone, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, watermark, frame, signature, cropped, background scenery, people, hands, ground, grass, drop shadow, paper border, white border, cream square, card, glow halo, light rays, sparkles, paper crane, origami bird, origami animal, second object, lettering, letters, numbers, symbols, writing, text, multiple drops, glass, bottle, metal, realistic"
+reference = "6805d406bcfb68ff473fd11fcb75ce9c67160c90676a6d42cdeb979501f73d36"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 0
+file = "v000.png"
+sha256 = "08a88b9ce9fa15f5213ef3e26fdcc8038f5cf741adc8dd25284fa25cad2c460f"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 31665874.0
+lightness_low = 0.04220149868526389
+lightness_high = 0.963646018376994
+chroma_high = 0.14641637403419097
+pure_black = 0.007858207229650443
+pure_white = 0.0
+share_within = 0.9272682004608495
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 0
+file = "v000.png"
+sha256 = "08a88b9ce9fa15f5213ef3e26fdcc8038f5cf741adc8dd25284fa25cad2c460f"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.3276339174388475
+masters_hash = "e52189432bf97434"
+nearest = "lf-lost-page-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 0
+file = "v000.png"
+sha256 = "08a88b9ce9fa15f5213ef3e26fdcc8038f5cf741adc8dd25284fa25cad2c460f"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.007415585623816984
+compared = 1.0
+lightness = 0.5161661338670586
+distance = 0.5163885148033777
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 0
+file = "v000.png"
+sha256 = "08a88b9ce9fa15f5213ef3e26fdcc8038f5cf741adc8dd25284fa25cad2c460f"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 124639.0
+box_width = 367.0
+box_height = 563.0
+fill = 0.6032252288005575
+feet_line = 806.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 0
+file = "v000.png"
+sha256 = "08a88b9ce9fa15f5213ef3e26fdcc8038f5cf741adc8dd25284fa25cad2c460f"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.7993905535804977
+cast_hash = "1d1a4e37f03616a8"
+nearest = "lf-oil-flask-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 0
+file = "v000.png"
+sha256 = "08a88b9ce9fa15f5213ef3e26fdcc8038f5cf741adc8dd25284fa25cad2c460f"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.7301027638605528
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 1
+file = "v001.png"
+sha256 = "f0254a70402f548a34f93e6535484ae7595f9ff29773a2e6a17a44df57a6a25e"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 21530842.0
+lightness_low = 0.0
+lightness_high = 0.9679049046956779
+chroma_high = 0.13573125633273556
+pure_black = 0.025549116936532255
+pure_white = 0.0
+share_within = 0.8626561840916394
+findings = ["fail palette.no_pure_black: 2.55% of the image is pure black (#000000), above the 1.02% `palette.no_pure_black` allows"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 1
+file = "v001.png"
+sha256 = "f0254a70402f548a34f93e6535484ae7595f9ff29773a2e6a17a44df57a6a25e"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.34017643888784616
+masters_hash = "e52189432bf97434"
+nearest = "lf-lost-page-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 1
+file = "v001.png"
+sha256 = "f0254a70402f548a34f93e6535484ae7595f9ff29773a2e6a17a44df57a6a25e"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.02082482422192314
+compared = 0.9742091458954092
+lightness = 0.4508323562936132
+distance = 0.467520955363456
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 1
+file = "v001.png"
+sha256 = "f0254a70402f548a34f93e6535484ae7595f9ff29773a2e6a17a44df57a6a25e"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 84766.0
+box_width = 297.0
+box_height = 457.0
+fill = 0.6245238674122701
+feet_line = 778.0
+edge_touch = 0.0
+stray = 0.00023594365665479083
+pieces = 6.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 1
+file = "v001.png"
+sha256 = "f0254a70402f548a34f93e6535484ae7595f9ff29773a2e6a17a44df57a6a25e"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.7941176470588235
+cast_hash = "1d1a4e37f03616a8"
+nearest = "lf-oil-flask-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-19"
+variant = 1
+file = "v001.png"
+sha256 = "f0254a70402f548a34f93e6535484ae7595f9ff29773a2e6a17a44df57a6a25e"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.6062291905209154
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-20"
+variant = 0
+tile = 7
+sheet = "round-30"
+
+[[event]]
+kind = "selected"
+actor = "owner"
+date = "2026-11-20"
+variant = 0
+sheet = "round-30"
+master = "lf-hud-oil-1.png"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-20"
+variant = 1
+tile = 8
+sheet = "round-30"
