@@ -437,7 +437,7 @@ const FLAME_RADIUS: f64 = 380.0;
 /// The lantern drawn a little larger than the figure's hand would hold (a storybook lantern), so it
 /// reads at the wanderer's size; and how much of the scene's light its painted glass takes: none (it is
 /// lit from within, so it shows as painted, never bleached by its own light).
-const LANTERN_SIZE: f64 = 1.35;
+pub(crate) const LANTERN_SIZE: f64 = 1.35;
 const LANTERN_LIT: f32 = 0.0;
 /// The far leg's shade: the near leg's picture darkened and cooled, in shadow behind the body.
 fn far_shade() -> Color {
@@ -645,6 +645,8 @@ pub struct Built {
     pub wanderer: Wanderer,
     pub beetle: ThornBeetle,
     pub pieces: Pieces,
+    /// Whether every power is on, with the try-out pieces and the double jump's page.
+    pub tryout: bool,
 }
 
 /// A light-sealed door's nodes: its card and shadow, its seal's light, and the seal's glow
@@ -1074,6 +1076,7 @@ pub fn build(tryout: bool) -> Built {
             wanderer,
             beetle,
             pieces,
+            tryout,
         }
     }
 }
@@ -2447,6 +2450,7 @@ pub(crate) fn texture_names() -> Vec<String> {
     let (folds, doors) = crate::room::tryout();
     out.extend((0..folds.len()).map(|i| format!("card/fold-{i}")));
     out.extend((0..doors.len()).map(|i| format!("card/door-{i}")));
+    out.push(crate::pages::CARD.to_string());
     out
 }
 
@@ -2474,8 +2478,6 @@ const NEAR_DEPTH: f64 = -350.0;
 fn card_scale(depth: f64) -> f64 {
     DISTANCE / (DISTANCE + depth)
 }
-
-
 
 /// How far left of the level the camera may see: the book's edge, past the page.
 const MARGIN: f64 = 260.0;
@@ -2703,7 +2705,6 @@ fn book(scene: &mut Scene) {
     );
 }
 
-
 /// How far up (0 flat, 1 standing) a piece hinged at screen x `x`, `half` screen pixels wide each
 /// way, stands: up as it comes `FOLD_BAND` in from either side of the screen (its own half width
 /// counted), down again as it leaves.
@@ -2724,8 +2725,6 @@ const BEETLE_HALF: f64 = 80.0;
 /// flat it lies before (a sliver, so it never vanishes outright).
 const FOLD_BAND: f64 = 300.0;
 const FOLD_FLAT: f64 = 0.02;
-
-
 
 /// A piece of scenery standing on a card: its node, its hinge (its base, in its card's units), its
 /// sprite's scale, its card's scale, and its half width (card units); whether it folds up into view.
@@ -2969,6 +2968,7 @@ pub fn load(gpu: &Gpu, renderer: &mut Renderer) -> Result<(), String> {
     named_add(&mut named, GUTTER, gutter()?)?;
     named_add(&mut named, FACING, facing()?)?;
     named_add(&mut named, RING, paper::ring()?)?;
+    named_add(&mut named, crate::pages::CARD, crate::pages::card()?)?;
     let (folds, doors) = crate::room::tryout();
     for (i, f) in folds.iter().enumerate() {
         let card = paper::card(
@@ -3004,6 +3004,7 @@ pub fn load(gpu: &Gpu, renderer: &mut Renderer) -> Result<(), String> {
     }
     renderer.load_atlas(gpu, &atlas)?;
     renderer.set_groups(groups())?;
+    crate::pages::load(gpu, renderer)?;
     Ok(())
 }
 

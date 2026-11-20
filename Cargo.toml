@@ -48,6 +48,8 @@ engine-platformer = { path = "../AgenticEngine/engine/platformer" }
 engine-assets = { path = "../AgenticEngine/engine/assets" }
 # Rooms as data (AgenticEngine track E step 5).
 engine-rooms = { path = "../AgenticEngine/engine/rooms" }
+# The pictured pages (AgenticEngine track L step 4).
+engine-story = { path = "../AgenticEngine/engine/story" }
 
 
 [dev-dependencies]

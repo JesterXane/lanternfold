@@ -13,8 +13,10 @@ use engine_testkit::pixels::{Rasterizer, block_on, gpu};
 use lanternfold::vignette::{self, Action, VIEW};
 use lanternfold::world::Play;
 
-/// Recorded on WARP on 2026-11-19, before the move to data.
-const ROOM_ONE: u64 = 0xe9651ab2add94d98;
+/// Recorded on WARP on 2026-11-19, before the move to data, which kept it byte for byte; recorded
+/// again the same day at the engine's track L step 4, when the double jump's page's card joined the
+/// atlas and repacked it: one pixel of 2,073,600 moved by one level.
+const ROOM_ONE: u64 = 0xc9d6d8cb587def8a;
 
 #[test]
 fn room_one_draws_as_recorded() {

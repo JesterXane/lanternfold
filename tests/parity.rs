@@ -126,25 +126,27 @@ fn walk_run() -> Vec<(u32, u64)> {
 /// never learns the paper power or flares, kept its hashes); and both again on Nov 18 when the
 /// engine's track O step 5 gave every drawn item a `response` field, so the frame's Debug text grew
 /// (the play didn't change: a dump before and after track H step 5 matched line for line). Each
-/// `(step, hash)`.
+/// `(step, hash)`. Both again on Nov 19 at the engine's track L step 4: the double jump's page's card,
+/// `page/paper`, renumbered the textures after it (the walk's hashes with texture ids blanked were
+/// the same before and after), and the try-out run now draws the page.
 const TRYOUT: [(u32, u64); 9] = [
-    (100, 0x9e70d37d2107473c),
-    (200, 0x1d53733bb3b96758),
-    (300, 0xdd444ba8b7abae32),
-    (400, 0x5e741155d4bcd6f9),
-    (500, 0xbb3b9f85182841a9),
-    (600, 0x25e5f912899755cd),
-    (700, 0x0c230d7982b84ae7),
-    (800, 0xde22c20185488e8f),
-    (820, 0x64753983c14ffec7),
+    (100, 0x290314b7a3f5c7f3),
+    (200, 0x95bbed1e5096217e),
+    (300, 0x65122c765f3d72b6),
+    (400, 0xd19a4a18e9c49df9),
+    (500, 0x3acec132467f43a3),
+    (600, 0xe99913151a685deb),
+    (700, 0x4e2ef28854f269c5),
+    (800, 0xe011e3b0908edb74),
+    (820, 0xe999ea1f42479bb4),
 ];
 const WALK: [(u32, u64); 6] = [
-    (100, 0xab42a4b1c062d45e),
-    (200, 0xcd48839f2027fca7),
-    (300, 0xcd82908fd885fcb4),
-    (400, 0xc10222d3427d8b39),
-    (500, 0x1dc0d6e6669b1470),
-    (600, 0x3b4445e87b1aaec5),
+    (100, 0x1b5ede9d7e2cd1cb),
+    (200, 0x16b391736c0c967d),
+    (300, 0x9ed21662872e7928),
+    (400, 0x23ef5d0f5165562e),
+    (500, 0x4ff35540a18e3032),
+    (600, 0x598ae9f6299baec6),
 ];
 
 #[test]

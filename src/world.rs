@@ -48,6 +48,8 @@ pub struct StepState {
     pub begun: Option<(f64, bool)>,
     pub movement: Option<Moved>,
     pub midway: Option<Halfway>,
+    /// Whether the wanderer double jumped this step, for the pictured pages (`crate::pages`).
+    pub double_jumped: bool,
 }
 
 /// The world and the systems that step it.
@@ -157,11 +159,15 @@ fn move_wanderer(
     mut wanderers: Query<&mut Wanderer>,
 ) {
     step.movement = None;
+    step.double_jumped = false;
     if let Some((dt, playing)) = step.begun {
         let mut moved = None;
         wanderers.for_each(|w| {
             moved = Some(Ctx::move_wanderer(w, &scenery.0, &step.input, dt, playing));
         });
+        step.double_jumped = moved
+            .as_ref()
+            .is_some_and(|m: &Moved| m.events.contains(&crate::movement::Event::DoubleJumped));
         step.movement = moved;
     }
 }
@@ -281,6 +287,19 @@ fn place_scene(
     scatter(pieces, &mut parts);
 }
 
+/// The pictured pages: the double jump's folds away once the double jump is used, and shows
+/// the jump's button for the device used last (AgenticEngine track L step 4).
+fn show_pages(
+    step: Res<StepState>,
+    mut stage: ResMut<Stage>,
+    mut pages: ResMut<crate::pages::Pages>,
+) {
+    let Some((dt, _)) = step.begun else {
+        return;
+    };
+    pages.step(&mut stage.scene, &step.input, dt, step.double_jumped);
+}
+
 impl Play {
     /// The game, its first room with every power and the try-out pieces when `tryout`
     /// ([`build`]).
@@ -298,7 +317,11 @@ impl Play {
             wanderer,
             beetle,
             pieces,
+            tryout,
         } = built;
+        let mut stage = stage;
+        // The pictured pages, on the stage's screen pass (AgenticEngine track L step 4).
+        let pages = crate::pages::Pages::new(&mut stage.scene, tryout);
         let mut world = World::new();
         // The level's fixed solids; the pieces' boxes join them through their entities.
         world.insert_resource(Scenery(level_solids(&ground)));
@@ -307,6 +330,7 @@ impl Play {
         world.insert_resource(run);
         world.insert_resource(ground);
         world.insert_resource(Sounds(heard));
+        world.insert_resource(pages);
         let wanderer = world.spawn((wanderer,));
         let beetle = world.spawn((beetle,));
         let lamp = world.spawn((pieces.lamp,));
@@ -338,6 +362,7 @@ impl Play {
             begun: None,
             movement: None,
             midway: None,
+            double_jumped: false,
         });
         let mut phases = Phases::new();
         phases.add(Phase::Physics, begin);
@@ -349,6 +374,7 @@ impl Play {
         phases.add(Phase::Physics, finish_after_beetle.after("step_beetle"));
         phases.add(Phase::Physics, follow_camera.after("finish_after_beetle"));
         phases.add(Phase::Physics, place_scene.after("follow_camera"));
+        phases.add(Phase::Physics, show_pages.after("place_scene"));
         phases
             .build(&mut world)
             .unwrap_or_else(|errors| panic!("the game's systems: {errors:?}"));
@@ -376,6 +402,11 @@ impl Play {
         self.world
             .resource::<T>()
             .expect("the game's resources are there from the start")
+    }
+
+    /// The pictured pages.
+    pub fn pages(&self) -> &crate::pages::Pages {
+        self.resource::<crate::pages::Pages>()
     }
 
     /// What is drawn.

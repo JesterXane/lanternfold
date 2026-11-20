@@ -12,6 +12,7 @@ pub mod figure;
 pub mod lantern;
 pub mod map;
 pub mod movement;
+pub mod pages;
 pub mod paper;
 pub mod room;
 pub mod sound;

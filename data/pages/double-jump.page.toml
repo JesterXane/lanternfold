@@ -1,0 +1,19 @@
+# The double jump's pictured page (AgenticEngine track L step 4): the wanderer looping a double
+# jump, with jump's button for the device used last. The card is painted in code until the art
+# session paints the pictured pages.
+
+[page]
+name = "page/double-jump"
+card = "page/paper"
+size = [480, 360]
+
+[figure]
+name = "wanderer"
+clip = "double-jump"
+at = [0.5, 0.8]
+scale = 0.2
+
+[glyph]
+action = "jump"
+at = [0.5, 0.9]
+size = 48
