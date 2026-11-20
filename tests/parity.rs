@@ -128,17 +128,18 @@ fn walk_run() -> Vec<(u32, u64)> {
 /// (the play didn't change: a dump before and after track H step 5 matched line for line). Each
 /// `(step, hash)`. Both again on Nov 19 at the engine's track L step 4: the double jump's page's card,
 /// `page/paper`, renumbered the textures after it (the walk's hashes with texture ids blanked were
-/// the same before and after), and the try-out run now draws the page.
+/// the same before and after), and the try-out run now draws the page. The try-out run's again the
+/// same day when the page's glyph moved up from 0.9 to 0.86 of the card, clear of its torn edge.
 const TRYOUT: [(u32, u64); 9] = [
-    (100, 0x290314b7a3f5c7f3),
-    (200, 0x95bbed1e5096217e),
-    (300, 0x65122c765f3d72b6),
-    (400, 0xd19a4a18e9c49df9),
-    (500, 0x3acec132467f43a3),
-    (600, 0xe99913151a685deb),
-    (700, 0x4e2ef28854f269c5),
-    (800, 0xe011e3b0908edb74),
-    (820, 0xe999ea1f42479bb4),
+    (100, 0x1ed2f2212a75703b),
+    (200, 0x970ef5df5dafa732),
+    (300, 0xb4a5d437f31509ae),
+    (400, 0xa75707201c3f0f58),
+    (500, 0xf03fa84d9f337e16),
+    (600, 0xd4745b6d68a287fa),
+    (700, 0x14131f79ed2c44f6),
+    (800, 0xe8abe733396570c1),
+    (820, 0x80721733516dec34),
 ];
 const WALK: [(u32, u64); 6] = [
     (100, 0x1b5ede9d7e2cd1cb),
