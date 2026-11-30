@@ -39,6 +39,9 @@ pub struct Room {
     pub shrine: bool,
     pub boss: bool,
     pub finale: bool,
+    /// Its room file, once it is built (AgenticEngine track D step 3; its `DECISIONS.md`,
+    /// 2026-11-30, "Track D step 3, lanternfold's room 1 and map").
+    pub file: Option<String>,
 }
 
 /// A way between two rooms (indices into [`Map::rooms`]) and the moves its obstacles need.
@@ -138,6 +141,10 @@ pub fn read(text: &str) -> Result<Map, String> {
             shrine: flag(table, "shrine")?,
             boss: flag(table, "boss")?,
             finale: flag(table, "finale")?,
+            file: match table.get("file") {
+                None => None,
+                Some(_) => Some(string(table, "file")?),
+            },
         });
     }
     let room = |id: &str| -> Result<usize, String> {
@@ -254,6 +261,33 @@ impl Map {
     }
 
     /// Everything that breaks the teaching rule, as sentences; empty when the map holds to it.
+    /// The ways (by index) whose two rooms are both built: they have room files.
+    pub fn built_ways(&self) -> Vec<usize> {
+        self.ways
+            .iter()
+            .enumerate()
+            .filter(|(_, w)| self.rooms[w.from].file.is_some() && self.rooms[w.to].file.is_some())
+            .map(|(i, _)| i)
+            .collect()
+    }
+
+    /// The ways between built rooms, checked by their geometry (AgenticEngine track D step 3):
+    /// until how such a way is crossed (from which area to which, through which exits) is
+    /// decided, each is reported rather than passed over, so the first one built asks for it
+    /// (mine). None are built today.
+    pub fn check_built(&self) -> Vec<String> {
+        self.built_ways()
+            .into_iter()
+            .map(|i| {
+                let w = &self.ways[i];
+                format!(
+                    "the way between {} and {} joins two built rooms, but how a way between rooms \n                     is crossed isn't decided yet (AgenticEngine track D): ask",
+                    self.rooms[w.from].name, self.rooms[w.to].name
+                )
+            })
+            .collect()
+    }
+
     pub fn check(&self) -> Vec<String> {
         let mut problems = Vec::new();
         let all: Moves = if self.moves.len() == 32 {

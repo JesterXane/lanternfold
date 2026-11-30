@@ -220,3 +220,47 @@ needs = ["a"]
         "{problems:?}"
     );
 }
+
+// ---- AgenticEngine track D step 3 (its `DECISIONS.md`, 2026-11-30, "Track D step 3,
+// lanternfold's room 1 and map"): a built room's file, and the ways between built rooms. ----
+
+#[test]
+fn a_built_room_gives_its_file_and_ways_between_built_rooms_are_found() {
+    // A page, since the map reader requires one.
+    let page = "
+[[page]]
+room = \"two\"
+place = \"a shelf\"
+needs = [\"a\"]
+";
+    let text = tiny(GOOD_WAYS, page)
+        .replace(
+            "teaches = \"a\"",
+            "teaches = \"a\"\nfile = \"data/rooms/one.room.toml\"",
+        )
+        .replace(
+            "teaches = \"b\"",
+            "teaches = \"b\"\nfile = \"data/rooms/two.room.toml\"",
+        );
+    let m = read(&text).unwrap();
+    assert_eq!(m.rooms[0].file.as_deref(), Some("data/rooms/one.room.toml"));
+    assert_eq!(m.rooms[2].file, None);
+    // One to two: both built. Two to three: three isn't.
+    assert_eq!(m.built_ways(), [0]);
+    // Until how such a way is crossed is decided, it is reported, not passed over.
+    let found = m.check_built();
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert!(
+        found[0].contains("One") && found[0].contains("Two"),
+        "{found:?}"
+    );
+    // A file that isn't a string is refused.
+    assert!(read(&text.replace("\"data/rooms/one.room.toml\"", "1")).is_err());
+}
+
+#[test]
+fn todays_map_has_no_ways_between_built_rooms() {
+    let m = map::map();
+    assert!(m.built_ways().is_empty());
+    assert_eq!(m.check_built(), Vec::<String>::new());
+}
