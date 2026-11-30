@@ -21,6 +21,11 @@ path = "src/main.rs"
 name = "lanternfold-shots"
 path = "src/shots.rs"
 
+# Room 1's try-out ways proved and reported (AgenticEngine track D step 4).
+[[bin]]
+name = "reach"
+path = "src/bin/reach.rs"
+
 # The engine is a path dependency on the sibling folder (DECISIONS.md, 2026-11-16, "The repo").
 # These are the bar test's, whose forest is the first room (docs/plan.md, step 1).
 [dependencies]

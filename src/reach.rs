@@ -13,7 +13,7 @@
 use engine_core::vec::IVec2;
 use engine_physics::{Aabb, GroundLine, SolidBox, Solids};
 use engine_platformer::Tuning;
-use engine_reach::{Pieces, Problem, ROOM_BUDGET, check_room_bounds};
+use engine_reach::{Pieces, Problem, ROOM_BUDGET, RoomCheck};
 
 use crate::lantern::Rect;
 use crate::vignette::HERO_SIZE;
@@ -83,7 +83,13 @@ impl Pieces for Tryout {
 
 /// Room 1's try-out ways proved over `tryout` with `tuning`, within a room's budget.
 pub fn check(tuning: &Tuning, tryout: &Tryout) -> Vec<Problem> {
-    check_room_bounds(
+    room_check(tuning, tryout).problems
+}
+
+/// [`check`] with the steps used, for the printed report (`engine_reach::report`; the `reach`
+/// binary, AgenticEngine track D step 4).
+pub fn room_check(tuning: &Tuning, tryout: &Tryout) -> RoomCheck {
+    engine_reach::check(
         &crate::room::ROOM,
         tryout,
         tuning,

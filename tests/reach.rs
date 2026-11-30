@@ -53,3 +53,24 @@ fn the_first_step_before_nov_17_needs_a_held_jump() {
         "{found:#?}"
     );
 }
+
+/// AgenticEngine track D step 4 (its `DECISIONS.md`, 2026-11-30, "Track D step 4, the reach
+/// report"): `cargo run --release --bin reach` prints this report.
+#[test]
+fn the_report_shows_both_ways_proved() {
+    let c = lanternfold::reach::room_check(&lanternfold::movement::tuning(), &Tryout::new());
+    let text = engine_reach::report(&lanternfold::room::ROOM, &c);
+    assert!(
+        text.starts_with("lanternfold/room-1: 2 ways, 0 with problems"),
+        "{text}"
+    );
+    assert!(
+        text.contains("start -> step-1, needs paper: proved"),
+        "{text}"
+    );
+    assert!(
+        text.contains("start -> beyond, needs flare, with paper, double-jump"),
+        "{text}"
+    );
+    assert!(text.contains("escapes: none"), "{text}");
+}
