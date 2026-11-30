@@ -1,0 +1,276 @@
+format = 1
+asset = "lf-lumen-lantern"
+recipe_hash = "47fe84e87792e063"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-30"
+variant = 0
+file = "v000.png"
+sha256 = "93585c2d4eaa464d92938bce4c3853eb4c386da47e7dd055b7884a54603ee163"
+seed = "13712782094808311579"
+gpu_seconds = 39.492
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, 2D game art, only the same little lantern she holds, alone with no girl, upright on its base, the same shape, metal and glass, its glass dark and unlit, side-on, centred, small in the frame, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, watermark, frame, signature, cropped, background scenery, ground, grass, drop shadow, paper border, white border, cream square, card, glow halo, light rays, sparkles, lettering, text, girl, figure, person, hand, cloak, flame, fire, lit, multiple lanterns"
+reference = "7c55c2be8e305063b4093ac9e77ff16966f0c4e03b4c0fffb65b3b101b1da3af"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-30"
+variant = 1
+file = "v001.png"
+sha256 = "ca68b3859d60f376068b57e27626084986465d1b28351d63840088123d14bea8"
+seed = "12405965609081385765"
+gpu_seconds = 36.395
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, 2D game art, only the same little lantern she holds, alone with no girl, upright on its base, the same shape, metal and glass, its glass dark and unlit, side-on, centred, small in the frame, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, watermark, frame, signature, cropped, background scenery, ground, grass, drop shadow, paper border, white border, cream square, card, glow halo, light rays, sparkles, lettering, text, girl, figure, person, hand, cloak, flame, fire, lit, multiple lanterns"
+reference = "7c55c2be8e305063b4093ac9e77ff16966f0c4e03b4c0fffb65b3b101b1da3af"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 0
+file = "v000.png"
+sha256 = "93585c2d4eaa464d92938bce4c3853eb4c386da47e7dd055b7884a54603ee163"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "fail"
+weight = 22493627.0
+lightness_low = 0.0
+lightness_high = 0.8679317618788158
+chroma_high = 0.07165924682463094
+pure_black = 0.014421729319153377
+pure_white = 3.2720378976676374e-5
+share_within = 0.9373699937320024
+findings = ["fail palette.no_pure_black: 1.44% of the image is pure black (#000000), above the 1.02% `palette.no_pure_black` allows"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 0
+file = "v000.png"
+sha256 = "93585c2d4eaa464d92938bce4c3853eb4c386da47e7dd055b7884a54603ee163"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.33380733845784616
+masters_hash = "93f5228cc0c01c24"
+nearest = "lf-lost-page-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 0
+file = "v000.png"
+sha256 = "93585c2d4eaa464d92938bce4c3853eb4c386da47e7dd055b7884a54603ee163"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.024876468343677967
+compared = 0.9997909078886701
+lightness = 0.3616330761178534
+distance = 0.39367698932370904
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 0
+file = "v000.png"
+sha256 = "93585c2d4eaa464d92938bce4c3853eb4c386da47e7dd055b7884a54603ee163"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 88595.0
+box_width = 262.0
+box_height = 475.0
+fill = 0.711892326235436
+feet_line = 780.0
+edge_touch = 0.0
+stray = 0.0
+pieces = 1.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 0
+file = "v000.png"
+sha256 = "93585c2d4eaa464d92938bce4c3853eb4c386da47e7dd055b7884a54603ee163"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.7826747720364742
+cast_hash = "6f5ce8c6566868ce"
+nearest = "lf-tallow-body-torso-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 0
+file = "v000.png"
+sha256 = "93585c2d4eaa464d92938bce4c3853eb4c386da47e7dd055b7884a54603ee163"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.3851672578135058
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 1
+file = "v001.png"
+sha256 = "ca68b3859d60f376068b57e27626084986465d1b28351d63840088123d14bea8"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 17130017.0
+lightness_low = 0.06764677983734288
+lightness_high = 0.8384093282057928
+chroma_high = 0.07939675909366559
+pure_black = 0.0010177456332938842
+pure_white = 0.0
+share_within = 0.9857356825740453
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 1
+file = "v001.png"
+sha256 = "ca68b3859d60f376068b57e27626084986465d1b28351d63840088123d14bea8"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.3529031400173045
+masters_hash = "93f5228cc0c01c24"
+nearest = "lf-lost-page-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 1
+file = "v001.png"
+sha256 = "ca68b3859d60f376068b57e27626084986465d1b28351d63840088123d14bea8"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.032893020479781196
+compared = 0.9937191414444377
+lightness = 0.2600476385474798
+distance = 0.3056499795872384
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 1
+file = "v001.png"
+sha256 = "ca68b3859d60f376068b57e27626084986465d1b28351d63840088123d14bea8"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 67428.0
+box_width = 216.0
+box_height = 499.0
+fill = 0.6255845023380093
+feet_line = 770.0
+edge_touch = 0.0
+stray = 1.4830634157916592e-5
+pieces = 2.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 1
+file = "v001.png"
+sha256 = "ca68b3859d60f376068b57e27626084986465d1b28351d63840088123d14bea8"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.7218406593406593
+cast_hash = "6f5ce8c6566868ce"
+nearest = "lf-hud-lantern-empty-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 1
+file = "v001.png"
+sha256 = "ca68b3859d60f376068b57e27626084986465d1b28351d63840088123d14bea8"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.43507983970165387
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 1
+tile = 6
+sheet = "round-38"
+
+[[event]]
+kind = "selected"
+actor = "owner"
+date = "2026-11-30"
+variant = 1
+sheet = "round-38"
+master = "lf-lumen-lantern-1.png"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 0
+tile = 7
+sheet = "round-38"

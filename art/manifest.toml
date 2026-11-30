@@ -95,8 +95,8 @@ class = "page"
 purpose = "Lumen, Tallow's sister: on the opening and ending pages"
 source = "Design doc, Premise; DECISIONS.md rounds 23 and 31"
 status = "planned"
-recipes = ["lf-lumen"]
-masters = ["masters/page/lf-lumen-1.png"]
+recipes = ["lf-lumen", "lf-lumen-taken", "lf-lumen-lantern"]
+masters = ["masters/page/lf-lumen-1.png", "masters/page/lf-lumen-taken-1.png", "masters/page/lf-lumen-lantern-1.png"]
 notes = "Kept lf-lumen-1 (round 36). A young Lamplighter like Tallow: the same cloak and hood in warm amber, smaller, with her own little lantern; pop-up page pieces only, no rig (art round 34)."
 
 [[asset]]
@@ -105,8 +105,8 @@ class = "page"
 purpose = "Ashen, the rogue Void agent: on the pages, and glimpsed in play"
 source = "Design doc, Premise; DECISIONS.md round 3"
 status = "planned"
-recipes = ["lf-ashen"]
-masters = ["masters/page/lf-ashen-1.png"]
+recipes = ["lf-ashen", "lf-ashen-grasp"]
+masters = ["masters/page/lf-ashen-1.png", "masters/page/lf-ashen-grasp-1.png"]
 notes = "Kept lf-ashen-1 (round 36). Torn, charred black paper, tall and faceless, edges crumbling into grey ash (art round 34). Page pieces, no rig; the in-play glimpse is the same figure on a far card, darkened to a silhouette by code."
 
 # ---------------------------------------------------------------- creatures (rigged cut-outs)
