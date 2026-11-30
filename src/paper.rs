@@ -327,13 +327,3 @@ fn burst(
     }
     (root, ends)
 }
-
-/// How far up a fold is drawn for how far up it is (0 to 1): springing up past full and settling
-/// back, as a pop-up's paper does.
-pub fn pop(up: f64) -> f64 {
-    let t = up.clamp(0.0, 1.0);
-    // An ease-out-back: overshoots by about 8 % near the end.
-    const S: f64 = 1.4;
-    let u = t - 1.0;
-    1.0 + u * u * ((S + 1.0) * u + S)
-}

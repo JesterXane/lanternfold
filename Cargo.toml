@@ -78,6 +78,8 @@ engine-story = { path = "../AgenticEngine/engine/story" }
 engine-reach = { path = "../AgenticEngine/engine/reach" }
 # The play tool: scripted runs with frames, contact sheets and a log (AgenticEngine track D+Q step 5).
 engine-play = { path = "../AgenticEngine/engine/play" }
+# The pop-up kit (AgenticEngine track F).
+engine-popup = { path = "../AgenticEngine/engine/popup" }
 # The agent's service, behind the `agent` feature (AgenticEngine track D+Q step 6c).
 engine-ecs-agent = { path = "../AgenticEngine/engine/ecs-agent", optional = true }
 # WARP for the play binary's frames, behind the `play` feature.

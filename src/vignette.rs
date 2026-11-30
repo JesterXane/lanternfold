@@ -42,7 +42,7 @@ use engine_render::simulation::Simulation;
 use engine_render::spectacle::{Impact, Place, impact};
 use engine_render::transform::Transform;
 
-use crate::lantern::{self, Door, Fold, Folding, Kind, Lantern};
+use crate::lantern::{self, Door, Fold, Folding, Lantern};
 use crate::movement::{self, Body, Controls, Event, Powers, Tuning};
 use crate::paper;
 use engine_core::vec::IVec2;
@@ -1818,36 +1818,13 @@ impl Ctx<'_> {
             }
         }
 
-        // The paper: a step stands up from its foot, a bridge swings down from upright at its
-        // hinge, each springing past and settling (`paper::pop`), trembling before it folds back.
+        // The paper, as the engine's pop-up pieces (AgenticEngine track F step 1): a step stands up
+        // from its foot, a bridge swings down from upright at its hinge, each springing past and
+        // settling, trembling before it folds back.
         let t = &pc.lamp.tuning;
         for piece in &pc.folds {
             let (fold, node, shadow) = (&piece.fold, piece.card, piece.shadow);
-            let r = fold.rect;
-            let shown = paper::pop(fold.up);
-            let tremble = if fold.trembling(t) {
-                engine_core::math::sin(self.run.time * 52.0) * 0.025
-            } else {
-                0.0
-            };
-            let at = match fold.kind {
-                Kind::Step => {
-                    // Its card is drawn from its bottom-left corner.
-                    let mut at = Transform::at(r.x, r.y + r.h);
-                    at.scale = (1.0, shown.max(FOLD_FLAT));
-                    at.rotation = tremble;
-                    at
-                }
-                Kind::Bridge(side) => {
-                    let side = f64::from(side);
-                    let hinge = if side > 0.0 { r.x } else { r.x + r.w };
-                    let mut at = Transform::at(hinge, r.y + r.h);
-                    // Hinged at its right end, it is drawn mirrored, out to the left.
-                    at.scale = (side, 1.0);
-                    at.rotation = -side * std::f64::consts::FRAC_PI_2 * (1.0 - shown) + tremble;
-                    at
-                }
-            };
+            let at = fold.piece().pose(fold.up, fold.trembling(t), self.run.time);
             set(scene, node, at);
             let mut fallen = at;
             fallen.translation.0 += FIGURE_SHADOW.0;
@@ -1858,9 +1835,7 @@ impl Ctx<'_> {
         // sealed and fades as it opens.
         for piece in &pc.doors {
             let (door, nodes) = (&piece.door, &piece.nodes);
-            let r = door.rect;
-            let mut at = Transform::at(r.x, r.y + r.h);
-            at.scale = (1.0 - 0.9 * ramp(door.open), 1.0);
+            let at = door.piece().pose(door.open, false, 0.0);
             set(scene, nodes.card, at);
             let mut fallen = at;
             fallen.translation.0 += FIGURE_SHADOW.0;

@@ -199,6 +199,17 @@ impl Fold {
         self.up >= 1.0 && self.dark >= t.fold_delay * 0.5 && self.dark < t.fold_delay
     }
 
+    /// Its drawn piece (AgenticEngine track F step 1): a step stands up from its foot, a bridge
+    /// swings down about its hinge, each springing past (the engine's `Curve::POP`) and trembling.
+    pub fn piece(&self) -> engine_popup::Piece {
+        let r = self.rect;
+        let motion = match self.kind {
+            Kind::Step => engine_popup::Motion::Stand,
+            Kind::Bridge(side) => engine_popup::Motion::Swing(side),
+        };
+        engine_popup::Piece::new((r.x, r.y, r.w, r.h), motion, engine_popup::Curve::POP).trembles()
+    }
+
     /// Whether it bears weight: fully unfolded.
     pub fn solid(&self) -> bool {
         self.up >= 1.0
@@ -239,6 +250,16 @@ impl Door {
         if self.opening {
             self.open = (self.open + dt / t.door_time).min(1.0);
         }
+    }
+
+    /// Its drawn piece (AgenticEngine track F step 1): a page hinged at its left edge, eased open.
+    pub fn piece(&self) -> engine_popup::Piece {
+        let r = self.rect;
+        engine_popup::Piece::new(
+            (r.x, r.y, r.w, r.h),
+            engine_popup::Motion::Page,
+            engine_popup::Curve::Smooth,
+        )
     }
 
     /// Whether it still blocks the way.
