@@ -100,3 +100,11 @@ pub fn card_text(approval: &Approval) -> (String, String) {
         "Y APPROVE   A ALLOW ALL   N REFUSE".into(),
     )
 }
+
+// ---- The window's side: the service served each step, the debug shapes, and the approval card.
+// Native only: the MCP server is (no transport reaches a page), so the web build has no agent. ----
+
+#[cfg(not(target_arch = "wasm32"))]
+mod window;
+#[cfg(not(target_arch = "wasm32"))]
+pub use window::{Agent, CARD_MESHES};

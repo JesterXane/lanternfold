@@ -87,3 +87,45 @@ fn the_tools_change_this_game_once_approved() {
     assert!(play.wanderer().powers.double_jump, "the rest stay");
     assert!(play.debug_view());
 }
+
+/// The window's side (track D+Q step 6c): served each step; while a write waits, the card shows
+/// over the play and the Y, A and N keys answer it; with the view asked for, the solids are the
+/// scene's debug shapes.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn the_card_shows_while_a_write_waits_and_the_keys_answer_it() {
+    use engine_platform::input::Key;
+    use engine_render::scene::Visual;
+    use lanternfold::agent::{Agent, CARD_MESHES};
+    let mut play = Play::new(true);
+    let mut agent = Agent::new(&mut play, false);
+    let card = |play: &Play| {
+        play.scene()
+            .frame(1.0, (1920.0, 1080.0))
+            .screen
+            .items
+            .iter()
+            .filter(
+                |i| matches!(i.visual, Visual::Mesh { mesh, .. } if CARD_MESHES.contains(&mesh)),
+            )
+            .count()
+    };
+    let handle = agent.handle();
+    let session = handle.open_session(&agent.token(), "claude").unwrap();
+    let ticket = handle.send_as(session, "debug.view", r#"{"on": true}"#);
+    agent.after_step(&mut play);
+    assert_eq!(card(&play), 3, "the card's paper and its two lines");
+    assert_eq!(agent.take_shapes().len(), 3, "its shapes to load");
+    // A key the card doesn't use passes on; Y answers.
+    assert!(!agent.key(Key::KeyQ));
+    assert!(agent.key(Key::KeyY));
+    agent.after_step(&mut play);
+    assert!(ticket.try_take().unwrap().is_ok());
+    assert_eq!(card(&play), 0, "answered, the card goes");
+    assert!(!agent.key(Key::KeyY), "no card, Y is the game's");
+    assert!(play.debug_view());
+    assert!(
+        !play.scene().frame(1.0, (1920.0, 1080.0)).debug.is_empty(),
+        "the solids drawn"
+    );
+}

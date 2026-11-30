@@ -21,7 +21,7 @@ use engine_core::scaled_clock::ScaledClock;
 use engine_core::skeleton::{Pose, Skeleton};
 use engine_core::slots::Slot;
 use engine_host::{AudioInfo, AudioSetup, Config, Game, Graphics, GraphicsConfig};
-use engine_platform::input::{ActionMap, Button, InputFrame, Key, PadButton, PadSlot};
+use engine_platform::input::{ActionMap, Button, InputEvent, InputFrame, Key, PadButton, PadSlot};
 use engine_platform::viewport::{Fit, Viewport};
 use engine_render::atlas::AtlasBuilder;
 use engine_render::bloom::Bloom;
@@ -3054,6 +3054,10 @@ pub struct VignetteGame {
     tuning_file: Option<engine_platformer::TuningFile>,
     #[cfg(all(feature = "dev-reload", not(target_arch = "wasm32")))]
     tuning_tried: bool,
+    /// With `agent`, the agent's service, MCP server and approval card (AgenticEngine track D+Q step
+    /// 6c), begun on the first step.
+    #[cfg(all(feature = "agent", not(target_arch = "wasm32")))]
+    agent: Option<crate::agent::Agent>,
 }
 
 impl Game for VignetteGame {
@@ -3088,10 +3092,37 @@ impl Game for VignetteGame {
         bind(map);
     }
 
+    /// With `agent`, the approval card takes Y, A and N while it shows (AgenticEngine track D+Q step
+    /// 6c); every other event goes to the map.
+    fn input(&mut self, event: InputEvent, map: &mut ActionMap<Action>) {
+        #[cfg(all(feature = "agent", not(target_arch = "wasm32")))]
+        if let InputEvent::KeyDown { key, repeat: false } = event
+            && self.agent.as_mut().is_some_and(|a| a.key(key))
+        {
+            return;
+        }
+        map.handle(event);
+    }
+
+    /// Whether an agent asked for the debug overlay (`debug.view`, with `agent`).
+    fn debug_view(&self) -> bool {
+        #[cfg(all(feature = "agent", not(target_arch = "wasm32")))]
+        return self.play.debug_view();
+        #[cfg(not(all(feature = "agent", not(target_arch = "wasm32"))))]
+        false
+    }
+
     fn step(&mut self, input: &InputFrame<Action>) {
         #[cfg(all(feature = "dev-reload", not(target_arch = "wasm32")))]
         self.reload_tuning();
         self.play.step(input);
+        #[cfg(all(feature = "agent", not(target_arch = "wasm32")))]
+        {
+            let play = &mut self.play;
+            self.agent
+                .get_or_insert_with(|| crate::agent::Agent::new(play, true))
+                .after_step(play);
+        }
         self.steps += 1;
         if let Some(audio) = &mut self.audio {
             let play = &self.play;
@@ -3182,6 +3213,16 @@ impl Game for VignetteGame {
     fn render(&mut self, graphics: &mut Graphics, _target: &engine_render::gpu::Target) -> bool {
         if self.fps.is_some() {
             self.gpu_times.extend(graphics.renderer.take_gpu_timings());
+        }
+        // The approval card's shapes, loaded before the host draws the scene (with `agent`).
+        #[cfg(all(feature = "agent", not(target_arch = "wasm32")))]
+        if let Some(agent) = &mut self.agent {
+            for (id, shape) in agent.take_shapes() {
+                graphics.renderer.remove_shape(id);
+                if let Err(e) = graphics.renderer.add_shape(graphics.gpu, id, shape) {
+                    eprintln!("lanternfold: the approval card: {e}");
+                }
+            }
         }
         false
     }
