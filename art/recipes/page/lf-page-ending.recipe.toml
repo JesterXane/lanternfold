@@ -7,14 +7,15 @@ class = "page"
 place = "roots-below"
 route = "model"
 brief = "The ending page's backdrop: the edge of the Roots Below at dusk, painted for the page; Tallow (his rig) stands on it in beat 1. Each take a different one."
-seed = 17801
+# Round 38: every first take painted a small figure on the ledge; Tallow is the rig, added by code.
+seed = 17851
 gpu_seconds = 60
 
 [model]
 workflow = "templates/flux2-klein-base-4b.api.json"
 workflow_sha256 = "291be701711d583a3ce24920a6874c1a59a63092a186b40339bbfa46d0e38dd9"
-prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, the edge of the dusk forest where the ground gives way to a deep hollow of great pale knotted roots twisting down into teal and indigo darkness, a mossy ledge in the foreground left for a small figure to stand on looking out, tall dark trunks framing the sides, a faint distant gap far down in the roots where a light might be, quiet and eerie, the whole picture filling the frame"
-negative = "photograph, 3d render, watermark, signature, frame, border, paper edge, book, lettering, text, people, figure, creature, glow halo, light rays"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, the edge of the dusk forest where the ground gives way to a deep hollow of great pale knotted roots twisting down into teal and indigo darkness, an empty bare mossy ledge in the foreground left, nobody on it, no person anywhere, tall dark trunks framing the sides, a faint distant gap far down in the roots where a light might be, quiet and eerie, the whole picture filling the frame"
+negative = "photograph, 3d render, watermark, signature, frame, border, paper edge, book, lettering, text, people, person, figure, silhouette, child, traveller, hooded figure, creature, glow halo, light rays"
 width = 1344
 height = 768
 
