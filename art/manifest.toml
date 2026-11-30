@@ -115,8 +115,9 @@ class = "effect"
 purpose = "Painted ink smear arcs for the guardian's staff sweep and leaping slam, placed by code"
 source = "DECISIONS.md, art round 45"
 recipes = ["lf-smear-sweep", "lf-smear-slam"]
+masters = ["masters/character/lf-smear-sweep-1.png", "masters/character/lf-smear-slam-1.png"]
 layer = "playfield"
-status = "planned"
+status = "kept"
 notes = "The sweep's low horizontal arc and the slam's downward arc with its impact splash (art round 45). The light burst is code."
 
 [[asset]]
@@ -125,8 +126,9 @@ class = "effect"
 purpose = "Painted spore-cloud puffs for the spore puffers' bursts; code scales, drifts and fades them, and the flare burns them away"
 source = "DECISIONS.md, art round 44"
 recipes = ["lf-spore-puff"]
+masters = ["masters/creature/lf-spore-puff-1.png"]
 layer = "playfield"
-status = "planned"
+status = "kept"
 notes = "Fine spores and updrafts are code particles (art round 44)."
 
 # ---------------------------------------------------------------- creatures (rigged cut-outs)

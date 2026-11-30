@@ -1,0 +1,400 @@
+format = 1
+asset = "lf-spore-puff"
+recipe_hash = "57e1292bdfedfdba"
+route = "model"
+source_type = "trainedAlgorithmicMedia"
+disclosure = "graphics"
+
+[bible]
+name = "bar-test"
+format = 1
+hash = "cbdb3b0e9b7f10df"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-30"
+variant = 0
+file = "v000.png"
+sha256 = "754868f21ac259098db9d7facde36e220ec65830f712f94c420f61eb392184b4"
+seed = "11206037006895377878"
+gpu_seconds = 27.999
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, 2D game art, a single soft billowing cloud of fungal spores, a rounded puff of loose dusty watercolour in pale moss green and sickly ochre, speckled with tiny ink-dotted spores, its edges breaking into scattered specks, centred, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, watermark, frame, signature, cropped, background scenery, ground, grass, drop shadow, paper border, white border, card, glow halo, light rays, sparkles, lettering, text, figure, person, hand, staff, weapon, mushroom, fungus cap, smoke stack, fire, multiple clouds"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-30"
+variant = 1
+file = "v001.png"
+sha256 = "2767054a1d312dbfbe1ad0719f7fb4a3e92a742b98647a932372f17d9d2be098"
+seed = "17331459841406506028"
+gpu_seconds = 17.141
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, 2D game art, a single soft billowing cloud of fungal spores, a rounded puff of loose dusty watercolour in pale moss green and sickly ochre, speckled with tiny ink-dotted spores, its edges breaking into scattered specks, centred, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, watermark, frame, signature, cropped, background scenery, ground, grass, drop shadow, paper border, white border, card, glow halo, light rays, sparkles, lettering, text, figure, person, hand, staff, weapon, mushroom, fungus cap, smoke stack, fire, multiple clouds"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "generated"
+actor = "tool"
+date = "2026-11-30"
+variant = 2
+file = "v002.png"
+sha256 = "fd4bc05c69234f858732bafb1568d0b51ef8730cd7218366c831f76b8cc62a38"
+seed = "4977650626702523072"
+gpu_seconds = 17.072
+runner = "ComfyUI 0.44.0 (Python 3.13.14, PyTorch 2.14.1+cu130) on cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, 2D game art, a single soft billowing cloud of fungal spores, a rounded puff of loose dusty watercolour in pale moss green and sickly ochre, speckled with tiny ink-dotted spores, its edges breaking into scattered specks, centred, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, watermark, frame, signature, cropped, background scenery, ground, grass, drop shadow, paper border, white border, card, glow halo, light rays, sparkles, lettering, text, figure, person, hand, staff, weapon, mushroom, fungus cap, smoke stack, fire, multiple clouds"
+weights = ["flux-2-klein-base-4b.safetensors 9c5fed22b76baea749d88fc2abe3ad53245e7b21a0d353a762665eea00043b92 Apache-2.0 (read 2026-11-10)", "qwen_3_4b.safetensors 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a Apache-2.0 (read 2026-11-10)", "flux2-vae.safetensors 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3 Apache-2.0 (read 2026-11-10)", "birefnet.safetensors 9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154 MIT (read 2026-11-10)"]
+width = 1024
+height = 1024
+bits = 8
+color = "rgba"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 0
+file = "v000.png"
+sha256 = "754868f21ac259098db9d7facde36e220ec65830f712f94c420f61eb392184b4"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 49077304.0
+lightness_low = 0.2373861327153174
+lightness_high = 0.8754890605776969
+chroma_high = 0.0920630902727327
+pure_black = 0.0
+pure_white = 0.0
+share_within = 0.9687301079130182
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 0
+file = "v000.png"
+sha256 = "754868f21ac259098db9d7facde36e220ec65830f712f94c420f61eb392184b4"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.3320689396156897
+masters_hash = "9e088e21f5784d48"
+nearest = "lf-wick-slow-burn-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 0
+file = "v000.png"
+sha256 = "754868f21ac259098db9d7facde36e220ec65830f712f94c420f61eb392184b4"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.022425803992819165
+compared = 0.8363326119073449
+lightness = -0.06539493116598416
+distance = 0.2178364764556875
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 0
+file = "v000.png"
+sha256 = "754868f21ac259098db9d7facde36e220ec65830f712f94c420f61eb392184b4"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 193131.0
+box_width = 683.0
+box_height = 447.0
+fill = 0.6325920976347932
+feet_line = 756.0
+edge_touch = 0.0
+stray = 0.00584577307630572
+pieces = 23.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 0
+file = "v000.png"
+sha256 = "754868f21ac259098db9d7facde36e220ec65830f712f94c420f61eb392184b4"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.7839758776653026
+cast_hash = "03d8ca0be4e89961"
+nearest = "bt-thorn-beetle-body-fill-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 0
+file = "v000.png"
+sha256 = "754868f21ac259098db9d7facde36e220ec65830f712f94c420f61eb392184b4"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.734259629298633
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 1
+file = "v001.png"
+sha256 = "2767054a1d312dbfbe1ad0719f7fb4a3e92a742b98647a932372f17d9d2be098"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 36960144.0
+lightness_low = 0.3302092263666927
+lightness_high = 0.8874862742097425
+chroma_high = 0.099302779246013
+pure_black = 0.0
+pure_white = 0.0
+share_within = 0.9522581946650425
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 1
+file = "v001.png"
+sha256 = "2767054a1d312dbfbe1ad0719f7fb4a3e92a742b98647a932372f17d9d2be098"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.3598576371895161
+masters_hash = "9e088e21f5784d48"
+nearest = "lf-wick-slow-burn-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 1
+file = "v001.png"
+sha256 = "2767054a1d312dbfbe1ad0719f7fb4a3e92a742b98647a932372f17d9d2be098"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.01905352425033842
+compared = 0.9006831662219672
+lightness = -0.0736753370014552
+distance = 0.22970197655308444
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 1
+file = "v001.png"
+sha256 = "2767054a1d312dbfbe1ad0719f7fb4a3e92a742b98647a932372f17d9d2be098"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 145502.0
+box_width = 579.0
+box_height = 366.0
+fill = 0.6866087186311428
+feet_line = 679.0
+edge_touch = 0.0
+stray = 0.00013058239749281798
+pieces = 2.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 1
+file = "v001.png"
+sha256 = "2767054a1d312dbfbe1ad0719f7fb4a3e92a742b98647a932372f17d9d2be098"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.8437108232344338
+cast_hash = "03d8ca0be4e89961"
+nearest = "bt-thorn-beetle-body-fill-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 1
+file = "v001.png"
+sha256 = "2767054a1d312dbfbe1ad0719f7fb4a3e92a742b98647a932372f17d9d2be098"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.7577763019995689
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 2
+file = "v002.png"
+sha256 = "fd4bc05c69234f858732bafb1568d0b51ef8730cd7218366c831f76b8cc62a38"
+critic = "pixel"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+weight = 46760882.0
+lightness_low = 0.213448021302911
+lightness_high = 0.881110258855091
+chroma_high = 0.0941088229616116
+pure_black = 3.637655936429942e-5
+pure_white = 0.0
+share_within = 0.9815323201132091
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 2
+file = "v002.png"
+sha256 = "fd4bc05c69234f858732bafb1568d0b51ef8730cd7218366c831f76b8cc62a38"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.35058066500526236
+masters_hash = "9e088e21f5784d48"
+nearest = "lf-wick-slow-burn-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 2
+file = "v002.png"
+sha256 = "fd4bc05c69234f858732bafb1568d0b51ef8730cd7218366c831f76b8cc62a38"
+critic = "halo"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+edge_share = 0.016875494350170727
+compared = 0.9270370656674013
+lightness = -0.10804685697326788
+distance = 0.2036495802078254
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 2
+file = "v002.png"
+sha256 = "fd4bc05c69234f858732bafb1568d0b51ef8730cd7218366c831f76b8cc62a38"
+critic = "geometry"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "report"
+area = 184082.0
+box_width = 648.0
+box_height = 439.0
+fill = 0.6471005933800164
+feet_line = 704.0
+edge_touch = 0.0
+stray = 0.00024445627492095915
+pieces = 7.0
+findings = ["report characters.canvas: `characters.canvas` is pending: this image is 1024 by 1024", "report characters.thumbnail_height: `characters.thumbnail_height` is pending, so how the shape reads small wasn't measured"]
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 2
+file = "v002.png"
+sha256 = "fd4bc05c69234f858732bafb1568d0b51ef8730cd7218366c831f76b8cc62a38"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.7947483588621445
+cast_hash = "03d8ca0be4e89961"
+nearest = "bt-thorn-beetle-body-fill-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 2
+file = "v002.png"
+sha256 = "fd4bc05c69234f858732bafb1568d0b51ef8730cd7218366c831f76b8cc62a38"
+critic = "ground"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+figure = 0.7410991392975664
+backdrop_hash = "2d06800538d394c2"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 0
+tile = 0
+sheet = "round-46"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 1
+tile = 1
+sheet = "round-46"
+
+[[event]]
+kind = "selected"
+actor = "owner"
+date = "2026-11-30"
+variant = 1
+sheet = "round-46"
+master = "lf-spore-puff-1.png"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 2
+tile = 2
+sheet = "round-46"
