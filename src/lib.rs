@@ -14,6 +14,7 @@ pub mod map;
 pub mod movement;
 pub mod pages;
 pub mod paper;
+pub mod reach;
 pub mod room;
 pub mod sound;
 pub mod textures;

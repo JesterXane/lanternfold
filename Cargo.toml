@@ -50,6 +50,8 @@ engine-assets = { path = "../AgenticEngine/engine/assets" }
 engine-rooms = { path = "../AgenticEngine/engine/rooms" }
 # The pictured pages (AgenticEngine track L step 4).
 engine-story = { path = "../AgenticEngine/engine/story" }
+# Room 1's try-out checked by the reachability checker (AgenticEngine track D step 3).
+engine-reach = { path = "../AgenticEngine/engine/reach" }
 
 
 [dev-dependencies]

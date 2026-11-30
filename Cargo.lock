@@ -552,6 +552,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "engine-reach"
+version = "0.1.0"
+dependencies = [
+ "engine-core",
+ "engine-physics",
+ "engine-platformer",
+ "engine-rooms",
+]
+
+[[package]]
 name = "engine-render"
 version = "0.1.0"
 dependencies = [
@@ -1006,6 +1016,7 @@ dependencies = [
  "engine-physics",
  "engine-platform",
  "engine-platformer",
+ "engine-reach",
  "engine-render",
  "engine-rooms",
  "engine-story",

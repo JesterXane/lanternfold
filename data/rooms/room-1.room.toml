@@ -1261,3 +1261,30 @@ at = [1500.0, -150.0]
 size = [70.0, 1050.0]
 seal = [1535.0, 775.0]
 tryout = true
+
+# The try-out's areas and ways (AgenticEngine track D step 3; DECISIONS.md, 2026-11-30, "Track D
+# step 3, lanternfold's room 1 and map"), checked with its pieces by `src/reach.rs`: the floor
+# before the paper steps, the first step's top, and the floor past the door.
+
+[[area]]
+name = "start"
+box = [0, 600, 680, 300]
+
+[[area]]
+name = "step-1"
+box = [700, 700, 160, 80]
+
+[[area]]
+name = "beyond"
+box = [1580, 600, 3290, 300]
+
+[[way]]
+from = "start"
+to = "step-1"
+needs = ["paper"]
+
+[[way]]
+from = "start"
+to = "beyond"
+needs = ["flare"]
+with = ["paper", "double-jump", "wall-jump", "dash", "glide"]
