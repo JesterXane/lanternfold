@@ -1,0 +1,28 @@
+# Opening beat 2: Ashen leaning in, reaching and grasping, an edit of its keep (lf-ashen-1).
+# (DECISIONS.md, 2026-11-30, "The art session", rounds 34 and 37.) The owner keeps.
+format = 1
+id = "lf-ashen-grasp"
+kind = "image"
+class = "page"
+place = "dusk-forest"
+route = "model"
+brief = "Opening beat 2: Ashen leaning in, reaching and grasping, an edit of its keep (lf-ashen-1). Each take a different one."
+seed = 17601
+gpu_seconds = 100
+
+[model]
+workflow = "templates/flux2-klein-base-4b-edit-cutout.api.json"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+reference = "ffd19f51eb51b64e3f0ea87ca0f486a5922293a1ed6f6dec6b147cf11bb209eb"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, 2D game art, the same tall faceless figure of torn charred black paper strips, now leaning forward and lunging to the right, both long thin arms reaching out ahead with grasping fingers, its torn strips streaming behind it, ash flakes shedding off, side-on facing right, the whole figure in frame, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, watermark, frame, signature, cropped, background scenery, ground, grass, drop shadow, paper border, white border, cream square, card, glow halo, light rays, sparkles, lettering, text, face, eyes, mouth, fire, flames, second figure, girl, child"
+width = 1024
+height = 1024
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }
+reference = { node = "90", input = "image" }

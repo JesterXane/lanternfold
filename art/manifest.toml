@@ -368,7 +368,7 @@ class = "page"
 purpose = "The opening narrated page: the two siblings at dusk, Ashen tearing Lumen away, her lantern dimming; folds down into room 1"
 source = "Design doc, Premise; DECISIONS.md round 15"
 status = "planned"
-notes = "Pop-up pieces that code stands up, moves and folds flat (art round 34). Three beats: the siblings at dusk with their lanterns; Ashen tears out of the page and takes Lumen; her lantern dims and the page folds into room 1 (15 to 20 s). ASK when painting: its backdrop."
+notes = "Pop-up pieces that code stands up, moves and folds flat (art round 34). Three beats: the siblings at dusk with their lanterns; Ashen tears out of the page and takes Lumen; her lantern dims and the page folds into room 1 (15 to 20 s). It stands on the kept Dusk Wood cards (round 37). Beat 2 uses two new poses, Lumen struggling (lf-lumen-taken) and Ashen grasping (lf-ashen-grasp), moved by code (round 37)."
 
 [[asset]]
 id = "page-ending"
@@ -376,7 +376,7 @@ class = "page"
 purpose = "The closing narrated page and its tease: Lumen's fading lantern and Ashen shown"
 source = "Design doc, Scope; DECISIONS.md rounds 3 and 17"
 status = "planned"
-notes = "Pop-up pieces (art round 34). Two beats: Tallow at the edge of the Roots Below, looking on; the tease, Lumen's lantern faint far off with Ashen beside it, then \"to be continued\" in IM Fell. ASK when painting: its backdrop."
+notes = "Pop-up pieces (art round 34). Two beats: Tallow at the edge of the Roots Below, looking on; the tease, Lumen's lantern faint far off with Ashen beside it, then \"to be continued\" in IM Fell. Its backdrop is painted for the page, an edge-of-the-roots dusk scene (lf-page-ending, round 37); Lumen's lantern alone is lf-lumen-lantern."
 
 [[asset]]
 id = "pictured-pages"
@@ -392,7 +392,7 @@ class = "page"
 purpose = "The page curl between chapters, about 1.5 s"
 source = "Design doc, World and rooms; DECISIONS.md round 18"
 status = "planned"
-notes = "One painted paper back with faint show-through, used for every turn; code bends it (art round 34)."
+notes = "All code: plain paper colour and grain, nothing painted (art round 37, replacing round 34's painted back; the lf-page-back recipe is retired)."
 
 [[asset]]
 id = "pages-album"
