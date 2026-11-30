@@ -10,6 +10,10 @@ publish = false
 # The play tool's binary with the debug overlay in its frames (AgenticEngine `DECISIONS.md`, 2026-11-30,
 # "Track D+Q step 5c, the play tool's debug view"): `cargo run --release --features play --bin play`.
 play = ["engine-play/debug-view", "engine-glue/debug-view", "dep:engine-testkit"]
+# The agent's service and MCP tools in the window, dev builds only (AgenticEngine `DECISIONS.md`,
+# 2026-11-30, "Track D+Q step 6, the agent tools and the rough report"):
+# `cargo run --features agent --bin lanternfold-window`.
+agent = ["dep:engine-ecs-agent", "engine-glue/agent", "engine-glue/debug-view", "engine-host/debug-view"]
 # The dev build's tuning reload: `cargo run --bin lanternfold-window --features dev-reload` watches
 # data/movement.toml and plays each good save at once (AgenticEngine track C step 4).
 dev-reload = ["engine-platformer/dev-reload"]
@@ -68,6 +72,8 @@ engine-story = { path = "../AgenticEngine/engine/story" }
 engine-reach = { path = "../AgenticEngine/engine/reach" }
 # The play tool: scripted runs with frames, contact sheets and a log (AgenticEngine track D+Q step 5).
 engine-play = { path = "../AgenticEngine/engine/play" }
+# The agent's service, behind the `agent` feature (AgenticEngine track D+Q step 6c).
+engine-ecs-agent = { path = "../AgenticEngine/engine/ecs-agent", optional = true }
 # WARP for the play binary's frames, behind the `play` feature.
 engine-testkit = { path = "../AgenticEngine/engine/testkit", optional = true }
 

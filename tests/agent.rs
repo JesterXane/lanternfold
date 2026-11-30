@@ -1,0 +1,89 @@
+//! lanternfold's agent tools (AgenticEngine track D+Q step 6c; its `DECISIONS.md`, 2026-11-30, "Track
+//! D+Q step 6, the agent tools and the rough report" and "Track D+Q step 6c, lanternfold's
+//! approvals"): the engine's standard operations over this game's world, and the approval card's
+//! text. Run with `--features agent`.
+
+#![cfg(feature = "agent")]
+
+use std::cell::Cell;
+use std::rc::Rc;
+
+use engine_ecs_agent::{AgentConfig, Service};
+use engine_glue::agent::{DebugView, register_game_tools};
+use engine_platform::timing::Clock;
+use lanternfold::agent::{card_text, tools};
+use lanternfold::world::Play;
+
+#[derive(Clone, Default)]
+struct FakeClock(Rc<Cell<u64>>);
+
+impl Clock for FakeClock {
+    fn now_ns(&self) -> u64 {
+        self.0.get()
+    }
+}
+
+fn setup() -> (Service, Play, FakeClock) {
+    let mut play = Play::new(true);
+    play.world_mut().insert_resource(DebugView(false));
+    let mut service = Service::new(AgentConfig::default());
+    register_game_tools(&mut service, tools(&play));
+    (service, play, FakeClock::default())
+}
+
+#[test]
+fn the_tools_read_this_game() {
+    let (mut service, mut play, clock) = setup();
+    let handle = service.handle();
+    let rooms = handle.send("rooms.list", "{}");
+    let powers = handle.send("powers.get", "{}");
+    let check = handle.send("reach.check", "{}");
+    service.serve(play.world_mut(), &clock);
+    assert_eq!(
+        rooms.try_take().unwrap().unwrap(),
+        r#"{"rooms":["lanternfold/room-1"],"current":"lanternfold/room-1"}"#
+    );
+    assert_eq!(
+        powers.try_take().unwrap().unwrap(),
+        r#"{"paper":true,"double-jump":true,"wall-jump":true,"dash":true,"glide":true}"#
+    );
+    let report = check.try_take().unwrap().unwrap();
+    assert!(
+        report.contains("lanternfold/room-1: 2 ways, 0 with problems"),
+        "{report}"
+    );
+}
+
+#[test]
+fn the_tools_change_this_game_once_approved() {
+    let (mut service, mut play, clock) = setup();
+    let handle = service.handle();
+    let session = handle.open_session(&service.token(), "claude").unwrap();
+    let teleport = handle.send_as(session, "player.teleport", r#"{"x": 1200, "y": 900}"#);
+    service.serve(play.world_mut(), &clock);
+    // Waiting, the card says what is asked.
+    let waiting = service.approvals();
+    let (asks, keys) = card_text(&waiting[0]);
+    assert_eq!(asks, "CLAUDE ASKS: PLAYER.TELEPORT");
+    assert_eq!(keys, "Y APPROVE   A ALLOW ALL   N REFUSE");
+    handle.approve(waiting[0].id, true);
+    service.serve(play.world_mut(), &clock);
+    assert!(teleport.try_take().unwrap().is_ok());
+    let hero = play.hero();
+    assert_eq!(
+        (hero.pos.0 + 28.0, hero.pos.1 + 120.0),
+        (1200.0, 900.0),
+        "its feet where asked"
+    );
+    let off = handle.send_as(
+        session,
+        "powers.set",
+        r#"{"powers": {"paper": false, "dash": false}}"#,
+    );
+    let debug = handle.send_as(session, "debug.view", r#"{"on": true}"#);
+    service.serve(play.world_mut(), &clock);
+    assert!(off.try_take().unwrap().is_ok() && debug.try_take().unwrap().is_ok());
+    assert!(!play.lantern().paper && !play.wanderer().powers.dash);
+    assert!(play.wanderer().powers.double_jump, "the rest stay");
+    assert!(play.debug_view());
+}

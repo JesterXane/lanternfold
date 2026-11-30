@@ -411,6 +411,26 @@ impl Play {
             .expect("the game's resources are there from the start")
     }
 
+    /// The world itself, for the agent's service (AgenticEngine track D+Q step 6c).
+    #[cfg(feature = "agent")]
+    pub fn world_mut(&mut self) -> &mut World {
+        &mut self.world
+    }
+
+    /// The wanderer's and the lantern's entities, for the agent's tools.
+    #[cfg(feature = "agent")]
+    pub fn entities(&self) -> (Entity, Entity) {
+        (self.wanderer, self.lamp)
+    }
+
+    /// Whether an agent has asked for the debug overlay (`engine_glue::agent::DebugView`).
+    #[cfg(feature = "agent")]
+    pub fn debug_view(&self) -> bool {
+        self.world
+            .resource::<engine_glue::agent::DebugView>()
+            .is_some_and(|d| d.0)
+    }
+
     /// What the wanderer's movement did on the last step.
     pub fn events(&self) -> &[crate::movement::Event] {
         &self.resource::<StepState>().events

@@ -13,6 +13,8 @@ pub mod lantern;
 pub mod map;
 pub mod movement;
 pub mod pages;
+#[cfg(feature = "agent")]
+pub mod agent;
 pub mod paper;
 pub mod play;
 pub mod reach;

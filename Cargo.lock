@@ -471,6 +471,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "engine-ecs-agent"
+version = "0.1.0"
+dependencies = [
+ "engine-ecs",
+ "engine-platform",
+]
+
+[[package]]
 name = "engine-ecs-derive"
 version = "0.1.0"
 dependencies = [
@@ -495,11 +503,14 @@ dependencies = [
  "engine-combat",
  "engine-core",
  "engine-ecs",
+ "engine-ecs-agent",
  "engine-extract",
  "engine-map",
  "engine-physics",
  "engine-platformer",
+ "engine-reach",
  "engine-render",
+ "engine-rooms",
 ]
 
 [[package]]
@@ -1019,6 +1030,7 @@ dependencies = [
  "engine-core",
  "engine-cutout",
  "engine-ecs",
+ "engine-ecs-agent",
  "engine-glue",
  "engine-host",
  "engine-physics",
