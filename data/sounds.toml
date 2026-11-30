@@ -1,0 +1,39 @@
+# lanternfold's sounds and what each is used for (AgenticEngine track D+Q step 6a, the rough report's
+# sound list; docs/spec/rough.md there). Read from src/vignette.rs on 2026-11-30: a sound with more
+# than one use is reused, a placeholder until each use has its own.
+
+[[sound]]
+name = "jump"
+uses = ["jump", "wall jump", "double jump", "dash", "flare"]
+
+[[sound]]
+name = "land"
+uses = ["landing", "clinging to a wall", "a door's seal opening", "a fold opening", "a fold closing"]
+
+[[sound]]
+name = "step"
+uses = ["footsteps"]
+
+[[sound]]
+name = "click"
+uses = ["the beetle's patrol"]
+
+[[sound]]
+name = "scrape"
+uses = ["the beetle turning"]
+
+[[sound]]
+name = "hurt"
+uses = ["the wanderer hurt"]
+
+[[sound]]
+name = "lose"
+uses = ["the wanderer's lantern lost"]
+
+[[sound]]
+name = "nightfall"
+uses = ["night falling"]
+
+[[sound]]
+name = "restart"
+uses = ["a restart"]
