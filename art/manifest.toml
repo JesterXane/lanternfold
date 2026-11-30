@@ -376,7 +376,7 @@ class = "page"
 purpose = "The closing narrated page and its tease: Lumen's fading lantern and Ashen shown"
 source = "Design doc, Scope; DECISIONS.md rounds 3 and 17"
 status = "planned"
-notes = "Pop-up pieces (art round 34). Two beats: Tallow at the edge of the Roots Below, looking on; the tease, Lumen's lantern faint far off with Ashen beside it, then \"to be continued\" in IM Fell. Its backdrop is painted for the page, an edge-of-the-roots dusk scene (lf-page-ending, round 37), its ledge empty for Tallow's rig (round 42; lf-page-ending-1, with a painted figure, is unused); Lumen's lantern alone is lf-lumen-lantern."
+notes = "Pop-up pieces (art round 34). Two beats: Tallow at the edge of the Roots Below, looking on; the tease, Lumen's lantern faint far off with Ashen beside it, then \"to be continued\" in IM Fell. Its backdrop is painted for the page, an edge-of-the-roots dusk scene (lf-page-ending, round 37), its ledge empty for Tallow's rig: lf-page-ending-2 (rounds 42 and 43; lf-page-ending-1, with a painted figure, is unused); Lumen's lantern alone is lf-lumen-lantern."
 
 [[asset]]
 id = "pictured-pages"

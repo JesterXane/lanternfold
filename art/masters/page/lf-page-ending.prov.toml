@@ -936,3 +936,287 @@ date = "2026-11-30"
 variant = 3
 tile = 11
 sheet = "round-41"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 0
+file = "v000.png"
+sha256 = "4ce03b89e17cf37da0eb43d7988cad8d60f87cea32c8c6c287dfc4ada4d0b65f"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.2072204509264119
+masters_hash = "90cfbf8c76f5e2b5"
+nearest = "lf-button-shoulder-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 1
+file = "v001.png"
+sha256 = "0ed4733eb6e00bc6c7c1c89aecdcb28a77848bba49cc5a114fc02a6778061c36"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.23739613583609878
+masters_hash = "90cfbf8c76f5e2b5"
+nearest = "lf-fold-bridge-short-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 2
+file = "v002.png"
+sha256 = "88954e82cda26c72bc6898036a07e41109fda4fcc66aea76bd2529b4eb9fca6c"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.2755328448383598
+masters_hash = "90cfbf8c76f5e2b5"
+nearest = "lf-fold-platform-short-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 3
+file = "v003.png"
+sha256 = "4966b1cd0899c3b7cd52d1c9f59a8abf97cefba404e37f2cd19749c3ab4c8336"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.25851402154858194
+masters_hash = "90cfbf8c76f5e2b5"
+nearest = "bt-ink-sky-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 4
+file = "v004.png"
+sha256 = "61530ee2064ed1d5b27046fce9eed869dde2ffa1b3abd7a94404dd4a4f7a4075"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.2790806867506283
+masters_hash = "90cfbf8c76f5e2b5"
+nearest = "bt-ink-sky-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 5
+file = "v005.png"
+sha256 = "6f2d89f73d6c37d888ab3fe69e84932f3f31a5ba2f1c434a5f25454ba4e22ecd"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.2677550714524994
+masters_hash = "90cfbf8c76f5e2b5"
+nearest = "lf-fold-bridge-short-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 6
+file = "v006.png"
+sha256 = "2f94b18380557ac6496d1435708243b92975917884fab6bd6d5ce15cdbfc4a37"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.24403493981389998
+masters_hash = "90cfbf8c76f5e2b5"
+nearest = "lf-fold-bridge-short-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 7
+file = "v007.png"
+sha256 = "8409f64302a6e71f6ae32f8c8332783d12c0b36b909b940bc306d92e68ac807e"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.23027489534954093
+masters_hash = "90cfbf8c76f5e2b5"
+nearest = "lf-fold-bridge-short-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 8
+file = "v008.png"
+sha256 = "0ac4631e1ed7b1d098e806382812506521275d8c7f4bc211466be3f4d4c63af5"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.2162350321642515
+masters_hash = "90cfbf8c76f5e2b5"
+nearest = "lf-fold-platform-short-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 9
+file = "v009.png"
+sha256 = "014007f6d5a12ec98590a9160da1a7e77604064e8094b62d830afff08d21496f"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.24686439008019562
+masters_hash = "90cfbf8c76f5e2b5"
+nearest = "bt-ink-sky-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 10
+file = "v010.png"
+sha256 = "1ce33242fb25c827aef664acfcc3b289f0441cc2e0215b97184794f856796c01"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.2462961198557165
+masters_hash = "90cfbf8c76f5e2b5"
+nearest = "lf-fold-platform-short-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 11
+file = "v011.png"
+sha256 = "bd886f3bf5a96ef259f07daf6c9f6ac3f5a71797fcae4b2474b55a3017c2d243"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.2640807537174114
+masters_hash = "90cfbf8c76f5e2b5"
+nearest = "lf-button-key-wide-1.png"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 0
+tile = 0
+sheet = "round-42"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 4
+tile = 1
+sheet = "round-42"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 5
+tile = 2
+sheet = "round-42"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 6
+tile = 3
+sheet = "round-42"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 7
+tile = 4
+sheet = "round-42"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 8
+tile = 5
+sheet = "round-42"
+
+[[event]]
+kind = "selected"
+actor = "owner"
+date = "2026-11-30"
+variant = 8
+sheet = "round-42"
+master = "lf-page-ending-2.png"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 9
+tile = 6
+sheet = "round-42"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 10
+tile = 7
+sheet = "round-42"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 11
+tile = 8
+sheet = "round-42"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 1
+tile = 9
+sheet = "round-42"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 2
+tile = 10
+sheet = "round-42"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 3
+tile = 11
+sheet = "round-42"
