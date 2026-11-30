@@ -87,7 +87,7 @@ layer = "playfield"
 depth = 0
 pivot = [0.5, 1.0]
 status = "kept"
-notes = "Three kinds kept (DECISIONS rounds 8 and 9): a mouse carrying twigs, a snail, a bird. Each rigged as rigid paper pieces (round 16; rigs/forest-mouse, forest-snail, forest-bird), cut, filled (builder's picks). ASK: their routines' motions; sizes."
+notes = "Three kinds kept (DECISIONS rounds 8 and 9): a mouse carrying twigs, a snail, a bird. Each rigged as rigid paper pieces (round 16; rigs/forest-mouse, forest-snail, forest-bird), cut, filled (builder's picks). Motions (art round 44): small loops (mouse scurries and sniffs, snail creeps, bird hops and pecks), creeping toward Tallow's lantern when calm and scattering at the flare; code animates them. Sizes are set in each room (round 44)."
 
 [[asset]]
 id = "lumen"
@@ -200,7 +200,7 @@ layer = "playfield"
 depth = 0
 pivot = [0.5, 1.0]
 status = "kept"
-notes = "Take 1 (art round 8); its painted puddle is outside its rig (round 8). Rigged (cap over body), cut, filled. ASK: size; whether the spore cloud is particles (code) or painted."
+notes = "Take 1 (art round 8); its painted puddle is outside its rig (round 8). Rigged (cap over body), cut, filled. Spores are both (art round 44): painted puffs for its burst clouds (lf-spore-puff), code particles for the fine spores. Size is set in its room (round 44)."
 
 [[asset]]
 id = "shade-wisp"
@@ -350,7 +350,7 @@ layer = "playfield"
 depth = 0
 pivot = [0.5, 1.0]
 status = "planned"
-notes = "The updraft itself is particles (code). ASK: the vent's look."
+notes = "The updraft itself is code particles (art round 44). ASK: the vent's look, with the rooms."
 
 [[asset]]
 id = "hazards"
