@@ -376,7 +376,7 @@ class = "page"
 purpose = "The closing narrated page and its tease: Lumen's fading lantern and Ashen shown"
 source = "Design doc, Scope; DECISIONS.md rounds 3 and 17"
 status = "planned"
-notes = "Pop-up pieces (art round 34). Two beats: Tallow at the edge of the Roots Below, looking on; the tease, Lumen's lantern faint far off with Ashen beside it, then \"to be continued\" in IM Fell. Its backdrop is painted for the page, an edge-of-the-roots dusk scene (lf-page-ending, round 37); Lumen's lantern alone is lf-lumen-lantern."
+notes = "Pop-up pieces (art round 34). Two beats: Tallow at the edge of the Roots Below, looking on; the tease, Lumen's lantern faint far off with Ashen beside it, then \"to be continued\" in IM Fell. Its backdrop is painted for the page, an edge-of-the-roots dusk scene (lf-page-ending, round 37), its ledge empty for Tallow's rig (round 42; lf-page-ending-1, with a painted figure, is unused); Lumen's lantern alone is lf-lumen-lantern."
 
 [[asset]]
 id = "pictured-pages"
@@ -384,7 +384,7 @@ class = "page"
 purpose = "One wordless page per power and special, showing the move and its button: paper power, double jump, wall jump, dash, glide, charged swing, lantern throw, light slam"
 source = "Design doc, Teaching"
 status = "planned"
-notes = "Eight pages, none for the flare (art round 34). Each a small pop-up scene: Tallow's kept rig posed and animated mid-move over a simple paper platform, inked motion arrows, and the kept painted paper button with its glyph set in IM Fell by code. The platform is one painted folded-paper piece reused on all eight (lf-page-platform); code draws the inked motion arrows (art round 40)."
+notes = "Eight pages, none for the flare (art round 34). Each a small pop-up scene: Tallow's kept rig posed and animated mid-move over a simple paper platform, inked motion arrows, and the kept painted paper button with its glyph set in IM Fell by code. The platform is the kept short paper platform fold, lf-fold-platform-short-1, reused on all eight (art round 42, the builder's choice when the owner left it open); code draws the inked motion arrows (round 40)."
 
 [[asset]]
 id = "page-turn"
