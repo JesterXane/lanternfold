@@ -1,0 +1,7 @@
+# The art session's round 46 sheet (DECISIONS.md, 2026-11-30, "The art session", rounds 44 and 45):
+# the spore puffs and the guardian's swing smears. The owner keeps.
+format = 1
+id = "round-46"
+title = "lanternfold: spore puffs and the guardian's swing smears"
+per_recipe = 6
+recipes = ["lf-spore-puff", "lf-smear-sweep", "lf-smear-slam"]
