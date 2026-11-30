@@ -384,7 +384,7 @@ class = "page"
 purpose = "One wordless page per power and special, showing the move and its button: paper power, double jump, wall jump, dash, glide, charged swing, lantern throw, light slam"
 source = "Design doc, Teaching"
 status = "planned"
-notes = "Eight pages, none for the flare (art round 34). Each a small pop-up scene: Tallow's kept rig posed and animated mid-move over a simple paper platform, inked motion arrows, and the kept painted paper button with its glyph set in IM Fell by code. ASK when painting: the platform and arrows."
+notes = "Eight pages, none for the flare (art round 34). Each a small pop-up scene: Tallow's kept rig posed and animated mid-move over a simple paper platform, inked motion arrows, and the kept painted paper button with its glyph set in IM Fell by code. The platform is one painted folded-paper piece reused on all eight (lf-page-platform); code draws the inked motion arrows (art round 40)."
 
 [[asset]]
 id = "page-turn"
