@@ -407,11 +407,11 @@ purpose = "Health lanterns (full, empty), the oil gauge as a paper oil droplet, 
 source = "Design doc, Look (HUD)"
 layer = "screen"
 states = ["mask-full", "mask-empty"]
-recipes = ["lf-hud-lantern", "lf-hud-oil"]
-masters = ["masters/interface/lf-hud-lantern-1.png", "masters/interface/lf-hud-oil-1.png"]
+recipes = ["lf-hud-lantern", "lf-hud-lantern-empty", "lf-hud-oil"]
+masters = ["masters/interface/lf-hud-lantern-1.png", "masters/interface/lf-hud-lantern-empty-1.png", "masters/interface/lf-hud-oil-1.png"]
 size = "health lanterns about 48 px tall at 1080p, the oil droplet about 96 px; painted at 4x"
-status = "planned"
-notes = "Health is a row of small folded-paper lanterns, a lost point an unlit, crumpled one (art round 30, replacing round 26's hearts and round 27's unfolded heart); the full one is lf-hud-lantern-1 (round 31); the empty lantern is painted from it (not yet made). The oil gauge is the kept oil droplet made larger, lf-hud-oil-1 (round 31); code fills it amber from the bottom (round 30). The ember count uses lf-ember-1 and IM Fell English numbers."
+status = "kept"
+notes = "Health is a row of small folded-paper lanterns, a lost point an unlit, crumpled one (art round 30, replacing round 26's hearts and round 27's unfolded heart); the full one is lf-hud-lantern-1 (round 31); the empty one, lf-hud-lantern-empty-1, is it unlit and crumpled (round 33). lf-hud-lantern-2 (an old lantern-frame take) was kept by mistake and is dropped, unused (round 33). The oil gauge is the kept oil droplet made larger, lf-hud-oil-1 (round 31); code fills it amber from the bottom (round 30). The ember count uses lf-ember-1 and IM Fell English numbers."
 
 [[asset]]
 id = "pause"

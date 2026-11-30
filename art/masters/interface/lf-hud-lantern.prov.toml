@@ -1080,3 +1080,253 @@ date = "2026-11-20"
 variant = 1
 tile = 6
 sheet = "round-30"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 0
+file = "v000.png"
+sha256 = "f1cc0190a55ef996e96ed13ac9fc11014a8bc7951bdda64525e71e0c708a2be6"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.3251590458754987
+masters_hash = "e85ec5034145b225"
+nearest = "lf-button-key-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 0
+file = "v000.png"
+sha256 = "f1cc0190a55ef996e96ed13ac9fc11014a8bc7951bdda64525e71e0c708a2be6"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.4901850813236119
+cast_hash = "b0a77277b56d685e"
+nearest = "peddler-round-pack-3.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 1
+file = "v001.png"
+sha256 = "86e2695a48e91b8dbc9c19a676b4a34a293c0ea2b412a954069623ed25bc55ea"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.30478117634268026
+masters_hash = "e85ec5034145b225"
+nearest = "lf-button-key-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 1
+file = "v001.png"
+sha256 = "86e2695a48e91b8dbc9c19a676b4a34a293c0ea2b412a954069623ed25bc55ea"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.5575692963752665
+cast_hash = "b0a77277b56d685e"
+nearest = "peddler-round-pack-3.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 2
+file = "v002.png"
+sha256 = "1e603cb801e22f25f1d5c093a0b06a8c4ad60cb9b156da72ea9e15541385a50e"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.34350018797092086
+masters_hash = "e85ec5034145b225"
+nearest = "lf-button-key-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 2
+file = "v002.png"
+sha256 = "1e603cb801e22f25f1d5c093a0b06a8c4ad60cb9b156da72ea9e15541385a50e"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.4856972586412396
+cast_hash = "b0a77277b56d685e"
+nearest = "tallow-body-torso-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 3
+file = "v003.png"
+sha256 = "9fd293e83cbbe9ec73c685494525d497f123ab6966d9c172d2049cdf0907d8fa"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.3395731039331613
+masters_hash = "e85ec5034145b225"
+nearest = "lf-button-key-2.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 3
+file = "v003.png"
+sha256 = "9fd293e83cbbe9ec73c685494525d497f123ab6966d9c172d2049cdf0907d8fa"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.5147164393395549
+cast_hash = "b0a77277b56d685e"
+nearest = "tallow-body-far-upper-arm-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 4
+file = "v004.png"
+sha256 = "22c616ca412747e02943912b76b91b76f1b471f023bf5a61822d3224e0150564"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.3124166020448289
+masters_hash = "e85ec5034145b225"
+nearest = "lf-lost-page-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 4
+file = "v004.png"
+sha256 = "22c616ca412747e02943912b76b91b76f1b471f023bf5a61822d3224e0150564"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.8715469613259669
+cast_hash = "b0a77277b56d685e"
+nearest = "lf-lamp-watchman-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 5
+file = "v005.png"
+sha256 = "9ce8bf327a7bc5651732c92c1529ab912654b59a4d6f05a47d8540bd96cbb9e2"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.3277638036733319
+masters_hash = "e85ec5034145b225"
+nearest = "lf-lost-page-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 5
+file = "v005.png"
+sha256 = "9ce8bf327a7bc5651732c92c1529ab912654b59a4d6f05a47d8540bd96cbb9e2"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.8679245283018868
+cast_hash = "b0a77277b56d685e"
+nearest = "lf-lamp-watchman-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 6
+file = "v006.png"
+sha256 = "b90d41d068f2ee3e0c600ca97f36ffcaa6762de79c3dc665a408245d32a16bab"
+critic = "duplicate"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+ssim = 0.3251658018914108
+masters_hash = "e85ec5034145b225"
+nearest = "lf-lost-page-1.png"
+
+[[event]]
+kind = "critic"
+actor = "agent"
+date = "2026-11-30"
+variant = 6
+file = "v006.png"
+sha256 = "b90d41d068f2ee3e0c600ca97f36ffcaa6762de79c3dc665a408245d32a16bab"
+critic = "cast"
+version = 1
+bible_hash = "cbdb3b0e9b7f10df"
+outcome = "pass"
+overlap = 0.9054242002781642
+cast_hash = "b0a77277b56d685e"
+nearest = "lf-lamp-watchman-1.png"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 0
+tile = 0
+sheet = "round-32"
+
+[[event]]
+kind = "selected"
+actor = "owner"
+date = "2026-11-30"
+variant = 0
+sheet = "round-32"
+master = "lf-hud-lantern-2.png"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 2
+tile = 1
+sheet = "round-32"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 3
+tile = 2
+sheet = "round-32"
+
+[[event]]
+kind = "shown"
+actor = "tool"
+date = "2026-11-30"
+variant = 1
+tile = 3
+sheet = "round-32"
