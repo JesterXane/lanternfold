@@ -39,6 +39,12 @@ name = "play"
 path = "src/bin/play.rs"
 required-features = ["play"]
 
+# The agent in the game, drawn for AgenticEngine track D+Q's demo (step 7).
+[[bin]]
+name = "agent-stills"
+path = "src/bin/agent_stills.rs"
+required-features = ["agent", "play"]
+
 # The engine is a path dependency on the sibling folder (DECISIONS.md, 2026-11-16, "The repo").
 # These are the bar test's, whose forest is the first room (docs/plan.md, step 1).
 [dependencies]
