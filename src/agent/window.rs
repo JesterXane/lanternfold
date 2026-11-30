@@ -16,9 +16,10 @@ use crate::world::Play;
 
 /// The card's meshes: its paper, its first line and its second.
 pub const CARD_MESHES: [MeshId; 3] = [MeshId(8_100), MeshId(8_101), MeshId(8_102)];
-/// Where the card's middle stands on the screen (1920 by 1080), and its layer, over the play
-/// (mine).
-const CARD_AT: (f64, f64) = (960.0, 140.0);
+/// The card's margin from the screen's top right corner (1920 by 1080), and its layer, over the play
+/// (mine: top right, clear of the tutorial page at the top middle and the lanterns at the top left).
+const CARD_MARGIN: f64 = 40.0;
+const SCREEN_W: f64 = 1920.0;
 const CARD_LAYER: i32 = 2_000;
 
 /// The agent in the window: its service (and MCP server), the card while a write waits, and the
@@ -31,11 +32,13 @@ pub struct Agent {
     shown: Option<u64>,
     nodes: Vec<NodeId>,
     shapes: Vec<(MeshId, Shape)>,
+    /// The card's box on the screen while it shows: left, top, right, bottom.
+    card: Option<(f64, f64, f64, f64)>,
 }
 
 /// The card's three shapes for its two lines, each centred on (0, 0) (mine: pale paper, an inked
 /// edge, the lines in the engine's cut-paper capitals).
-fn card_shapes(lines: &(String, String)) -> Vec<(MeshId, Shape)> {
+fn card_shapes(lines: &(String, String)) -> (Vec<(MeshId, Shape)>, (f64, f64)) {
     let ink = Color::srgb8(40, 32, 28, 255);
     let first = cut_line(&lines.0, 34.0, &Lettering::DEFAULT);
     let second = cut_line(&lines.1, 24.0, &Lettering::DEFAULT);
@@ -56,11 +59,14 @@ fn card_shapes(lines: &(String, String)) -> Vec<(MeshId, Shape)> {
         ],
         pen: None,
     };
-    vec![
-        (CARD_MESHES[0], paper),
-        (CARD_MESHES[1], first.to_shape(ink, None)),
-        (CARD_MESHES[2], second.to_shape(ink, None)),
-    ]
+    (
+        vec![
+            (CARD_MESHES[0], paper),
+            (CARD_MESHES[1], first.to_shape(ink, None)),
+            (CARD_MESHES[2], second.to_shape(ink, None)),
+        ],
+        (w, h),
+    )
 }
 
 impl Agent {
@@ -95,6 +101,7 @@ impl Agent {
             shown: None,
             nodes: Vec::new(),
             shapes: Vec::new(),
+            card: None,
         }
     }
 
@@ -132,13 +139,21 @@ impl Agent {
         for node in self.nodes.drain(..) {
             stage.scene.remove(node);
         }
+        self.card = None;
         self.shown = want;
         if let Some(approval) = first {
-            let shapes = card_shapes(&card_text(&approval));
+            let (shapes, (w, h)) = card_shapes(&card_text(&approval));
+            let middle = (SCREEN_W - CARD_MARGIN - w / 2.0, CARD_MARGIN + h / 2.0);
+            self.card = Some((
+                middle.0 - w / 2.0,
+                middle.1 - h / 2.0,
+                middle.0 + w / 2.0,
+                middle.1 + h / 2.0,
+            ));
             let at = [
-                CARD_AT,
-                (CARD_AT.0, CARD_AT.1 - 22.0),
-                (CARD_AT.0, CARD_AT.1 + 32.0),
+                middle,
+                (middle.0, middle.1 - 22.0),
+                (middle.0, middle.1 + 32.0),
             ];
             for (k, (mesh, _)) in shapes.iter().enumerate() {
                 let node = stage.scene.add(
@@ -171,6 +186,11 @@ impl Agent {
             _ => return false,
         };
         true
+    }
+
+    /// The card's box on the screen (left, top, right, bottom), while it shows.
+    pub fn card_box(&self) -> Option<(f64, f64, f64, f64)> {
+        self.card
     }
 
     /// The card's shapes waiting to be loaded into the renderer.

@@ -96,7 +96,7 @@ pub fn tools(play: &Play) -> GameTools {
 /// cut-paper letters draw them; mine).
 pub fn card_text(approval: &Approval) -> (String, String) {
     (
-        format!("{} ASKS: {}", approval.who, approval.op).to_uppercase(),
+        format!("{} ASKS FOR {}", approval.who, approval.op).to_uppercase(),
         "Y APPROVE   A ALLOW ALL   N REFUSE".into(),
     )
 }

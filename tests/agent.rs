@@ -64,7 +64,8 @@ fn the_tools_change_this_game_once_approved() {
     // Waiting, the card says what is asked.
     let waiting = service.approvals();
     let (asks, keys) = card_text(&waiting[0]);
-    assert_eq!(asks, "CLAUDE ASKS: PLAYER.TELEPORT");
+    // No colon: the cut-paper capitals have none (the demo's d2 still).
+    assert_eq!(asks, "CLAUDE ASKS FOR PLAYER.TELEPORT");
     assert_eq!(keys, "Y APPROVE   A ALLOW ALL   N REFUSE");
     handle.approve(waiting[0].id, true);
     service.serve(play.world_mut(), &clock);
@@ -116,6 +117,10 @@ fn the_card_shows_while_a_write_waits_and_the_keys_answer_it() {
     agent.after_step(&mut play);
     assert_eq!(card(&play), 3, "the card's paper and its two lines");
     assert_eq!(agent.take_shapes().len(), 3, "its shapes to load");
+    // Top right, clear of the tutorial page (which ends near x 1190, the demo's d2 still) and inside
+    // the 1920 by 1080 screen.
+    let (x0, y0, x1, y1) = agent.card_box().expect("a card");
+    assert!(x0 > 1200.0 && x1 <= 1920.0 && y0 >= 0.0 && y1 < 300.0, "{:?}", (x0, y0, x1, y1));
     // A key the card doesn't use passes on; Y answers.
     assert!(!agent.key(Key::KeyQ));
     assert!(agent.key(Key::KeyY));
