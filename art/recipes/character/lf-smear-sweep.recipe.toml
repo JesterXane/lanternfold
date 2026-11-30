@@ -1,0 +1,26 @@
+# The guardian's staff sweep smear: a low horizontal ink arc placed by code (art round 45).
+# (DECISIONS.md, 2026-11-30, "The art session".) The owner keeps.
+format = 1
+id = "lf-smear-sweep"
+kind = "image"
+class = "character"
+place = "roots-below"
+route = "model"
+brief = "The guardian's staff sweep smear: a low horizontal ink arc placed by code (art round 45). Each take a different one."
+seed = 18601
+gpu_seconds = 60
+
+[model]
+workflow = "templates/flux2-klein-base-4b-cutout.api.json"
+workflow_sha256 = "28a210204022f09b11c994bed91c58867e6d5f1c64eda6cd195e8dad843bc61c"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, 2D game art, a single bold sweeping motion smear like a brush stroke of movement, a long low curved crescent arc swept from left to right, dense indigo ink at its leading edge fading through a teal and amber watercolour wash into dry brush streaks at its tail, centred, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, watermark, frame, signature, cropped, background scenery, ground, grass, drop shadow, paper border, white border, card, glow halo, light rays, sparkles, lettering, text, figure, person, hand, staff, weapon, circle, full ring, multiple strokes, splash, explosion"
+width = 1344
+height = 768
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }

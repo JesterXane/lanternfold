@@ -109,6 +109,26 @@ recipes = ["lf-ashen", "lf-ashen-grasp"]
 masters = ["masters/page/lf-ashen-1.png", "masters/page/lf-ashen-grasp-1.png"]
 notes = "Kept lf-ashen-1 (round 36). Torn, charred black paper, tall and faceless, edges crumbling into grey ash (art round 34). Page pieces, no rig; the in-play glimpse is the same figure on a far card, darkened to a silhouette by code."
 
+[[asset]]
+id = "guardian-smears"
+class = "effect"
+purpose = "Painted ink smear arcs for the guardian's staff sweep and leaping slam, placed by code"
+source = "DECISIONS.md, art round 45"
+recipes = ["lf-smear-sweep", "lf-smear-slam"]
+layer = "playfield"
+status = "planned"
+notes = "The sweep's low horizontal arc and the slam's downward arc with its impact splash (art round 45). The light burst is code."
+
+[[asset]]
+id = "spore-puffs"
+class = "effect"
+purpose = "Painted spore-cloud puffs for the spore puffers' bursts; code scales, drifts and fades them, and the flare burns them away"
+source = "DECISIONS.md, art round 44"
+recipes = ["lf-spore-puff"]
+layer = "playfield"
+status = "planned"
+notes = "Fine spores and updrafts are code particles (art round 44)."
+
 # ---------------------------------------------------------------- creatures (rigged cut-outs)
 
 [[asset]]
