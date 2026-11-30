@@ -1,0 +1,7 @@
+# The art session's round 35 sheet (DECISIONS.md, 2026-11-30, "The art session", round 34): Lumen,
+# Ashen and the page's painted back. The owner keeps.
+format = 1
+id = "round-35"
+title = "lanternfold: Lumen, Ashen and the page back"
+per_recipe = 6
+recipes = ["lf-lumen", "lf-ashen", "lf-page-back"]
