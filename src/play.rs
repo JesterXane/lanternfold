@@ -152,7 +152,8 @@ impl Playable for PlayGame {
                 Event::WallJumped(_) => Some("wall-jumped"),
                 Event::Dashed => Some("dashed"),
                 Event::Clung(_) => Some("clung"),
-                Event::Landed(_) => None,
+                // No hazards here (AgenticEngine track B5b).
+                Event::Landed(_) | Event::Hazard(_) => None,
             })
             .map(String::from)
             .collect();

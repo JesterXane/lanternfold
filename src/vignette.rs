@@ -1225,6 +1225,8 @@ impl Ctx<'_> {
                 Event::DoubleJumped => (Sound::Jump, 0.8),
                 Event::Dashed => (Sound::Jump, 0.6),
                 Event::Clung(_) => (Sound::Land, 0.3),
+                // No hazard surfaces in the vignette yet (AgenticEngine track B5b).
+                Event::Hazard(_) => continue,
                 Event::Landed(speed) => {
                     fell = speed;
                     continue;
