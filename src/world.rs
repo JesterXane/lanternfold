@@ -50,6 +50,8 @@ pub struct StepState {
     pub midway: Option<Halfway>,
     /// Whether the wanderer double jumped this step, for the pictured pages (`crate::pages`).
     pub double_jumped: bool,
+    /// What the wanderer's movement did this step, for the play tool (`crate::play`).
+    pub events: Vec<crate::movement::Event>,
 }
 
 /// The world and the systems that step it.
@@ -160,6 +162,7 @@ fn move_wanderer(
 ) {
     step.movement = None;
     step.double_jumped = false;
+    step.events.clear();
     if let Some((dt, playing)) = step.begun {
         let mut moved = None;
         wanderers.for_each(|w| {
@@ -168,6 +171,9 @@ fn move_wanderer(
         step.double_jumped = moved
             .as_ref()
             .is_some_and(|m: &Moved| m.events.contains(&crate::movement::Event::DoubleJumped));
+        step.events = moved
+            .as_ref()
+            .map_or(Vec::new(), |m: &Moved| m.events.clone());
         step.movement = moved;
     }
 }
@@ -363,6 +369,7 @@ impl Play {
             movement: None,
             midway: None,
             double_jumped: false,
+            events: Vec::new(),
         });
         let mut phases = Phases::new();
         phases.add(Phase::Physics, begin);
@@ -402,6 +409,11 @@ impl Play {
         self.world
             .resource::<T>()
             .expect("the game's resources are there from the start")
+    }
+
+    /// What the wanderer's movement did on the last step.
+    pub fn events(&self) -> &[crate::movement::Event] {
+        &self.resource::<StepState>().events
     }
 
     /// The pictured pages.

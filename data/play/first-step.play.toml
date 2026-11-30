@@ -1,0 +1,30 @@
+# Track Q's done-when run (AgenticEngine DECISIONS.md, 2026-11-30, "Track D+Q step 5, the play
+# tool"): the try-out as it is today, running right and tapping jump whenever blocked. The Nov 17
+# report ("can't get past the first block") is fixed: one tap clears the first step.
+#
+# cargo run --release --features play --bin play -- data/play/first-step.play.toml
+
+[play]
+room = "room-1"
+steps = 240
+powers = ["flare", "paper", "double-jump", "wall-jump", "dash", "glide"]
+debug = true
+
+[[input]]
+at = 0
+hold = "right"
+
+[[input]]
+when = "blocked"
+press = "jump"
+for = 4
+
+[[shot]]
+event = "jumped"
+
+[[shot]]
+event = "landed"
+every = true
+
+[[shot]]
+at = 239

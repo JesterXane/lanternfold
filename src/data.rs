@@ -36,6 +36,11 @@ pub static DATA: LazyLock<DataFiles> = LazyLock::new(|| {
             include_str!("../data/pages/double-jump.page.toml"),
         ),
         (
+            "play/first-step",
+            "data/play/first-step.play.toml",
+            include_str!("../data/play/first-step.play.toml"),
+        ),
+        (
             "combat/beetle",
             "data/beetle.combat.toml",
             include_str!("../data/beetle.combat.toml"),
