@@ -7,9 +7,27 @@ use lanternfold::textures::{BASE, REGISTRY, derived, name_of, names, tex};
 
 #[test]
 fn only_the_registry_makes_a_texture_id() {
-    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/src");
-    for entry in std::fs::read_dir(dir).unwrap() {
-        let path = entry.unwrap().path();
+    // Every file under src, its folders too (src/agent/ since 64b68ed).
+    let mut dirs = vec![std::path::PathBuf::from(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/src"
+    ))];
+    let mut files = Vec::new();
+    while let Some(dir) = dirs.pop() {
+        for entry in std::fs::read_dir(&dir).unwrap() {
+            let path = entry.unwrap().path();
+            if path.is_dir() {
+                dirs.push(path);
+            } else {
+                files.push(path);
+            }
+        }
+    }
+    assert!(
+        files.iter().any(|p| p.ends_with("agent/window.rs")),
+        "it looks in folders"
+    );
+    for path in files {
         if path.file_name().unwrap() == "textures.rs" {
             continue;
         }
