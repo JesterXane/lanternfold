@@ -1,14 +1,14 @@
 # Continue the lanternfold art session on another computer
 
 Paste everything below the line into Claude Code, started in the folder that holds the repos (the
-folder called `SecondWindStudios` below). It continues the art session that ran Nov 17 to 20, 2026
+folder called `SecondWindStudios` below). It continues the art session that ran Nov 17 to 30, 2026
 on the first dev box (session https://claude.ai/code/session_01Y9Jcx4geeVSQ6gYCDZgVsA). Written
-Nov 20, 2026, after art round 31.
+Nov 20, 2026 and brought up to date Nov 30, 2026, after art round 47.
 
 ---
 
 You are continuing the **lanternfold art session**: making every art asset for the lanternfold tech
-demo through AgenticEngine's M15 asset pipeline. A previous session did rounds 1 to 31 on another
+demo through AgenticEngine's M15 asset pipeline. A previous session did rounds 1 to 47 on another
 computer. Nothing below is a guess; where something is unknown it says so. Do not fill gaps on your
 own: ask me.
 
@@ -31,11 +31,11 @@ decision; ask me.
 2. **Did the push land?** On Nov 20 the push was **blocked**: GitHub refused because the JesterXane
    account's Git LFS budget was exceeded. I said I'd raise the budget, and the first box was to push
    after that. Check:
-   - `git -C lanternfold log origin/main --oneline -1` should be at or after commit `7935dba`
-     ("art: round 31, ..."), plus a later commit that adds this file. `origin/art-preview` should be
-     at or after `10c9b9e`.
+   - `git -C lanternfold log origin/main --oneline -1` should be at or after the commit that last
+     changed this file (it says "hand-off prompt" and comes after `5e9c817`, "art: round 47, ...").
+     `origin/art-preview` should be at or after `10c9b9e`.
    - `git -C AgenticEngine log origin/phase-1-rust --oneline -1` should be at or after `e784ba2`
-     (259 commits were unpushed on Nov 20).
+     (259 commits were unpushed on Nov 20; the engine has more since, from other sessions).
    - `git lfs pull` in each repo should fetch every master. AgenticEngine's 33 minds-village art
      masters were the ones refused there; lanternfold's masters are under `art/masters/**/*.png`
      (about 523 PNGs).
@@ -101,20 +101,28 @@ decision; ask me.
   them, then carry on to the next step without waiting for "proceed". Stop only for design
   questions or when everything is done.
 
-## 2. Where the work stands (after round 31, Nov 20)
+## 2. Where the work stands (after round 47, Nov 30)
 
-All of this is recorded in `DECISIONS.md` (art rounds 1 to 31) and `art/manifest.toml`.
+All of this is recorded in `DECISIONS.md` (art rounds 1 to 47) and `art/manifest.toml`. The
+design doc has the pages and the guardian's fight answers too.
 
 **Done and kept:**
 - **Tallow** (the hero): rigged as a body (`art/rigs/tallow-body.rig.toml`, 14 parts) plus
   clothes (`tallow-clothes`, 10 parts), cut and filled, walking in the preview with his staff
   carried as a walking stick.
 - **The guardian** (boss): body (13 parts) plus clothes (9), his robe repainted with the arm down,
-  cut and filled.
+  cut and filled. His fight (round 45):
+  - **Attacks:** three. A low staff sweep to jump over, then a lantern-light burst added at
+    two-thirds health, then a leaping staff slam added at one-third.
+  - **The lesson:** flare to stun the burst's glowing wind-up.
+  - **Tells:** a pose for each attack, plus his lantern brightening before the burst.
+  - **Art:** painted ink swing smears, `lf-smear-sweep-1` and `lf-smear-slam-1`, placed by code.
 - **Creatures:** inkcap toad, paper moth, root crawler, spore puffer, shade wisp (its tail patches
-  are holes), all rigged, cut, filled and moving in the preview.
+  are holes), all rigged, cut, filled and moving in the preview. Spore clouds are both kinds: a
+  painted puff (`lf-spore-puff-1`) for the bursts, and code particles for fine spores and updrafts.
 - **NPCs:** the fellow Lamplighter (rigid pieces cut from one picture), the round peddler, and the
-  forest folk (mouse, snail, bird), all as rigid paper pieces.
+  forest folk (mouse, snail, bird), all as rigid paper pieces. The folk run small loops, creep
+  toward Tallow's calm lantern and scatter at the flare; code animates them (round 44).
 - **Props:** six old Lamplighters' lamp memories (miner, sailor, scholar, child, pilgrim,
   watchman), the shrine and the Roots Below shrine (the lamp grown into roots), and six paper folds
   (steps, bridge, platform, each short and long), unfolded only; **code makes the folded state**.
@@ -124,41 +132,56 @@ All of this is recorded in `DECISIONS.md` (art rounds 1 to 31) and `art/manifest
   an inked spiral), the four wicks (Slow Burn, Ember Wick, Wide Flare, Mentor's Flame), and the
   staff upgrade (a paper charm tied on the staff).
 - **Interface:**
-  - The typeface is **IM Fell English** (SIL OFL), downloaded, not painted.
-  - The logo is painted and reads **"Lantern fold"** (two words, capital L; round 31 confirmed
-    it).
-  - The painted title page shows the forest edge at dusk with a small lantern on a stone.
-  - The painted button prompts are blank paper keys and buttons (square key, wide key, round pad
+  - **Type and title:**
+    - The typeface is **IM Fell English** (SIL OFL), downloaded, not painted.
+    - The logo is painted and reads **"Lantern fold"** (two words, capital L; round 31 confirmed
+      it).
+    - The painted title page shows the forest edge at dusk with a small lantern on a stone.
+  - **Button prompts:** painted blank paper keys and buttons (square key, wide key, round pad
     button, shoulder button). Code sets the glyph on each in IM Fell.
-  - The HUD:
-    - Health is a row of **small paper lanterns** (`lf-hud-lantern-1`), about 48 px tall at 1080p.
+  - **HUD:**
+    - Health is a row of **small paper lanterns**, about 48 px tall at 1080p: full
+      `lf-hud-lantern-1`, empty `lf-hud-lantern-empty-1` (unlit, crumpled).
     - The **oil gauge is a paper oil droplet** (`lf-hud-oil-1`), about 96 px, filled amber from
       the bottom by code.
-    - The HUD is painted at 4x and scaled down.
-  - The pause screen is an open storybook spread, with tabs, pages, gutter and edges all drawn by
-    code.
-  - There is **no cursor**.
+    - `lf-hud-lantern-2` (an old frame take) was kept by mistake and is unused.
+  - **Pause and cursor:**
+    - The pause screen is an open storybook spread, with tabs, pages, gutter and edges all drawn
+      by code.
+    - There is **no cursor**.
+- **Pages (round 34 on):**
+  - **Lumen** (`lf-lumen-1`): an amber-cloaked young Lamplighter, smaller than Tallow, with her
+    own little lantern.
+  - **Ashen** (`lf-ashen-1`): tall and faceless, torn charred black paper shedding ash.
+  - **Opening page:** three beats of pop-up pieces on the kept Dusk Wood cards:
+    1. The siblings at dusk.
+    2. Ashen grasping (`lf-ashen-grasp-1`) takes Lumen, who is struggling (`lf-lumen-taken-1`).
+    3. Her lantern dims, and the page folds into room 1.
+  - **Ending page:** two beats:
+    1. Tallow's rig stands on the empty ledge of `lf-page-ending-2` (the forest edge over the
+       Roots Below). `lf-page-ending-1`, which has a painted figure, is unused.
+    2. The tease: Lumen's lantern (`lf-lumen-lantern-1`) far off with Ashen, and "to be continued"
+       in IM Fell.
+  - **The eight pictured pages** (none for the flare): Tallow's rig mid-move over the kept short
+    paper platform fold (`lf-fold-platform-short-1`, the builder's choice when I left it open),
+    with code-drawn ink arrows and the kept paper button.
+  - **The page curl's back is code.**
+  - **Ashen's glimpse in play:** `lf-ashen-1` on a far card, as a silhouette.
+- **Retired recipes:** `lf-cursor`, `lf-hud-heart`, `lf-pause-tab`, `lf-page-back` and
+  `lf-page-platform`. Each carries a "Retired" comment and stays because an old sheet names it.
 
-**Next step (do this first):** the **empty health lantern**. Round 27 decided an empty point is its
-own painted piece, and round 30 made it "an unlit, crumpled one". Write a recipe
-`art/recipes/interface/lf-hud-lantern-empty.recipe.toml` as an edit of the kept full lantern:
-- **Template:** `templates/flux2-klein-base-4b-edit-cutout.api.json`, sha256
-  `bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808`.
-- **Reference:** the sha256 of `masters/interface/lf-hud-lantern-1.png`, which is
-  `b90d41d068f2ee3e0c600ca97f36ffcaa6762de79c3dc665a408245d32a16bab`. Check it before use.
-- **Picture:** the same lantern, unlit and crumpled, its window dark.
-Run it, put it on a sheet, and open the sheet for me. Copy the recipe format from
-`lf-hud-oil.recipe.toml`, an edit recipe with a reference slot on node 90.
-
-**Then the pages:** ask me about them, in the order of work. Open questions are: the opening and
-ending pages, the 8 pictured pages, the page-turn back, and the looks of Lumen and Ashen.
+**Next step:** every non-room asset has a kept look except the spore vent, which waits for room
+11. **Rooms 2 to 13 are proposed and built by the game session** (another Claude session working in
+lanternfold, which built room 1 as `data/rooms/room-1.room.toml`). The art session paints a room's
+art only after I approve its layout (round 47). So first, ask me which rooms have approved layouts.
+Until there are some, the work that needs no new decision is:
+- the known rough spots below (fix them through the pipeline and show me in motion);
+- merging `art-preview` into `main`, only if the game session allows it.
 
 **Still open; ask me when their turn comes, never decide them:**
-- creature and NPC on-screen sizes; pickup, prop and lamp sizes; the lost page's size
-- the forest folk's motions
-- whether spores are code or painted
-- the guardian's attacks (their art)
-- room layouts (the builder proposes them for my approval; rooms come after that)
+- sizes: decided in each room as it is built (round 44)
+- the spore vent's look (with room 11)
+- each room's art, after its layout is approved
 - music and sound (later)
 
 **Known rough spots to tell me about when showing related work:**
@@ -168,8 +191,8 @@ ending pages, the 8 pictured pages, the page-turn back, and the looks of Lumen a
 - No creature or character has been shown in a room yet.
 
 **Later:**
-- Merge `art-preview` into `main` when the ECS port session allows it. That session's files
-  (`Cargo.lock`, `tests/movement.rs`, `src/vignette.rs`) were modified by it; never touch them.
+- Merge `art-preview` into `main` when the game session allows it. Never touch other sessions'
+  uncommitted files: on Nov 30 these were `Cargo.lock`, `src/cutout.rs` and `data/sounds.toml`.
 - Chapter reviews and the ship gate.
 - Keep the fold code and the design doc in step.
 
