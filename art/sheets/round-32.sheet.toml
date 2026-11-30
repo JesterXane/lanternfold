@@ -1,0 +1,7 @@
+# The art session's round 32 sheet (DECISIONS.md, 2026-11-20, "The art session", round 31): the empty
+# HUD health lantern, painted from the kept full one. The owner keeps.
+format = 1
+id = "round-32"
+title = "lanternfold: the empty health lantern"
+per_recipe = 4
+recipes = ["lf-hud-lantern", "lf-hud-lantern-empty"]

@@ -1,0 +1,29 @@
+# A HUD health point, empty: the kept full lantern (lf-hud-lantern-1), unlit and crumpled (DECISIONS.md,
+# 2026-11-19 and 20, "The art session", rounds 27, 30 and 31: an empty point is its own painted piece,
+# an unlit, crumpled lantern). About 48 px tall at 1080p, painted at 4x. The owner keeps.
+format = 1
+id = "lf-hud-lantern-empty"
+kind = "image"
+class = "interface"
+place = "dusk-forest"
+route = "model"
+brief = "A HUD health point, empty: the kept small paper lantern, unlit and crumpled, its window dark. Each take a different one."
+seed = 16301
+gpu_seconds = 60
+
+[model]
+workflow = "templates/flux2-klein-base-4b-edit-cutout.api.json"
+workflow_sha256 = "bd1afb57b5ad524b00410ae89592550dd5c2fa913b5c93314fd2b3f80a3ae808"
+reference = "b90d41d068f2ee3e0c600ca97f36ffcaa6762de79c3dc665a408245d32a16bab"
+prompt = "an ink and watercolour storybook illustration on textured cream paper, fine confident ink linework, loose transparent watercolour washes, visible paper grain, muted indigo, teal and moss palette with warm amber accents, 2D game art, the same small folded paper lantern icon in the same size and place, but unlit and crumpled: its paper creased and slightly crushed, leaning a little, its window dark grey-indigo with no amber, its colours faded and greyed, front view, centred, small in the frame, one single object alone, isolated on a plain flat light grey background, no ground, no shadow"
+negative = "photograph, 3d render, watermark, frame, signature, cropped, background scenery, people, hands, ground, grass, drop shadow, paper border, white border, cream square, card, glow halo, light rays, sparkles, paper crane, origami bird, origami animal, second object, lettering, letters, numbers, symbols, writing, text, lit window, amber glow, flame, fire, candle, glass, metal, realistic, multiple lanterns"
+width = 1024
+height = 1024
+
+[model.slots]
+prompt = { node = "74", input = "text" }
+negative = { node = "67", input = "text" }
+seed = { node = "73", input = "noise_seed" }
+width = { node = "68", input = "value" }
+height = { node = "69", input = "value" }
+reference = { node = "90", input = "image" }
